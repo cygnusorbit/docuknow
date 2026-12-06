@@ -1,0 +1,9 @@
+{
+	"id": "default",
+	"name": "DocuKnow Mint",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "free",
+	"modules": ["docs", "kb", "changelog", "pricing"],
+	"description": "Mint green with soft borders and 8px controls. One layout per module."
+}

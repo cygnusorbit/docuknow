@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "docuknow/kb",
+	"title": "DocuKnow Knowledge Bases",
+	"category": "widgets",
+	"icon": "book-alt",
+	"description": "Shows a card for each knowledge base.",
+	"textdomain": "docuknow",
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,198 @@
+<?php
+/**
+ * Admin UI kit: small helpers that print the shared DocuKnow admin look (cards, stat cards, tags, switches).
+ * Every admin screen is wrapped in `.dk.dkx` so it uses the same design tokens as the front end.
+ *
+ * @package DocuKnow
+ */
+
+namespace DocuKnow\Core\Admin;
+
+use DocuKnow\Core\Assets;
+use DocuKnow\Core\Icons;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Ui {
+
+	/**
+	 * Hook: load the admin stylesheet on every DocuKnow screen.
+	 *
+	 * @param string $hook Admin page hook.
+	 */
+	public static function enqueue( $hook ): void {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$ours   = $screen && ( 0 === strpos( (string) $screen->post_type, 'dk_' ) || 0 === strpos( (string) $screen->taxonomy, 'dk_' ) );
+		if ( $ours || false !== strpos( (string) $hook, 'docuknow' ) ) {
+			wp_enqueue_style( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/css/admin-toast.css', array(), Assets::ver( 'assets/css/admin-toast.css' ) );
+			wp_enqueue_script( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/js/admin-toast.js', array(), Assets::ver( 'assets/js/admin-toast.js' ), true );
+			wp_localize_script( 'docuknow-admin-toast', 'dkToast', array( 'dismiss' => __( 'Dismiss this notice.', 'docuknow' ) ) );
+		}
+		if ( $ours ) {
+			wp_enqueue_style( 'docuknow-admin-lists', DOCUKNOW_URL . 'assets/css/admin-lists.css', array(), Assets::ver( 'assets/css/admin-lists.css' ) );
+		}
+		if ( false === strpos( (string) $hook, 'docuknow' ) ) {
+			return;
+		}
+		Assets::enqueue();
+		wp_enqueue_style( 'docuknow-admin-ui', DOCUKNOW_URL . 'assets/css/admin-ui.css', array( 'docuknow' ), Assets::ver( 'assets/css/admin-ui.css' ) );
+		wp_add_inline_style( 'docuknow-admin-ui', self::admin_css() );
+	}
+
+	/**
+	 * CSS for the Backend Design settings. Scoped to the admin wrapper, so the front end is never touched.
+	 */
+	public static function admin_css(): string {
+		$design = \DocuKnow\Core\Settings::get( 'admin_design' );
+		if ( ! is_array( $design ) || ! $design ) {
+			return '';
+		}
+		$base   = '';
+		$stacks = array(
+			'system' => \DocuKnow\Core\Tokens::font_stack( 'system' ),
+			'inter'  => \DocuKnow\Core\Tokens::font_stack( 'inter' ),
+			'wp'     => '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
+		);
+		if ( ! empty( $design['font'] ) && isset( $stacks[ $design['font'] ] ) ) {
+			$base .= 'font-family:' . $stacks[ $design['font'] ] . ';';
+		}
+		if ( ! empty( $design['size'] ) ) {
+			$base .= 'font-size:' . (int) $design['size'] . 'px;';
+		}
+		if ( isset( $design['radius'] ) ) {
+			$radius = (int) $design['radius'];
+			$base  .= '--dk-radius:' . $radius . 'px;--dk-radius-md:' . $radius . 'px;--dk-radius-sm:' . (int) round( $radius / 2 ) . 'px;--dk-radius-lg:' . ( $radius + 4 ) . 'px;';
+		}
+		$css = '' !== $base ? '.dk.dkx{' . $base . '}' : '';
+		if ( ! empty( $design['colors'] ) && is_array( $design['colors'] ) ) {
+			$vars = '';
+			foreach ( $design['colors'] as $key => $value ) {
+				if ( in_array( $key, \DocuKnow\Core\Settings::ADMIN_COLORS, true ) ) {
+					$vars .= '--dk-' . $key . ':' . $value . ';';
+				}
+			}
+			if ( isset( $design['colors']['color-primary'] ) ) {
+				$vars .= '--dk-color-primary-hover:' . $design['colors']['color-primary'] . ';--dk-color-primary-hover:color-mix(in srgb,' . $design['colors']['color-primary'] . ' 88%,#000);';
+			}
+			$css .= '.dk.dkx[data-dk-scheme="light"]{' . $vars . '}';
+		}
+		return $css;
+	}
+
+	/**
+	 * Open a screen: wrapper, title and action buttons.
+	 *
+	 * @param string $title   Heading.
+	 * @param array  $actions List of array( label, url, primary(bool), icon ).
+	 */
+	public static function open( string $title, array $actions = array() ): void {
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="light">';
+		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		foreach ( $actions as $action ) {
+			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
+		}
+		echo '</div></header>';
+	}
+
+	/**
+	 * Branded header used by the card-style list screens (Categories, Knowledge bases, Glossary).
+	 * Pair with close().
+	 *
+	 * @param string $add_label Label of the primary add button.
+	 */
+	public static function brand( string $add_label, string $title = '' ): void {
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="light">';
+		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions"><button type="button" class="dkc-icon dkc-icon--lg" data-dkc-scheme aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button><a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+	}
+
+	/**
+	 * One toolbar row: bulk actions on the left, item count and search box on the right.
+	 *
+	 * @param int    $total       Number of items.
+	 * @param string $placeholder Search placeholder.
+	 */
+	public static function bar( int $total, string $placeholder ): void {
+		echo '<div class="dkc-bulkrow"><select data-dkc-bulk aria-label="' . esc_attr__( 'Bulk actions', 'docuknow' ) . '"><option value="">' . esc_html__( 'Bulk actions', 'docuknow' ) . '</option><option value="delete">' . esc_html__( 'Delete', 'docuknow' ) . '</option></select><button type="button" class="dk-btn dk-btn--outline" data-dkc-apply disabled>' . esc_html__( 'Apply', 'docuknow' ) . '</button><span class="dkx-tag dkx-tag--muted dkc-total">' . Icons::get( 'file' ) . esc_html( sprintf( /* translators: %d: number of items. */ _n( '%d total', '%d total', $total, 'docuknow' ), $total ) ) . '</span><label class="dkc-searchbox">' . Icons::get( 'search' ) . '<input type="search" class="dkc-search" data-dkc-search placeholder="' . esc_attr( $placeholder ) . '" aria-label="' . esc_attr__( 'Search', 'docuknow' ) . '" /></label></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+	}
+
+	/**
+	 * Four help cards under the list screens.
+	 */
+	public static function cards(): void {
+		HelpCards::render();
+	}
+
+	/**
+	 * Slide-over panel shell. The caller supplies the form fields.
+	 *
+	 * @param string $fields_html Already-escaped field markup.
+	 */
+	public static function panel( string $fields_html ): void {
+		echo '<div class="dkc-overlay" data-dkc-overlay hidden></div><aside class="dkc-panel" data-dkc-panel role="dialog" aria-modal="true" aria-labelledby="dkc-title" hidden><form data-dkc-form><header class="dkc-panel__head"><h2 id="dkc-title" data-dkc-title></h2><button type="button" class="dkc-icon" data-dkc-close aria-label="' . esc_attr__( 'Close', 'docuknow' ) . '">' . Icons::get( 'x' ) . '</button></header><div class="dkc-panel__body"><input type="hidden" name="id" value="0" />' . $fields_html . '<p class="dkc-error" data-dkc-error hidden></p></div><footer class="dkc-panel__foot"><button type="button" class="dk-btn dk-btn--outline" data-dkc-close>' . esc_html__( 'Cancel', 'docuknow' ) . '</button><button type="submit" class="dk-btn dk-btn--primary" data-dkc-submit></button></footer></form></aside>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- caller passes escaped markup; Icons builds its own.
+	}
+
+	/**
+	 * Close a screen.
+	 */
+	public static function close(): void {
+		echo '</div></div>';
+	}
+
+	/**
+	 * Link styled as a button.
+	 */
+	public static function button( string $label, string $url, bool $primary = false, string $icon = '', string $aria = '' ): string {
+		$class = 'dk-btn' . ( $primary ? ' dk-btn--primary' : ' dk-btn--outline' ) . ( '' === $label && '' !== $aria ? ' dkx-iconbtn' : '' );
+		$attr  = '' !== $aria ? ' aria-label="' . esc_attr( $aria ) . '" title="' . esc_attr( $aria ) . '"' : '';
+		return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . $attr . '>' . ( $icon ? Icons::get( $icon ) : '' ) . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup is built by Icons.
+	}
+
+	/**
+	 * Stat card: icon box, number, label.
+	 */
+	public static function stat( string $label, int $value, string $icon ): string {
+		return '<div class="dkx-card dkx-stat"><div class="dkx-stat__text"><strong class="dkx-stat__n">' . esc_html( number_format_i18n( $value ) ) . '</strong><span class="dkx-stat__l">' . esc_html( $label ) . '</span></div><span class="dkx-stat__icon">' . Icons::get( $icon ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Status tag (published, draft).
+	 */
+	public static function tag( string $status ): string {
+		$label = 'publish' === $status ? __( 'Published', 'docuknow' ) : ucfirst( $status );
+		return '<span class="dkx-tag dkx-tag--' . esc_attr( 'publish' === $status ? 'published' : 'muted' ) . '">' . esc_html( $label ) . '</span>';
+	}
+
+	/**
+	 * Toggle-slide switch with label and optional description (never a check mark).
+	 */
+	public static function switch_row( string $name, bool $on, string $label, string $help = '' ): string {
+		return '<label class="dkx-row"><span class="dkx-row__text"><span class="dkx-row__label">' . esc_html( $label ) . '</span>' . ( $help ? '<span class="dkx-row__help">' . esc_html( $help ) . '</span>' : '' ) . '</span><input type="checkbox" class="dk-switch" role="switch" name="' . esc_attr( $name ) . '" value="1"' . ( $on ? ' checked' : '' ) . ' /></label>';
+	}
+
+	/**
+	 * Left tab list shared by every settings screen. Panel tabs switch in place on the Settings page; the others are links.
+	 *
+	 * @param string $current Key of the active tab.
+	 */
+	public static function nav( string $current = 'general' ): string {
+		$base = admin_url( 'admin.php?page=' . Menu::THEME );
+		$tabs = array(
+			'general' => array( __( 'General', 'docuknow' ), $base . '#general', true ),
+			'design'  => array( __( 'Frontend Design', 'docuknow' ), $base . '#design', true ),
+			'backend' => array( __( 'Backend Design', 'docuknow' ), $base . '#backend', true ),
+			'help'    => array( __( 'Help cards', 'docuknow' ), $base . '#help', true ),
+			'tools'   => array( __( 'Import / Export', 'docuknow' ), admin_url( 'admin.php?page=' . ToolsPage::SLUG ), false ),
+			'stale'   => array( __( 'Stale documentations', 'docuknow' ), admin_url( 'admin.php?page=docuknow-stale' ), false ),
+			'setup'   => array( __( 'Quick Setup', 'docuknow' ), admin_url( 'admin.php?page=' . Wizard::SLUG ), false ),
+		);
+		if ( has_action( 'docuknow_page_docuknow-pro' ) ) {
+			$tabs['pro'] = array( __( 'Pro tools', 'docuknow' ), admin_url( 'admin.php?page=docuknow-pro' ), false );
+		}
+		$out = '<nav class="dkx-tabs" aria-label="' . esc_attr__( 'Settings sections', 'docuknow' ) . '">';
+		foreach ( $tabs as $key => $tab ) {
+			$on   = $key === $current || ( 'general' === $current && false );
+			$out .= '<a class="dkx-tab' . ( $on ? ' is-active' : '' ) . '" href="' . esc_url( $tab[1] ) . '"' . ( $tab[2] ? ' data-dkx-tab="' . esc_attr( $key ) . '"' : '' ) . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $tab[0] ) . '</a>';
+		}
+		return $out . '</nav>';
+	}
+}

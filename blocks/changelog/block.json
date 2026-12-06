@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "docuknow/changelog",
+	"title": "DocuKnow Changelog",
+	"category": "widgets",
+	"icon": "megaphone",
+	"description": "Shows your newest releases. Set the count to 1 for a what's new box.",
+	"textdomain": "docuknow",
+	"attributes": {
+		"limit": {
+			"type": "number",
+			"default": 10
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

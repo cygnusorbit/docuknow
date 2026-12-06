@@ -1,0 +1,9 @@
+{
+	"id": "mono",
+	"name": "Mono",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "free",
+	"modules": ["docs", "kb", "changelog", "pricing"],
+	"description": "Neutral black and white with sharper corners and a two-column docs layout."
+}

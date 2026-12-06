@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "docuknow/pricing",
+	"title": "DocuKnow Pricing",
+	"category": "widgets",
+	"icon": "tickets-alt",
+	"description": "Shows your plans side by side with a monthly and yearly switch.",
+	"textdomain": "docuknow",
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

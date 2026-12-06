@@ -1,0 +1,92 @@
+<?php
+/**
+ * Admin menu: top-level DocuKnow, first item is the Theme page. Docs and other content types attach to it.
+ *
+ * @package DocuKnow
+ */
+
+namespace DocuKnow\Core\Admin;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Menu {
+
+	public const SLUG  = 'docuknow';
+	public const THEME = 'docuknow-theme';
+
+	/**
+	 * Hook registration (admin only).
+	 */
+	public static function init(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		add_action( 'admin_menu', array( self::class, 'register' ), 5 );
+		ToolsPage::init();
+		Wizard::init();
+		ClassicBridge::init();
+		add_action( 'admin_head', array( self::class, 'hide_utility_items' ) );
+		add_filter( 'submenu_file', array( self::class, 'highlight_settings' ) );
+		add_action( 'admin_enqueue_scripts', array( ThemePage::class, 'enqueue' ) );
+		add_action( 'admin_enqueue_scripts', array( Ui::class, 'enqueue' ) );
+	}
+
+	/**
+	 * Screens that live as tabs inside Settings.
+	 *
+	 * @return string[]
+	 */
+	public static function tab_slugs(): array {
+		return array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro' );
+	}
+
+	/**
+	 * Take the Settings tab screens out of the sidebar. Runs after WordPress has checked access, so the URLs keep working.
+	 */
+	public static function hide_utility_items(): void {
+		foreach ( self::tab_slugs() as $slug ) {
+			remove_submenu_page( self::SLUG, $slug );
+		}
+	}
+
+	/**
+	 * Keep Settings lit in the sidebar while one of its tabs is open.
+	 *
+	 * @param string|null $file Current submenu file.
+	 */
+	public static function highlight_settings( $file ) {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+		return in_array( $page, self::tab_slugs(), true ) ? self::THEME : $file;
+	}
+
+	/**
+	 * Add the menu entries.
+	 */
+	public static function register(): void {
+		add_menu_page(
+			__( 'DocuKnow', 'docuknow' ),
+			__( 'DocuKnow', 'docuknow' ),
+			'manage_options',
+			self::SLUG,
+			array( Dashboard::class, 'render' ),
+			'dashicons-book-alt',
+			58
+		);
+		add_submenu_page(
+			self::SLUG,
+			__( 'Dashboard', 'docuknow' ),
+			__( 'Dashboard', 'docuknow' ),
+			'edit_posts',
+			self::SLUG,
+			array( Dashboard::class, 'render' )
+		);
+		add_submenu_page(
+			self::SLUG,
+			__( 'Settings', 'docuknow' ),
+			__( 'Settings', 'docuknow' ),
+			'manage_options',
+			self::THEME,
+			array( ThemePage::class, 'render' )
+		);
+	}
+}

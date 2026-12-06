@@ -1,0 +1,768 @@
+# Copyright (C) DocuKnow
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DocuKnow 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: docuknow\n"
+
+#: core/admin/ToolsPage.php:168
+msgid "%d doc imported."
+msgid_plural "%d docs imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/docs/Single.php:140
+msgid "%d min read"
+msgstr ""
+
+#: modules/docs/Kb.php:54
+msgid "A knowledge base groups docs for one product or topic."
+msgstr ""
+
+#: core/admin/ThemePage.php:121
+msgid "A pack sets the theme and layout of every module. Your color choices below always win."
+msgstr ""
+
+#: core/Templates.php:54
+msgid "A single documentation page."
+msgstr ""
+
+#: core/Templates.php:66
+msgid "A single release in the changelog."
+msgstr ""
+
+#: core/Settings.php:105
+msgid "A theme value was ignored: %s"
+msgstr ""
+
+#: modules/docs/Module.php:92
+msgid "Add new doc"
+msgstr ""
+
+#: modules/pricing/Module.php:52
+msgid "Add plan"
+msgstr ""
+
+#: modules/changelog/Module.php:59
+msgid "Add release"
+msgstr ""
+
+#: modules/docs/Glossary.php:27
+msgid "Add term"
+msgstr ""
+
+#: core/admin/ThemePage.php:331
+msgid "All checked text and background pairs reach a contrast ratio of 4.5:1."
+msgstr ""
+
+#: core/Templates.php:72
+msgid "All releases as a timeline."
+msgstr ""
+
+#: core/admin/ThemePage.php:139
+msgid "Always dark"
+msgstr ""
+
+#: core/admin/ThemePage.php:138
+msgid "Always light"
+msgstr ""
+
+#: modules/pricing/Module.php:331
+msgid "Bill yearly"
+msgstr ""
+
+#: core/admin/ThemePage.php:53
+msgid "Borders and focus"
+msgstr ""
+
+#: core/admin/ThemePage.php:50
+msgid "Brand"
+msgstr ""
+
+#: modules/pricing/Module.php:204
+msgid "Button label"
+msgstr ""
+
+#: modules/pricing/Module.php:205
+msgid "Button link"
+msgstr ""
+
+#: core/admin/ThemePage.php:36
+msgid "Categories with docs"
+msgstr ""
+
+#: core/Templates.php:74 core/admin/ThemePage.php:288 modules/changelog/Feed.php:21 modules/changelog/Module.php:61 modules/elementor/Widget.php:58
+msgid "Changelog"
+msgstr ""
+
+#: core/Templates.php:71
+msgid "Changelog archive"
+msgstr ""
+
+#: core/admin/ThemePage.php:54
+msgid "Changelog badges"
+msgstr ""
+
+#: modules/docs/Patterns.php:25
+msgid "Changelog page"
+msgstr ""
+
+#: modules/changelog/Module.php:152
+msgid "Changes (one per line: new, improved, fixed, security or removed, then a colon)"
+msgstr ""
+
+#: core/admin/ToolsPage.php:170
+msgid "Choose a .csv or .xml file up to 2 MB."
+msgstr ""
+
+#: modules/docs/Attachments.php:101 modules/docs/Attachments.php:83
+msgid "Choose files"
+msgstr ""
+
+#: core/admin/ThemePage.php:183
+msgid "Color"
+msgstr ""
+
+#: core/admin/ThemePage.php:178
+msgid "Colors"
+msgstr ""
+
+#: core/admin/ThemePage.php:129
+msgid "Comfortable"
+msgstr ""
+
+#: core/admin/ThemePage.php:128
+msgid "Compact"
+msgstr ""
+
+#: core/admin/ThemePage.php:249
+msgid "Contrast check"
+msgstr ""
+
+#: modules/pricing/Module.php:200
+msgid "Currency symbol"
+msgstr ""
+
+#: core/admin/ThemePage.php:231
+msgid "Customize this layout"
+msgstr ""
+
+#: core/admin/ThemePage.php:185 core/admin/ThemePage.php:266 core/admin/ThemePage.php:340
+msgid "Dark"
+msgstr ""
+
+#: core/layout/Renderer.php:58
+msgid "Dark mode"
+msgstr ""
+
+#: core/admin/ThemePage.php:144
+msgid "Dark-mode switch"
+msgstr ""
+
+#: core/admin/ThemePage.php:252
+msgid "Data"
+msgstr ""
+
+#: core/admin/ThemePage.php:255
+msgid "Delete all DocuKnow content (docs, categories, releases, plans, glossary) when the plugin is deleted"
+msgstr ""
+
+#: core/admin/ThemePage.php:125
+msgid "Density"
+msgstr ""
+
+#: core/Templates.php:53 modules/docs/Module.php:91 modules/docs/Review.php:195
+msgid "Doc"
+msgstr ""
+
+#: modules/docs/Module.php:133
+msgid "Doc categories"
+msgstr ""
+
+#: modules/docs/Module.php:134
+msgid "Doc category"
+msgstr ""
+
+#: modules/docs/Feedback.php:61
+msgid "Doc not found."
+msgstr ""
+
+#: core/admin/ThemePage.php:286 modules/docs/Module.php:90 modules/docs/Module.php:97 modules/elementor/Widget.php:56
+msgid "Docs"
+msgstr ""
+
+#: core/Templates.php:59
+msgid "Docs archive"
+msgstr ""
+
+#: core/admin/Menu.php:33 core/admin/Menu.php:34 modules/docs/Patterns.php:21 modules/elementor/Widget.php:27 modules/elementor/Widget.php:48
+msgid "DocuKnow"
+msgstr ""
+
+#: core/Modules.php:158
+msgid "DocuKnow did not load \"%1$s\": %2$s. DocuKnow and your other add-ons keep working."
+msgstr ""
+
+#: core/Plugin.php:41
+msgid "DocuKnow does not support network activation yet. Activate it on a single site."
+msgstr ""
+
+#: core/admin/ThemePage.php:157
+msgid "DocuKnow icons (built in)"
+msgstr ""
+
+#: docuknow.php:33
+msgid "DocuKnow needs PHP 8.0 or newer."
+msgstr ""
+
+#: core/admin/ThemePage.php:106
+msgid "DocuKnow Theme"
+msgstr ""
+
+#: modules/changelog/Widget.php:22
+msgid "DocuKnow: What's new"
+msgstr ""
+
+#: core/Templates.php:62 modules/docs/Patterns.php:23
+msgid "Documentation"
+msgstr ""
+
+#: modules/docs/Patterns.php:23
+msgid "Documentation home"
+msgstr ""
+
+#: core/admin/ToolsPage.php:176
+msgid "Download"
+msgstr ""
+
+#: modules/docs/Attachments.php:145 modules/docs/Attachments.php:66
+msgid "Downloads"
+msgstr ""
+
+#: modules/docs/Module.php:93
+msgid "Edit doc"
+msgstr ""
+
+#: modules/pricing/Module.php:53
+msgid "Edit plan"
+msgstr ""
+
+#: modules/changelog/Module.php:60
+msgid "Edit release"
+msgstr ""
+
+#: modules/docs/Glossary.php:28
+msgid "Edit term"
+msgstr ""
+
+#: core/admin/ToolsPage.php:172
+msgid "Export"
+msgstr ""
+
+#: modules/pricing/Module.php:203
+msgid "Features (one per line, start a line with - for a feature the plan does not include)"
+msgstr ""
+
+#: modules/changelog/Module.php:274
+msgid "First release"
+msgstr ""
+
+#: modules/changelog/Module.php:254
+msgid "Fixed"
+msgstr ""
+
+#: core/admin/ThemePage.php:137
+msgid "Follow the visitor's device"
+msgstr ""
+
+#: core/admin/ThemePage.php:165
+msgid "Font"
+msgstr ""
+
+#: core/admin/ThemePage.php:158
+msgid "Font Awesome Free (your site loads it)"
+msgstr ""
+
+#: core/admin/ThemePage.php:159
+msgid "Font Awesome Kit"
+msgstr ""
+
+#: core/admin/ThemePage.php:159
+msgid "Font Awesome Kit (Pro)"
+msgstr ""
+
+#: modules/pricing/Module.php:272
+msgid "Free"
+msgstr ""
+
+#: core/admin/ThemePage.php:111 modules/docs/Components.php:107
+msgid "General"
+msgstr ""
+
+#: modules/docs/Components.php:240
+msgid "Getting started"
+msgstr ""
+
+#: modules/docs/Glossary.php:25 modules/docs/Glossary.php:29
+msgid "Glossary"
+msgstr ""
+
+#: modules/docs/Components.php:252
+msgid "Guides"
+msgstr ""
+
+#: modules/docs/Review.php:121
+msgid "Helpful: %1$d yes, %2$d no"
+msgstr ""
+
+#: modules/pricing/Module.php:206
+msgid "Highlight this plan"
+msgstr ""
+
+#: core/admin/ThemePage.php:153
+msgid "Icons"
+msgstr ""
+
+#: core/admin/ToolsPage.php:177 core/admin/ToolsPage.php:183
+msgid "Import"
+msgstr ""
+
+#: core/admin/ToolsPage.php:165 core/admin/ToolsPage.php:37
+msgid "Import / Export"
+msgstr ""
+
+#: modules/changelog/Module.php:253
+msgid "Improved"
+msgstr ""
+
+#: modules/docs/Components.php:126 modules/docs/Components.php:260
+msgid "Installing the plugin"
+msgstr ""
+
+#: core/admin/ThemePage.php:171
+msgid "Inter (if installed on the device)"
+msgstr ""
+
+#: core/admin/ThemePage.php:287 modules/docs/Module.php:118 modules/docs/Patterns.php:24
+msgid "Knowledge base"
+msgstr ""
+
+#: core/admin/ThemePage.php:38
+msgid "Knowledge base cards"
+msgstr ""
+
+#: modules/elementor/Widget.php:66
+msgid "Knowledge base slug"
+msgstr ""
+
+#: modules/docs/Module.php:117 modules/docs/Patterns.php:24 modules/elementor/Widget.php:57
+msgid "Knowledge bases"
+msgstr ""
+
+#: modules/changelog/Feed.php:23
+msgid "Latest releases"
+msgstr ""
+
+#: core/admin/ThemePage.php:219
+msgid "Layout"
+msgstr ""
+
+#: core/admin/ThemePage.php:179
+msgid "Leave a field empty to use the pack color. Hex, rgb() and hsl() values are accepted."
+msgstr ""
+
+#: core/admin/ThemePage.php:184 core/admin/ThemePage.php:265 core/admin/ThemePage.php:340
+msgid "Light"
+msgstr ""
+
+#: core/admin/ThemePage.php:134
+msgid "Light or dark"
+msgstr ""
+
+#: core/admin/ThemePage.php:335
+msgid "Mode"
+msgstr ""
+
+#: modules/pricing/Module.php:289 modules/pricing/Module.php:307 modules/pricing/Module.php:308
+msgid "month"
+msgstr ""
+
+#: modules/pricing/Module.php:331
+msgid "Monthly"
+msgstr ""
+
+#: modules/pricing/Module.php:201
+msgid "Monthly price"
+msgstr ""
+
+#: core/admin/ThemePage.php:242
+msgid "Move down"
+msgstr ""
+
+#: core/admin/ThemePage.php:241
+msgid "Move up"
+msgstr ""
+
+#: modules/changelog/Module.php:252 modules/changelog/Module.php:274
+msgid "New"
+msgstr ""
+
+#: modules/docs/Single.php:182
+msgid "No"
+msgstr ""
+
+#: modules/docs/Module.php:96
+msgid "No docs found"
+msgstr ""
+
+#: modules/docs/Components.php:65
+msgid "No docs yet."
+msgstr ""
+
+#: modules/docs/Kb.php:54
+msgid "No knowledge bases yet."
+msgstr ""
+
+#: modules/pricing/Module.php:287
+msgid "No plans yet."
+msgstr ""
+
+#: modules/changelog/Module.php:272
+msgid "No releases yet."
+msgstr ""
+
+#: modules/docs/Components.php:43
+msgid "No results"
+msgstr ""
+
+#: modules/docs/Review.php:111
+msgid "None"
+msgstr ""
+
+#: modules/docs/Review.php:192
+msgid "Nothing is overdue for review."
+msgstr ""
+
+#: modules/docs/Single.php:166
+msgid "On this page"
+msgstr ""
+
+#: core/admin/ThemePage.php:203
+msgid "Optional. Give one module its own brand colors. Empty means it follows the site-wide colors above."
+msgstr ""
+
+#: core/admin/ThemePage.php:220
+msgid "Optional. Turn on a module to choose which parts it shows and in what order. Off means the template pack decides."
+msgstr ""
+
+#: modules/docs/Review.php:105 modules/docs/Review.php:195
+msgid "Owner"
+msgstr ""
+
+#: modules/docs/Review.php:93
+msgid "Owner and review"
+msgstr ""
+
+#: modules/docs/Single.php:146
+msgid "Owner: %s"
+msgstr ""
+
+#: core/admin/ThemePage.php:335
+msgid "Pair"
+msgstr ""
+
+#: core/admin/ThemePage.php:202
+msgid "Per-module colors"
+msgstr ""
+
+#: modules/pricing/Module.php:51
+msgid "Plan"
+msgstr ""
+
+#: modules/pricing/Module.php:187
+msgid "Plan details"
+msgstr ""
+
+#: core/admin/ThemePage.php:40 modules/pricing/Module.php:50
+msgid "Plans"
+msgstr ""
+
+#: modules/pricing/Module.php:305
+msgid "Popular"
+msgstr ""
+
+#: core/admin/ThemePage.php:261
+msgid "Preview"
+msgstr ""
+
+#: core/admin/ThemePage.php:264
+msgid "Preview scheme"
+msgstr ""
+
+#: core/admin/ThemePage.php:55 modules/docs/Patterns.php:26 modules/elementor/Widget.php:59 modules/pricing/Module.php:54
+msgid "Pricing"
+msgstr ""
+
+#: modules/docs/Patterns.php:26
+msgid "Pricing page"
+msgstr ""
+
+#: core/admin/ThemePage.php:289
+msgid "Pricing tables"
+msgstr ""
+
+#: modules/docs/Kb.php:54
+msgid "Product guide"
+msgstr ""
+
+#: core/admin/ToolsPage.php:181
+msgid "Publish imported docs (otherwise they are saved as drafts)"
+msgstr ""
+
+#: core/admin/ThemePage.php:335
+msgid "Ratio"
+msgstr ""
+
+#: core/admin/ThemePage.php:37
+msgid "Recent docs"
+msgstr ""
+
+#: modules/docs/Single.php:217
+msgid "Related docs"
+msgstr ""
+
+#: core/Templates.php:65 modules/changelog/Module.php:58
+msgid "Release"
+msgstr ""
+
+#: modules/changelog/Module.php:151
+msgid "Release date"
+msgstr ""
+
+#: modules/changelog/Module.php:139
+msgid "Release details"
+msgstr ""
+
+#: core/admin/ThemePage.php:39
+msgid "Release timeline"
+msgstr ""
+
+#: modules/changelog/Module.php:57
+msgid "Releases"
+msgstr ""
+
+#: modules/changelog/Widget.php:68
+msgid "Releases to show (1 to 5):"
+msgstr ""
+
+#: modules/changelog/Module.php:256
+msgid "Removed"
+msgstr ""
+
+#: modules/docs/Components.php:267
+msgid "Requirements"
+msgstr ""
+
+#: core/admin/ThemePage.php:310
+msgid "Reset"
+msgstr ""
+
+#: modules/docs/Review.php:115 modules/docs/Review.php:195
+msgid "Review by"
+msgstr ""
+
+#: modules/docs/Single.php:152
+msgid "Review by %s"
+msgstr ""
+
+#: modules/changelog/Module.php:274 modules/docs/Components.php:229 modules/docs/Kb.php:54 modules/pricing/Module.php:289
+msgid "Sample content"
+msgstr ""
+
+#: modules/pricing/Module.php:311
+msgid "Save %d%% with yearly billing"
+msgstr ""
+
+#: core/admin/ThemePage.php:262
+msgid "Saved settings are shown. Color edits above update this preview as you type."
+msgstr ""
+
+#: modules/docs/Components.php:47
+msgid "Search"
+msgstr ""
+
+#: core/admin/ThemePage.php:35
+msgid "Search box"
+msgstr ""
+
+#: modules/docs/Module.php:95
+msgid "Search docs"
+msgstr ""
+
+#: modules/docs/Components.php:45
+msgid "Search the docs"
+msgstr ""
+
+#: modules/changelog/Module.php:255
+msgid "Security"
+msgstr ""
+
+#: core/Settings.php:131
+msgid "Settings saved."
+msgstr ""
+
+#: modules/docs/Components.php:246
+msgid "Setup"
+msgstr ""
+
+#: modules/elementor/Widget.php:52
+msgid "Show"
+msgstr ""
+
+#: core/admin/ThemePage.php:148
+msgid "Show visitors a light and dark switch above each DocuKnow output"
+msgstr ""
+
+#: modules/changelog/Widget.php:25
+msgid "Shows your newest releases from the DocuKnow changelog."
+msgstr ""
+
+#: modules/docs/Review.php:155 modules/docs/Review.php:156 modules/docs/Review.php:190
+msgid "Stale docs"
+msgstr ""
+
+#: modules/pricing/Module.php:289
+msgid "Starter"
+msgstr ""
+
+#: core/admin/ThemePage.php:335
+msgid "Suggestion"
+msgstr ""
+
+#: core/admin/ThemePage.php:51
+msgid "Surfaces"
+msgstr ""
+
+#: core/admin/ThemePage.php:172
+msgid "System font"
+msgstr ""
+
+#: modules/docs/Single.php:166
+msgid "Table of contents"
+msgstr ""
+
+#: core/admin/ThemePage.php:114
+msgid "Template pack"
+msgstr ""
+
+#: modules/docs/Glossary.php:26
+msgid "Term"
+msgstr ""
+
+#: core/admin/ThemePage.php:52
+msgid "Text"
+msgstr ""
+
+#: modules/docs/Single.php:179
+msgid "Thanks for your feedback."
+msgstr ""
+
+#: modules/docs/Feedback.php:66
+msgid "Thanks, you already voted."
+msgstr ""
+
+#: core/admin/ThemePage.php:161
+msgid "The built-in icons need nothing else. The Font Awesome choices only use its classes; DocuKnow does not load Font Awesome for you."
+msgstr ""
+
+#: core/Templates.php:60
+msgid "The documentation home with search and categories."
+msgstr ""
+
+#: modules/docs/Module.php:74
+msgid "The free version has one knowledge base. DocuKnow Pro allows more."
+msgstr ""
+
+#: modules/pricing/Module.php:162
+msgid "The free version publishes up to %d plans. This plan was saved as a draft. DocuKnow Pro removes the limit."
+msgstr ""
+
+#: core/admin/Menu.php:43 core/admin/Menu.php:44
+msgid "Theme"
+msgstr ""
+
+#: core/admin/ThemePage.php:170
+msgid "Theme font"
+msgstr ""
+
+#: core/admin/ThemePage.php:334
+msgid "These pairs are below 4.5:1, which can be hard to read. Your colors are kept as chosen; the suggestion is the closest color that passes."
+msgstr ""
+
+#: modules/changelog/Widget.php:64
+msgid "Title:"
+msgstr ""
+
+#: core/admin/ToolsPage.php:182
+msgid "Up to %d docs per file. Columns: title, content, excerpt, status, kb, categories (separate with |), menu_order."
+msgstr ""
+
+#: core/admin/ThemePage.php:169
+msgid "Use the pack default (your theme font)"
+msgstr ""
+
+#: modules/changelog/Module.php:150
+msgid "Version"
+msgstr ""
+
+#: modules/docs/Module.php:94
+msgid "View doc"
+msgstr ""
+
+#: modules/docs/Single.php:180
+msgid "Was this helpful?"
+msgstr ""
+
+#: modules/docs/Patterns.php:25
+msgid "What is new"
+msgstr ""
+
+#: modules/changelog/Widget.php:60
+msgid "What's new"
+msgstr ""
+
+#: modules/docs/Components.php:274
+msgid "Write your first doc"
+msgstr ""
+
+#: modules/pricing/Module.php:308
+msgid "year"
+msgstr ""
+
+#: modules/pricing/Module.php:331
+msgid "Yearly"
+msgstr ""
+
+#: modules/pricing/Module.php:202
+msgid "Yearly price"
+msgstr ""
+
+#: modules/docs/Single.php:181
+msgid "Yes"
+msgstr ""
+
+#: core/admin/ToolsPage.php:78 core/admin/ToolsPage.php:96
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: core/admin/ThemePage.php:89
+msgid "You do not have permission to open this page."
+msgstr ""
+
+#: modules/docs/Components.php:126
+msgid "Your first doc"
+msgstr ""

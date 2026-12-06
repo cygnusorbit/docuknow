@@ -1,0 +1,106 @@
+/* DocuKnow admin: Theme page. Toggle-slide switch replaces every check mark. */
+
+.dk-admin .dk-colors {
+	max-width: 860px;
+	margin: 8px 0 20px;
+}
+
+.dk-admin .dk-colors__group th {
+	background: #f6f7f7;
+	font-weight: 600;
+}
+
+.dk-admin .dk-color {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.dk-admin .dk-color__picker {
+	width: 36px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: none;
+	cursor: pointer;
+}
+
+.dk-admin .dk-color__text {
+	width: 140px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+}
+
+.dk-admin .dk-module {
+	max-width: 860px;
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.dk-admin .dk-module summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.dk-admin .dk-contrast {
+	max-width: 860px;
+}
+
+/* Toggle-slide switch (component styles come from dk-ui.css) */
+.dk-admin .dk-switch-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	background: transparent;
+	cursor: pointer;
+}
+
+/* Preview */
+.dk-preview {
+	max-width: 960px;
+	margin: 8px 0 24px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.dk-preview__bar {
+	display: flex;
+	gap: 6px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.dk-preview__frame {
+	padding: 0;
+}
+
+.dk-preview__frame .dk {
+	padding: 20px;
+}
+
+/* Layout editor */
+.dk-layout-list {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dk-layout-list li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.dk-layout-list .dk-switch-row {
+	flex: 1;
+}

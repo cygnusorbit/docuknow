@@ -1,0 +1,318 @@
+/*
+ * DocuKnow UI layer: buttons, cards, inputs, badges and the toggle-slide switch.
+ * Original DocuKnow CSS. Everything is scoped under .dk and reads the --dk-* tokens.
+ */
+
+/* Dropdowns: one font size everywhere (admin and front end), set by the control-fs token. */
+.dk select,
+.dk .dk-select {
+	font-family: inherit;
+	font-size: var(--dk-control-fs, 13px);
+	font-weight: var(--dk-fw-normal, 400);
+}
+
+/* Card */
+.dk .dk-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--dk-color-border);
+	border-radius: var(--dk-radius-lg, 12px);
+	background: var(--dk-color-card);
+	color: var(--dk-color-card-foreground);
+	box-shadow: var(--dk-shadow-sm);
+}
+
+.dk .dk-card__body {
+	padding: var(--dk-card-px) var(--dk-card-py);
+}
+
+/* Buttons */
+.dk .dk-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--dk-control-gap);
+	height: var(--dk-control-h);
+	padding: 0 var(--dk-control-px);
+	border: 1px solid transparent;
+	border-radius: var(--dk-radius-md, 6px);
+	background: var(--dk-color-secondary);
+	color: var(--dk-color-secondary-foreground);
+	font: inherit;
+	font-size: var(--dk-fs-base);
+	font-weight: var(--dk-fw-semibold);
+	line-height: 1;
+	box-shadow: var(--dk-shadow-sm);
+	white-space: nowrap;
+	cursor: pointer;
+	text-decoration: none;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color var(--dk-motion), border-color var(--dk-motion), color var(--dk-motion);
+}
+
+.dk .dk-btn:hover {
+	background: var(--dk-color-accent);
+}
+
+.dk .dk-btn--primary {
+	background: var(--dk-color-primary);
+	color: var(--dk-color-primary-foreground);
+}
+
+.dk .dk-btn--primary:hover {
+	background: var(--dk-color-primary-hover, var(--dk-color-primary));
+}
+
+.dk .dk-btn--outline {
+	border-color: var(--dk-color-input);
+	background: transparent;
+	color: var(--dk-color-foreground);
+}
+
+.dk .dk-btn--outline:hover {
+	background: var(--dk-color-accent);
+	color: var(--dk-color-accent-foreground);
+}
+
+.dk .dk-btn--sm {
+	height: var(--dk-control-h-sm);
+	padding: 0 10px;
+	font-size: var(--dk-fs-sm);
+}
+
+.dk .dk-btn:disabled,
+.dk .dk-btn[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.dk a.dk-btn:hover,
+.dk a.dk-btn:focus {
+	text-decoration: none;
+}
+
+/* Text input */
+.dk .dk-input {
+	display: block;
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	height: var(--dk-control-h);
+	padding: 0 var(--dk-control-px);
+	border: 1px solid var(--dk-color-input);
+	border-radius: var(--dk-radius-md, 6px);
+	background: var(--dk-color-background);
+	color: var(--dk-color-foreground);
+	font: inherit;
+	font-size: var(--dk-fs-base);
+	box-shadow: var(--dk-shadow-sm);
+	-webkit-appearance: none;
+	appearance: none;
+	transition: border-color var(--dk-motion), box-shadow var(--dk-motion);
+}
+
+.dk .dk-input::placeholder {
+	color: var(--dk-color-muted-foreground);
+}
+
+.dk .dk-input:focus {
+	border-color: var(--dk-color-ring);
+	outline: 0;
+	box-shadow: 0 0 0 3px rgba(235, 36, 122, 0.2);
+}
+
+.dk .dk-input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+
+/* Badge */
+.dk .dk-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: var(--dk-badge-h);
+	padding: 0 var(--dk-badge-px);
+	border: 1px solid transparent;
+	border-radius: var(--dk-radius-sm, 4px);
+	background: var(--dk-color-secondary);
+	color: var(--dk-color-secondary-foreground);
+	font-size: var(--dk-fs-sm);
+	font-weight: var(--dk-fw-medium);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.dk .dk-badge--sm {
+	height: var(--dk-badge-h-sm);
+	font-size: var(--dk-fs-xs);
+}
+
+.dk .dk-badge--primary {
+	background: var(--dk-color-badge-primary-bg);
+	border-color: var(--dk-color-badge-primary-border);
+	color: var(--dk-color-badge-primary-fg);
+}
+
+.dk .dk-badge--secondary {
+	background: var(--dk-color-muted);
+	color: var(--dk-color-muted-foreground);
+}
+
+.dk .dk-badge--success {
+	--dk-tone: var(--dk-color-badge-new);
+}
+
+.dk .dk-badge--info {
+	--dk-tone: var(--dk-color-badge-improved);
+}
+
+.dk .dk-badge--warning {
+	--dk-tone: var(--dk-color-badge-fixed);
+}
+
+.dk .dk-badge--danger {
+	--dk-tone: var(--dk-color-badge-removed);
+}
+
+.dk .dk-badge--success,
+.dk .dk-badge--info,
+.dk .dk-badge--warning,
+.dk .dk-badge--danger {
+	background: var(--dk-tone);
+	color: #fff;
+}
+
+/* Outline variant: tinted background and toned text, with a plain outline where color-mix is missing. */
+.dk .dk-badge--outline {
+	background: transparent;
+	border-color: currentColor;
+}
+
+.dk .dk-badge--outline.dk-badge--success,
+.dk .dk-badge--outline.dk-badge--info,
+.dk .dk-badge--outline.dk-badge--warning,
+.dk .dk-badge--outline.dk-badge--danger {
+	color: var(--dk-tone);
+}
+
+@supports (background: color-mix(in srgb, red 10%, white)) {
+	.dk .dk-badge--outline.dk-badge--success,
+	.dk .dk-badge--outline.dk-badge--info,
+	.dk .dk-badge--outline.dk-badge--warning,
+	.dk .dk-badge--outline.dk-badge--danger {
+		background: color-mix(in srgb, var(--dk-tone) 12%, transparent);
+		border-color: color-mix(in srgb, var(--dk-tone) 35%, transparent);
+	}
+
+	.dk .dk-badge--outline.dk-badge--primary {
+		background: var(--dk-color-badge-primary-bg);
+		border-color: var(--dk-color-badge-primary-border);
+	}
+}
+
+.dk .dk-badge--outline.dk-badge--primary {
+	color: var(--dk-color-badge-primary-fg);
+}
+
+.dk .dk-badge--outline.dk-badge--secondary {
+	border-color: var(--dk-color-border);
+}
+
+/* Toggle-slide switch: a styled checkbox, never a check mark. */
+.dk .dk-switch {
+	position: relative;
+	flex: none;
+	width: 36px;
+	height: 20px;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--dk-color-input);
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color var(--dk-motion);
+}
+
+.dk input.dk-switch,
+.dk input.dk-switch:checked {
+	box-shadow: none;
+	line-height: 0;
+	vertical-align: middle;
+}
+
+/* Higher specificity than the WordPress admin check mark, which also paints a ::before on checked boxes. */
+.dk input.dk-switch::before,
+.dk input.dk-switch:checked::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	float: none;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	transform: translateX(0);
+	transition: transform var(--dk-motion);
+}
+
+.dk input.dk-switch:checked {
+	background: var(--dk-color-primary);
+}
+
+.dk input.dk-switch:checked::before {
+	transform: translateX(16px);
+}
+
+.dk .dk-switch:focus-visible {
+	outline: 2px solid var(--dk-color-ring);
+	outline-offset: 2px;
+}
+
+.dk .dk-switch:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Switch row and icons */
+.dk .dk-switch-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.dk .dk-icon {
+	flex: none;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+}
+
+.dk .dk-icon--fa {
+	width: auto;
+	height: auto;
+}
+
+.dk .dk-scheme {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0 0 8px;
+	color: var(--dk-color-muted-foreground);
+	font-size: var(--dk-fs-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dk .dk-btn,
+	.dk .dk-input,
+	.dk .dk-switch,
+	.dk input.dk-switch::before {
+		transition: none;
+	}
+}

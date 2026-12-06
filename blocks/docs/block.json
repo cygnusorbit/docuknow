@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "docuknow/docs",
+	"title": "DocuKnow Docs",
+	"category": "widgets",
+	"icon": "media-document",
+	"description": "Shows your docs with the active DocuKnow template pack.",
+	"textdomain": "docuknow",
+	"attributes": {
+		"kb": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

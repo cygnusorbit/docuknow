@@ -1,0 +1,11 @@
+.patch-backups
+.git
+.gitignore
+bin
+tests
+node_modules
+.DS_Store
+.wp-env.json
+dev-reference
+.wordpress-org
+.distignore

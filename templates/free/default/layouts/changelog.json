@@ -1,0 +1,18 @@
+{
+	"id": "page",
+	"type": "page",
+	"children": [
+		{
+			"id": "main",
+			"type": "region",
+			"region": "main",
+			"children": [
+				{
+					"id": "timeline",
+					"type": "component",
+					"component": "changelog.list"
+				}
+			]
+		}
+	]
+}

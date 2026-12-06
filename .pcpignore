@@ -1,0 +1,5 @@
+dev-reference
+.patch-backups
+.wordpress-org
+bin
+tests
