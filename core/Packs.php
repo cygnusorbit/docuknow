@@ -292,6 +292,10 @@ final class Packs {
 	 * @param string $module Module id.
 	 */
 	public static function layout_for( string $module ): array {
+		$chosen = \DocuKnow\Core\Layout\Library::layout( $module );
+		if ( null !== $chosen ) {
+			return $chosen;
+		}
 		$order = Settings::get( 'layout_order' );
 		if ( is_array( $order ) && ! empty( $order[ $module ] ) ) {
 			$names = Choices::clean( $module, $order[ $module ] );

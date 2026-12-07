@@ -53,6 +53,9 @@ final class Assets {
 	public static function enqueue(): void {
 		self::register();
 		wp_enqueue_style( self::HANDLE );
+		if ( ! is_admin() ) {
+			self::script( 'scheme-theme' ); // Light or dark follows the theme (P150).
+		}
 		if ( ! self::$tokens_added ) {
 			self::$tokens_added = true;
 			$css                = (string) apply_filters( 'docuknow_inline_css', '' );

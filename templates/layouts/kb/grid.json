@@ -1,0 +1,36 @@
+{
+	"name": "Knowledge base grid",
+	"description": "Search on top, one card per knowledge base.",
+	"order": 1,
+	"default": true,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "kbs",
+						"type": "component",
+						"component": "kb.grid"
+					}
+				]
+			}
+		]
+	}
+}

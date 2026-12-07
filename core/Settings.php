@@ -47,6 +47,7 @@ final class Settings {
 			'scheme'       => 'light',
 			'icon_source'  => 'builtin',
 			'scheme_toggle' => 0,
+			'admin_dark'   => 0,
 			'delete_data'  => 0,
 			'tokens'       => Tokens::empty_set(),
 			'module_theme' => array(),
@@ -75,7 +76,7 @@ final class Settings {
 	/**
 	 * Color tokens the Backend Design tab can override.
 	 */
-	public const ADMIN_COLORS = array( 'color-primary', 'color-primary-foreground', 'color-foreground', 'color-muted-foreground', 'color-border', 'color-link' );
+	public const ADMIN_COLORS = array( 'color-primary', 'color-primary-foreground', 'color-foreground', 'color-muted-foreground', 'color-border', 'color-divider', 'color-input', 'color-link' );
 
 	/**
 	 * Sanitize the Backend Design values (admin screens only). Empty values are dropped.
@@ -132,6 +133,7 @@ final class Settings {
 		$out['icon_source'] = in_array( $icons, array( 'builtin', 'fa-free', 'kit' ), true ) ? $icons : 'builtin';
 		$out['scheme_toggle'] = empty( $raw['scheme_toggle'] ) ? 0 : 1;
 		$out['delete_data'] = empty( $raw['delete_data'] ) ? 0 : 1;
+		$out['admin_dark']  = isset( $raw['admin_dark'] ) ? ( empty( $raw['admin_dark'] ) ? 0 : 1 ) : (int) $old['admin_dark'];
 
 		$result        = Tokens::sanitize_set( $raw['tokens'] ?? array(), true );
 		$out['tokens'] = $result['set'];

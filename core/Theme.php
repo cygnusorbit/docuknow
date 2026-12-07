@@ -40,8 +40,8 @@ final class Theme {
 	 * @param string $scheme Default scheme.
 	 */
 	public static function scheme( $scheme ): string {
-		$value = Settings::get( 'scheme' );
-		return in_array( $value, array( 'auto', 'light', 'dark' ), true ) ? $value : (string) $scheme;
+		// P149: the public templates are light only; there is no dark mode on the frontend.
+		return 'light';
 	}
 
 	/**
@@ -99,11 +99,32 @@ final class Theme {
 	}
 
 	/**
+	 * Category box columns chosen in Frontend Design (1 to 4). Empty when the template decides.
+	 * Fewer columns on narrow screens: 4 and 3 become 2, then 1.
+	 */
+	private static function columns_css(): string {
+		$tokens = (array) Settings::get( 'tokens' );
+		$cols   = (string) ( $tokens['shared']['cat-cols'] ?? '' );
+		if ( ! preg_match( '/^[1-4]$/', $cols ) ) {
+			return '';
+		}
+		$sel = '.dk .dk-catgrid:not(.dk-catgrid--list)';
+		$css = $sel . '{grid-template-columns:repeat(' . $cols . ',minmax(0,1fr));}';
+		if ( (int) $cols > 2 ) {
+			$css .= '@media (max-width:900px){' . $sel . '{grid-template-columns:repeat(2,minmax(0,1fr));}}';
+		}
+		if ( (int) $cols > 1 ) {
+			$css .= '@media (max-width:600px){' . $sel . '{grid-template-columns:minmax(0,1fr);}}';
+		}
+		return $css;
+	}
+
+	/**
 	 * Token CSS for the front end and the Theme page preview.
 	 *
 	 * @param string $css CSS so far.
 	 */
 	public static function css( $css = '' ): string {
-		return (string) $css . Tokens::css( self::layers() );
+		return (string) $css . Tokens::css( self::layers() ) . self::columns_css();
 	}
 }

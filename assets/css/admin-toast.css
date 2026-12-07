@@ -1,6 +1,6 @@
 /* Toasts: admin notices on DocuKnow screens slide in at the top right. */
 .dk-toasts { position: fixed; top: 46px; right: 20px; z-index: 100000; display: grid; gap: 10px; width: min(380px, calc(100vw - 24px)); pointer-events: none; }
-.dk-toasts .dk-toast { position: relative; display: block; box-sizing: border-box; margin: 0; padding: 14px 40px 14px 16px; background: #fff; border: 1px solid #eaecf0; border-left: 4px solid #00b884; border-radius: 8px; box-shadow: 0 12px 24px rgba(16, 24, 40, .14), 0 2px 4px rgba(16, 24, 40, .06); color: #344054; font-size: 13px; line-height: 1.5; pointer-events: auto; opacity: 0; transform: translateX(calc(100% + 24px)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.dk-toasts .dk-toast { position: relative; display: block; box-sizing: border-box; margin: 0; padding: 14px 40px 14px 16px; background: #fff; border: 1px solid var(--dk-color-border, #eaecf0); border-left: 4px solid #00b884; border-radius: var(--dk-radius-md, 8px); box-shadow: 0 12px 24px rgba(16, 24, 40, .14), 0 2px 4px rgba(16, 24, 40, .06); color: var(--dk-color-foreground, #344054); font-size: 13px; line-height: 1.5; pointer-events: auto; opacity: 0; transform: translateX(calc(100% + 24px)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
 .dk-toasts .dk-toast.is-in { opacity: 1; transform: translateX(0); }
 .dk-toasts .dk-toast.is-out { opacity: 0; transform: translateX(calc(100% + 24px)); }
 .dk-toasts .dk-toast p { margin: 0; padding: 0; font-size: 13px; }
@@ -9,9 +9,9 @@
 .dk-toasts .dk-toast--error { border-left-color: #d92d20; background: #fff5f4; }
 .dk-toasts .dk-toast--warning { border-left-color: #f79009; background: #fffaf0; }
 .dk-toasts .dk-toast--info { border-left-color: #2e90fa; background: #f5faff; }
-.dk-toasts .dk-toast .notice-dismiss { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #475467; cursor: pointer; }
+.dk-toasts .dk-toast .notice-dismiss { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--dk-color-muted-foreground, #475467); cursor: pointer; }
 .dk-toasts .dk-toast .notice-dismiss:hover { background: rgba(16, 24, 40, .06); }
 .dk-toasts .dk-toast .notice-dismiss::before { content: "\00d7"; display: block; width: 24px; height: 24px; margin: 0; background: none; color: inherit; font: 400 20px/24px sans-serif; text-align: center; }
-.dk-toasts .dk-toast .button, .dk-toasts .dk-toast a { color: #027a48; }
+.dk-toasts .dk-toast .button, .dk-toasts .dk-toast a { color: var(--dk-color-link, #027a48); }
 @media (max-width: 782px) { .dk-toasts { top: 56px; right: 12px; } }
 @media (prefers-reduced-motion: reduce) { .dk-toasts .dk-toast { transform: none; transition: opacity .2s ease; } .dk-toasts .dk-toast.is-out { transform: none; } }

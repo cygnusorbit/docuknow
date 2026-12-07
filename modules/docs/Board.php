@@ -281,7 +281,6 @@ final class Board {
 		$q      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$order  = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'date';
 		$dir    = isset( $_GET['order'] ) && 'asc' === strtolower( sanitize_key( wp_unslash( $_GET['order'] ) ) ) ? 'ASC' : 'DESC';
-		$month  = isset( $_GET['m'] ) ? preg_replace( '/[^0-9]/', '', sanitize_text_field( wp_unslash( $_GET['m'] ) ) ) : '';
 		$author = isset( $_GET['author'] ) ? absint( wp_unslash( $_GET['author'] ) ) : 0;
 		$cat    = isset( $_GET['cat'] ) ? absint( wp_unslash( $_GET['cat'] ) ) : 0;
 		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
@@ -296,7 +295,7 @@ final class Board {
 		}
 		$args = array(
 			'post_type'           => Components::POST_TYPE,
-			'post_status'         => in_array( $status, array( 'publish', 'draft', 'pending', 'private' ), true ) ? $status : array( 'publish', 'draft', 'pending', 'private' ),
+			'post_status'         => in_array( $status, array( 'publish', 'draft', 'pending', 'private', 'trash' ), true ) ? $status : array( 'publish', 'draft', 'pending', 'private' ),
 			'posts_per_page'      => $per,
 			'paged'               => $paged,
 			'orderby'             => $order,
@@ -305,10 +304,6 @@ final class Board {
 			'author'              => $author ?: '',
 			'ignore_sticky_posts' => true,
 		);
-		if ( 6 === strlen( $month ) ) {
-			$args['year']     = (int) substr( $month, 0, 4 );
-			$args['monthnum'] = (int) substr( $month, 4, 2 );
-		}
 		$tax_query = array();
 		if ( $cat ) {
 			$tax_query[] = array( 'taxonomy' => Components::TAX_CAT, 'field' => 'term_id', 'terms' => array( $cat ) );
@@ -321,7 +316,7 @@ final class Board {
 		}
 		$query = new \WP_Query( $args );
 		$base  = admin_url( 'admin.php' );
-		$keep  = array_filter( array( 'page' => self::SLUG, 'product' => $product ? $product : '', 's' => $q, 'm' => $month, 'author' => $author, 'cat' => $cat, 'status' => $status, 'per' => 20 === $per ? '' : $per, 'orderby' => 'date' === $order ? '' : $order, 'order' => 'DESC' === $dir ? '' : 'asc' ) );
+		$keep  = array_filter( array( 'page' => self::SLUG, 'product' => $product ? $product : '', 's' => $q, 'author' => $author, 'cat' => $cat, 'status' => $status, 'per' => 20 === $per ? '' : $per, 'orderby' => 'date' === $order ? '' : $order, 'order' => 'DESC' === $dir ? '' : 'asc' ) );
 		$sort  = static function ( string $key ) use ( $base, $keep, $order, $dir ): string {
 			$next = ( $order === $key && 'ASC' === $dir ) ? 'desc' : 'asc';
 			return esc_url( add_query_arg( array_merge( $keep, array( 'orderby' => $key, 'order' => $next ) ), $base ) );
@@ -336,25 +331,40 @@ final class Board {
 		foreach ( array( 'date' => __( 'Order: Date', 'docuknow' ), 'title' => __( 'Order: Title', 'docuknow' ), 'modified' => __( 'Order: Last modified', 'docuknow' ) ) as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $order, $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select><select name="m" aria-label="' . esc_attr__( 'Dates', 'docuknow' ) . '"><option value="">' . esc_html__( 'All Dates', 'docuknow' ) . '</option>';
-		global $wpdb;
-		$months = $wpdb->get_results( $wpdb->prepare( "SELECT DISTINCT YEAR(post_date) AS y, MONTH(post_date) AS m FROM {$wpdb->posts} WHERE post_type = %s AND post_status <> 'auto-draft' AND post_status <> 'trash' ORDER BY post_date DESC LIMIT 36", Components::POST_TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- admin filter list.
-		foreach ( (array) $months as $row ) {
-			$value = sprintf( '%04d%02d', $row->y, $row->m );
-			echo '<option value="' . esc_attr( $value ) . '"' . selected( $month, $value, false ) . '>' . esc_html( wp_date( 'F Y', gmmktime( 0, 0, 0, (int) $row->m, 1, (int) $row->y ) ) ) . '</option>';
-		}
 		echo '</select>';
 		wp_dropdown_users( array( 'name' => 'author', 'selected' => $author, 'show_option_all' => __( 'All Authors', 'docuknow' ), 'capability' => 'edit_posts' ) );
 		wp_dropdown_categories( array( 'taxonomy' => Components::TAX_CAT, 'name' => 'cat', 'selected' => $cat, 'show_option_all' => __( 'All Categories', 'docuknow' ), 'hide_empty' => false, 'hierarchical' => true, 'include' => $product ? ( Product::term_ids( Components::TAX_CAT, $product ) ? Product::term_ids( Components::TAX_CAT, $product ) : array( 0 ) ) : array() ) );
 		echo '<select name="status" aria-label="' . esc_attr__( 'Doc Status', 'docuknow' ) . '"><option value="">' . esc_html__( 'Doc Status', 'docuknow' ) . '</option>';
-		foreach ( array( 'publish' => __( 'Published', 'docuknow' ), 'draft' => __( 'Draft', 'docuknow' ), 'pending' => __( 'Pending', 'docuknow' ), 'private' => __( 'Private', 'docuknow' ) ) as $k => $label ) {
+		foreach ( array( 'publish' => __( 'Published', 'docuknow' ), 'draft' => __( 'Draft', 'docuknow' ), 'pending' => __( 'Pending', 'docuknow' ), 'private' => __( 'Private', 'docuknow' ), 'trash' => __( 'Trash', 'docuknow' ) ) as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $status, $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Filter', 'docuknow' ) . '</button></form>';
 
 		echo '<form class="dkx-card dkt" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_board_bulk" /><input type="hidden" name="product" value="' . esc_attr( (string) $product ) . '" />';
 		wp_nonce_field( 'docuknow_board_bulk' );
-		echo '<div class="dkt-bulk"><select name="bulk" aria-label="' . esc_attr__( 'Bulk action', 'docuknow' ) . '"><option value="">' . esc_html__( 'Bulk actions', 'docuknow' ) . '</option><option value="publish">' . esc_html__( 'Publish', 'docuknow' ) . '</option><option value="draft">' . esc_html__( 'Move to draft', 'docuknow' ) . '</option><option value="trash">' . esc_html__( 'Move to Trash', 'docuknow' ) . '</option></select><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Apply', 'docuknow' ) . '</button></div>';
+		$count = static function ( $st ) use ( $product ): int {
+			$q_args = array( 'post_type' => Components::POST_TYPE, 'post_status' => $st, 'posts_per_page' => 1, 'fields' => 'ids', 'ignore_sticky_posts' => true );
+			if ( $product ) {
+				$q_args['tax_query'] = array( array( 'taxonomy' => Product::TAX, 'field' => 'term_id', 'terms' => array( $product ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- admin count.
+			}
+			return (int) ( new \WP_Query( $q_args ) )->found_posts;
+		};
+		$views = array(
+			'' => array( __( 'All', 'docuknow' ), $count( array( 'publish', 'draft', 'pending', 'private' ) ) ),
+			'publish' => array( __( 'Published', 'docuknow' ), $count( 'publish' ) ),
+			'draft' => array( __( 'Drafts', 'docuknow' ), $count( 'draft' ) ),
+		);
+		$links = array();
+		foreach ( $views as $key => $view ) {
+			$url     = add_query_arg( array_filter( array( 'page' => self::SLUG, 'product' => $product ? $product : '', 'status' => $key ) ), $base );
+			$links[] = '<a href="' . esc_url( $url ) . '"' . ( $status === $key ? ' class="is-current" aria-current="page"' : '' ) . '>' . esc_html( $view[0] ) . ' <span class="dkt-views__n">(' . (int) $view[1] . ')</span></a>';
+		}
+		$trashed = $count( 'trash' );
+		if ( $trashed || 'trash' === $status ) {
+			$links[] = '<a href="' . esc_url( add_query_arg( array_filter( array( 'page' => self::SLUG, 'product' => $product ? $product : '', 'status' => 'trash' ) ), $base ) ) . '"' . ( 'trash' === $status ? ' class="is-current" aria-current="page"' : '' ) . '>' . esc_html__( 'Trash', 'docuknow' ) . ' <span class="dkt-views__n">(' . $trashed . ')</span></a>';
+		}
+		$views_html = '<nav class="dkt-views" aria-label="' . esc_attr__( 'Filter by status', 'docuknow' ) . '">' . implode( '<span class="dkt-views__sep" aria-hidden="true">|</span>', $links ) . '</nav>';
+		echo '<div class="dkt-bulk"><select name="bulk" aria-label="' . esc_attr__( 'Bulk action', 'docuknow' ) . '"><option value="">' . esc_html__( 'Bulk actions', 'docuknow' ) . '</option>' . ( 'trash' === $status ? '<option value="untrash">' . esc_html__( 'Restore', 'docuknow' ) . '</option><option value="delete">' . esc_html__( 'Delete permanently', 'docuknow' ) . '</option>' : '<option value="publish">' . esc_html__( 'Publish', 'docuknow' ) . '</option><option value="draft">' . esc_html__( 'Move to draft', 'docuknow' ) . '</option><option value="trash">' . esc_html__( 'Move to Trash', 'docuknow' ) . '</option>' ) . '</select><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Apply', 'docuknow' ) . '</button>' . $views_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		echo '<div class="dkt-wrap"><table class="dkt-table"><thead><tr><th class="dkt-check"><input type="checkbox" data-dkt-all aria-label="' . esc_attr__( 'Select all', 'docuknow' ) . '" /></th>';
 		echo '<th><a href="' . $sort( 'title' ) . '">' . esc_html__( 'Title', 'docuknow' ) . '</a></th><th>' . esc_html__( 'Author', 'docuknow' ) . '</th><th>' . esc_html__( 'Doc Category', 'docuknow' ) . '</th><th>' . esc_html__( 'Knowledge Base', 'docuknow' ) . '</th><th>' . esc_html__( 'Helpful', 'docuknow' ) . '</th><th><a href="' . $sort( 'date' ) . '">' . esc_html__( 'Date', 'docuknow' ) . '</a></th><th class="dkt-act">' . esc_html__( 'Action', 'docuknow' ) . '</th></tr></thead><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $sort() escapes.
 		if ( ! $query->have_posts() ) {
@@ -368,13 +378,17 @@ final class Board {
 			$edit = get_edit_post_link( $doc, 'raw' );
 			$view = get_permalink( $doc );
 			$trash = get_delete_post_link( $doc->ID );
+			$is_trash = 'trash' === $doc->post_status;
+			$menu = $is_trash
+				? '<a href="' . esc_url( wp_nonce_url( admin_url( 'post.php?post=' . $doc->ID . '&action=untrash' ), 'untrash-post_' . $doc->ID ) ) . '">' . esc_html__( 'Restore', 'docuknow' ) . '</a><a href="' . esc_url( (string) get_delete_post_link( $doc->ID, '', true ) ) . '">' . esc_html__( 'Delete permanently', 'docuknow' ) . '</a>'
+				: '<a href="' . esc_url( (string) $edit ) . '">' . esc_html__( 'Edit', 'docuknow' ) . '</a><a href="' . esc_url( (string) $view ) . '">' . esc_html__( 'View', 'docuknow' ) . '</a>' . ( $trash ? '<a href="' . esc_url( $trash ) . '">' . esc_html__( 'Trash', 'docuknow' ) . '</a>' : '' );
 			echo '<tr><td class="dkt-check"><input type="checkbox" name="docs[]" value="' . esc_attr( (string) $doc->ID ) . '" aria-label="' . esc_attr( get_the_title( $doc ) ) . '" /></td>';
-			echo '<td><a class="dkt-title" href="' . esc_url( (string) $edit ) . '">' . esc_html( get_the_title( $doc ) ?: __( '(no title)', 'docuknow' ) ) . '</a>' . ( 'publish' === $doc->post_status ? '' : ' ' . Ui::tag( $doc->post_status ) ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<td>' . ( $is_trash ? '<span class="dkt-title">' : '<a class="dkt-title" href="' . esc_url( (string) $edit ) . '">' ) . esc_html( get_the_title( $doc ) ?: __( '(no title)', 'docuknow' ) ) . ( $is_trash ? '</span>' : '</a>' ) . ( 'publish' === $doc->post_status ? '' : ' ' . Ui::tag( $doc->post_status ) ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>' . esc_html( (string) get_the_author_meta( 'display_name', (int) $doc->post_author ) ) . '</td>';
 			echo '<td>' . ( is_string( $cats ) && $cats ? wp_kses_post( $cats ) : '&mdash;' ) . '</td><td>' . ( is_string( $kbs ) && $kbs ? wp_kses_post( $kbs ) : '&mdash;' ) . '</td>';
 			echo '<td>' . esc_html( (string) $yes ) . ' / ' . esc_html( (string) $no ) . '</td>';
 			echo '<td>' . esc_html( get_the_date( 'n/j/Y', $doc ) ) . '</td>';
-			echo '<td class="dkt-act"><details class="dkt-menu"><summary aria-label="' . esc_attr__( 'Actions', 'docuknow' ) . '">' . Icons::get( 'dots' ) . '</summary><div class="dkt-menu__box"><a href="' . esc_url( (string) $edit ) . '">' . esc_html__( 'Edit', 'docuknow' ) . '</a><a href="' . esc_url( (string) $view ) . '">' . esc_html__( 'View', 'docuknow' ) . '</a>' . ( $trash ? '<a href="' . esc_url( $trash ) . '">' . esc_html__( 'Trash', 'docuknow' ) . '</a>' : '' ) . '</div></details></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+			echo '<td class="dkt-act"><details class="dkt-menu"><summary aria-label="' . esc_attr__( 'Actions', 'docuknow' ) . '">' . Icons::get( 'dots' ) . '</summary><div class="dkt-menu__box">' . $menu . '</div></details></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 		}
 		echo '</tbody></table></div>';
 		$total = (int) $query->found_posts;
@@ -409,6 +423,10 @@ final class Board {
 			}
 			if ( 'trash' === $action && current_user_can( 'delete_post', $id ) ) {
 				wp_trash_post( $id );
+			} elseif ( 'untrash' === $action && current_user_can( 'delete_post', $id ) ) {
+				wp_untrash_post( $id );
+			} elseif ( 'delete' === $action && current_user_can( 'delete_post', $id ) && 'trash' === get_post_status( $id ) ) {
+				wp_delete_post( $id, true );
 			} elseif ( in_array( $action, array( 'publish', 'draft' ), true ) && ( 'draft' === $action || current_user_can( 'publish_post', $id ) ) ) {
 				wp_update_post( array( 'ID' => $id, 'post_status' => $action ) );
 			}
@@ -472,6 +490,7 @@ final class Board {
 		Ui::open(
 			__( 'Documentation', 'docuknow' ),
 			array(
+				array( __( 'Find and replace', 'docuknow' ), '#' . FindReplace::ANCHOR, false, 'search' ),
 				array( __( 'Classic UI', 'docuknow' ), admin_url( 'edit.php?post_type=' . Components::POST_TYPE ), false, 'file' ),
 				$grid
 					? array( '', admin_url( 'admin.php?page=' . self::SLUG . '&product=' . $product ), false, 'list', __( 'Table view', 'docuknow' ) )
@@ -481,6 +500,7 @@ final class Board {
 		);
 		echo Product::crumb( $product, self::SLUG, 'docs' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
 		Product::multi_form( $product );
+		FindReplace::panel( $product );
 		if ( ! $grid ) {
 			self::table();
 			Ui::close();

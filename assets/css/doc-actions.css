@@ -1,0 +1,24 @@
+/* DocuKnow doc page extras: action row, open menu, table of contents options. */
+.dk-doc__actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.dk-act-menu{position:relative}
+.dk-act-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dk-act-menu>summary::-webkit-details-marker{display:none}
+.dk-act-menu>summary svg{width:14px;height:14px;transform:rotate(90deg)}
+.dk-act-menu[open]>summary svg{transform:rotate(-90deg)}
+.dk-act-menu__list{position:absolute;z-index:20;inset-inline-start:0;top:calc(100% + 6px);min-width:220px;margin:0;padding:6px;list-style:none;background:var(--dk-color-card,#fff);color:var(--dk-color-foreground,#111);border:1px solid var(--dk-color-border,#e2e8f0);border-radius:var(--dk-radius-md,8px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.dk-act-menu__list li{margin:0}
+.dk-act-menu__list a{display:block;padding:8px 10px;border-radius:var(--dk-radius-sm,6px);color:inherit;text-decoration:none;font-size:.9em}
+.dk-act-menu__list a:hover,.dk-act-menu__list a:focus-visible{background:var(--dk-color-muted,rgba(127,127,127,.12))}
+.dk-doc__actions [hidden]{display:none}
+.dk-toc.is-numbered ul{counter-reset:dktoc;list-style:none;padding-inline-start:0}
+.dk-toc.is-numbered li.dk-toc__l2{counter-increment:dktoc;counter-reset:dktoc3}
+.dk-toc.is-numbered li.dk-toc__l2>a::before{content:counter(dktoc) ". ";opacity:.7}
+.dk-toc.is-numbered li.dk-toc__l3{counter-increment:dktoc3}
+.dk-toc.is-numbered li.dk-toc__l3>a::before{content:counter(dktoc) "." counter(dktoc3) " ";opacity:.7}
+.dk-toc__toggle{all:unset;cursor:pointer;display:flex;width:100%;justify-content:space-between;align-items:center;font:inherit;font-weight:600}
+.dk-toc__toggle::after{content:"";width:.5em;height:.5em;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.dk-toc__toggle[aria-expanded="true"]::after{transform:rotate(-135deg)}
+.dk-toc.is-closed .dk-list{display:none}
+.dk-doc--toc-static .dk-doc__side{position:static}
+@media (prefers-reduced-motion:reduce){.dk-toc__toggle::after{transition:none}}
+@media print{.dk-doc__actions{display:none}}

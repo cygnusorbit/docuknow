@@ -1,38 +1,42 @@
 /* DocuKnow content screens (All Docs, Add New, Categories, Releases, Plans): same mint look as the DocuKnow pages. */
-body[class*="post-type-dk_"], body[class*="taxonomy-dk_"] { --dkl: #00b884; --dkl-h: #00a374; --dkl-border: #f2f4f7; }
-body[class*="post-type-dk_"] .wrap > h1.wp-heading-inline, body[class*="taxonomy-dk_"] .wrap > h1 { font-size: 22px; font-weight: 600; color: #344054; }
-body[class*="post-type-dk_"] .page-title-action, body[class*="taxonomy-dk_"] .page-title-action { height: 38px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--dkl); color: #fff; font-size: 14px; font-weight: 600; line-height: 38px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
-body[class*="post-type-dk_"] .page-title-action:hover, body[class*="taxonomy-dk_"] .page-title-action:hover { background: var(--dkl-h); color: #fff; }
-body[class*="post-type-dk_"] .button-primary, body[class*="taxonomy-dk_"] .button-primary { border-color: var(--dkl); border-radius: 8px; background: var(--dkl); font-weight: 600; }
+body[class*="post-type-dk_"], body[class*="taxonomy-dk_"] { --dkl: var(--dk-color-primary, #047857); --dkl-h: var(--dk-color-primary-hover, #065f46); --dkl-border: var(--dk-color-border, #f2f4f7); }
+body[class*="post-type-dk_"] .wrap > h1.wp-heading-inline, body[class*="taxonomy-dk_"] .wrap > h1 { font-size: 22px; font-weight: 600; color: var(--dk-color-foreground, #344054); }
+body[class*="post-type-dk_"] .page-title-action, body[class*="taxonomy-dk_"] .page-title-action { height: 38px; padding: 0 14px; border: 0; border-radius: var(--dk-radius-md, 8px); background: var(--dkl); color: var(--dk-color-primary-foreground, #fff); font-size: 14px; font-weight: 600; line-height: 38px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+body[class*="post-type-dk_"] .page-title-action:hover, body[class*="taxonomy-dk_"] .page-title-action:hover { background: var(--dkl-h); color: var(--dk-color-primary-foreground, #fff); }
+body[class*="post-type-dk_"] .button-primary, body[class*="taxonomy-dk_"] .button-primary { border-color: var(--dkl); border-radius: var(--dk-radius-md, 8px); background: var(--dkl); font-weight: 600; }
 body[class*="post-type-dk_"] .button-primary:hover, body[class*="taxonomy-dk_"] .button-primary:hover { border-color: var(--dkl-h); background: var(--dkl-h); }
-body[class*="post-type-dk_"] .button:not(.button-primary), body[class*="taxonomy-dk_"] .button:not(.button-primary) { border-color: #d0d5dd; border-radius: 8px; color: #344054; font-weight: 500; }
-body[class*="post-type-dk_"] .wp-list-table, body[class*="taxonomy-dk_"] .wp-list-table { border: 1px solid var(--dkl-border); border-radius: 8px; box-shadow: none; overflow: hidden; }
-body[class*="post-type-dk_"] .wp-list-table thead th, body[class*="taxonomy-dk_"] .wp-list-table thead th { background: #f9fafb; color: #344054; font-weight: 600; }
-body[class*="post-type-dk_"] .wp-list-table a.row-title, body[class*="taxonomy-dk_"] .wp-list-table a.row-title { color: #344054; font-weight: 600; }
+body[class*="post-type-dk_"] .button:not(.button-primary), body[class*="taxonomy-dk_"] .button:not(.button-primary) { border-color: var(--dk-color-input, #d0d5dd); border-radius: var(--dk-radius-md, 8px); color: var(--dk-color-foreground, #344054); font-weight: 500; }
+body[class*="post-type-dk_"] .wp-list-table, body[class*="taxonomy-dk_"] .wp-list-table { border: 1px solid var(--dkl-border); border-radius: var(--dk-radius-md, 8px); box-shadow: none; overflow: hidden; }
+body[class*="post-type-dk_"] .wp-list-table thead th, body[class*="taxonomy-dk_"] .wp-list-table thead th { background: #f9fafb; color: var(--dk-color-foreground, #344054); font-weight: 600; }
+body[class*="post-type-dk_"] .wp-list-table a.row-title, body[class*="taxonomy-dk_"] .wp-list-table a.row-title { color: var(--dk-color-foreground, #344054); font-weight: 600; }
 body[class*="post-type-dk_"] .wp-list-table a.row-title:hover, body[class*="taxonomy-dk_"] .wp-list-table a.row-title:hover { color: var(--dkl-h); }
-body[class*="post-type-dk_"] .subsubsub a.current, body[class*="taxonomy-dk_"] .subsubsub a.current { color: #027a48; }
-body[class*="post-type-dk_"] .postbox, body[class*="taxonomy-dk_"] .postbox { border-color: var(--dkl-border); border-radius: 8px; box-shadow: none; }
+body[class*="post-type-dk_"] .subsubsub a.current, body[class*="taxonomy-dk_"] .subsubsub a.current { color: var(--dk-color-link, #027a48); }
+body[class*="post-type-dk_"] .postbox, body[class*="taxonomy-dk_"] .postbox { border-color: var(--dkl-border); border-radius: var(--dk-radius-md, 8px); box-shadow: none; }
 body[class*="post-type-dk_"] .postbox-header, body[class*="taxonomy-dk_"] .postbox-header { border-color: var(--dkl-border); }
 body[class*="post-type-dk_"] input:focus, body[class*="post-type-dk_"] select:focus, body[class*="post-type-dk_"] textarea:focus, body[class*="taxonomy-dk_"] input:focus, body[class*="taxonomy-dk_"] select:focus { border-color: var(--dkl); box-shadow: 0 0 0 1px var(--dkl); }
 
 /* Category and tag screens */
 body[class*="taxonomy-dk_"] .wrap { margin-top: 20px; }
-body[class*="taxonomy-dk_"] .wrap > h1 { padding: 14px 20px; background: #fff; border: 1px solid var(--dkl-border); border-radius: 8px; }
+body[class*="taxonomy-dk_"] .wrap > h1 { padding: 14px 20px; background: #fff; border: 1px solid var(--dkl-border); border-radius: var(--dk-radius-md, 8px); }
 body[class*="taxonomy-dk_"] #col-left .form-wrap, body[class*="taxonomy-dk_"] #col-right .tablenav, body[class*="post-type-dk_"] .tablenav.top { margin-top: 0; }
-body[class*="taxonomy-dk_"] #col-left .form-wrap { padding: 20px; background: #fff; border: 1px solid var(--dkl-border); border-radius: 8px; }
-body[class*="taxonomy-dk_"] #col-left .form-wrap > h2 { margin-top: 0; font-size: 18px; font-weight: 600; color: #344054; }
-body[class*="taxonomy-dk_"] .form-field label { color: #344054; font-weight: 500; }
-body[class*="taxonomy-dk_"] .form-field input[type="text"], body[class*="taxonomy-dk_"] .form-field input[type="number"], body[class*="taxonomy-dk_"] .form-field textarea, body[class*="taxonomy-dk_"] .form-field select, body[class*="post-type-dk_"] .search-box input[type="search"], body[class*="taxonomy-dk_"] .search-box input[type="search"] { border: 1px solid #d0d5dd; border-radius: 8px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+body[class*="taxonomy-dk_"] #col-left .form-wrap { padding: 20px; background: #fff; border: 1px solid var(--dkl-border); border-radius: var(--dk-radius-md, 8px); }
+body[class*="taxonomy-dk_"] #col-left .form-wrap > h2 { margin-top: 0; font-size: 18px; font-weight: 600; color: var(--dk-color-foreground, #344054); }
+body[class*="taxonomy-dk_"] .form-field label { color: var(--dk-color-foreground, #344054); font-weight: 500; }
+body[class*="taxonomy-dk_"] .form-field input[type="text"], body[class*="taxonomy-dk_"] .form-field input[type="number"], body[class*="taxonomy-dk_"] .form-field textarea, body[class*="taxonomy-dk_"] .form-field select, body[class*="post-type-dk_"] .search-box input[type="search"], body[class*="taxonomy-dk_"] .search-box input[type="search"] { border: 1px solid var(--dk-color-input, #d0d5dd); border-radius: var(--dk-radius-md, 8px); box-shadow: 0 1px 2px rgba(16,24,40,.05); }
 body[class*="taxonomy-dk_"] .form-field input[type="text"], body[class*="taxonomy-dk_"] .form-field input[type="number"], body[class*="taxonomy-dk_"] .form-field select, body[class*="post-type-dk_"] .search-box input[type="search"], body[class*="taxonomy-dk_"] .search-box input[type="search"] { min-height: 38px; }
-body[class*="post-type-dk_"] .wp-list-table a, body[class*="taxonomy-dk_"] .wp-list-table a, body[class*="post-type-dk_"] .subsubsub a, body[class*="taxonomy-dk_"] .tablenav a { color: #027a48; }
-body[class*="post-type-dk_"] .wp-list-table a.row-title, body[class*="taxonomy-dk_"] .wp-list-table a.row-title { color: #344054; }
+body[class*="post-type-dk_"] .wp-list-table a, body[class*="taxonomy-dk_"] .wp-list-table a, body[class*="post-type-dk_"] .subsubsub a, body[class*="taxonomy-dk_"] .tablenav a { color: var(--dk-color-link, #027a48); }
+body[class*="post-type-dk_"] .wp-list-table a.row-title, body[class*="taxonomy-dk_"] .wp-list-table a.row-title { color: var(--dk-color-foreground, #344054); }
 body[class*="post-type-dk_"] .wp-list-table .row-actions a.submitdelete, body[class*="taxonomy-dk_"] .wp-list-table .row-actions a.delete { color: #d92d20; }
 body[class*="taxonomy-dk_"] .wp-list-table tbody td, body[class*="taxonomy-dk_"] .wp-list-table tbody th { padding: 14px 10px; }
 body[class*="taxonomy-dk_"] .wp-list-table.striped > tbody > :nth-child(odd) { background: #fcfcfd; }
-body[class*="taxonomy-dk_"] .tablenav .button, body[class*="taxonomy-dk_"] .search-box .button { height: 38px; border-color: #d0d5dd; border-radius: 8px; color: #344054; font-weight: 500; line-height: 36px; }
+body[class*="taxonomy-dk_"] .tablenav .button, body[class*="taxonomy-dk_"] .search-box .button { height: 38px; border-color: var(--dk-color-input, #d0d5dd); border-radius: var(--dk-radius-md, 8px); color: var(--dk-color-foreground, #344054); font-weight: 500; line-height: 36px; }
 body[class*="taxonomy-dk_"] .tablenav-pages .button, body[class*="post-type-dk_"] .tablenav-pages .button { min-width: 32px; border-radius: 6px; }
 body[class*="taxonomy-dk_"] #screen-meta-links .button { border-color: var(--dkl-border); border-radius: 0 0 8px 8px; }
-body[class*="post-type-dk_"] .page-title-action.dk-classic-bridge, body[class*="taxonomy-dk_"] .page-title-action.dk-classic-bridge { margin-left: 8px; border: 1px solid #d0d5dd; background: #fff; color: #344054; font-weight: 500; text-decoration: none; }
-body[class*="post-type-dk_"] .page-title-action.dk-classic-bridge:hover, body[class*="taxonomy-dk_"] .page-title-action.dk-classic-bridge:hover { background: #f9fafb; color: #344054; }
+body[class*="post-type-dk_"] .page-title-action.dk-classic-bridge, body[class*="taxonomy-dk_"] .page-title-action.dk-classic-bridge { margin-left: 8px; border: 1px solid var(--dk-color-input, #d0d5dd); background: #fff; color: var(--dk-color-foreground, #344054); font-weight: 500; text-decoration: none; }
+body[class*="post-type-dk_"] .page-title-action.dk-classic-bridge:hover, body[class*="taxonomy-dk_"] .page-title-action.dk-classic-bridge:hover { background: #f9fafb; color: var(--dk-color-foreground, #344054); }
 body[class*="taxonomy-dk_"] .wrap > h1 { display: inline-block; vertical-align: middle; }
 body[class*="taxonomy-dk_"] .page-title-action.dk-classic-bridge { vertical-align: middle; }
+
+/* Divider lines on list screens follow Backend Design. */
+body[class*="post-type-dk_"] .postbox-header, body[class*="taxonomy-dk_"] .postbox-header { border-color: var(--dk-color-divider, var(--dkl-border)); }
+body[class*="post-type-dk_"] .wp-list-table thead th, body[class*="taxonomy-dk_"] .wp-list-table thead th { border-bottom-color: var(--dk-color-divider, var(--dkl-border)); }

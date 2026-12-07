@@ -11,7 +11,6 @@
 		return;
 	}
 
-	var body = document.querySelector( '.dkx-body' );
 	var aliases = { layout: 'design', preview: 'design' };
 
 	function show( key ) {
@@ -27,9 +26,6 @@
 		}
 		if ( ! found ) {
 			key = 'general';
-		}
-		if ( body ) {
-			body.classList.toggle( 'has-aside', 'design' === key );
 		}
 		for ( i = 0; i < panels.length; i++ ) {
 			panels[ i ].hidden = panels[ i ].getAttribute( 'data-dkx-panel' ) !== key;

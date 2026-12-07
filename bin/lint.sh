@@ -13,5 +13,8 @@ done < <(find . -name '*.json' -not -path './vendor/*' -not -path './.patch-back
 if [ -f tests/smoke.php ]; then
 	php tests/smoke.php || fail=1
 fi
+if [ -f tests/ai-ready.php ]; then
+	php tests/ai-ready.php || fail=1
+fi
 [ "$fail" -eq 0 ] && echo "lint: OK" || echo "lint: FAILED"
 exit "$fail"

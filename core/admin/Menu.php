@@ -29,6 +29,7 @@ final class Menu {
 		add_filter( 'submenu_file', array( self::class, 'highlight_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( ThemePage::class, 'enqueue' ) );
 		add_action( 'admin_enqueue_scripts', array( Ui::class, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( Ui::class, 'body_class' ) );
 	}
 
 	/**
@@ -37,7 +38,7 @@ final class Menu {
 	 * @return string[]
 	 */
 	public static function tab_slugs(): array {
-		return array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro' );
+		return array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG );
 	}
 
 	/**
@@ -84,7 +85,7 @@ final class Menu {
 			self::SLUG,
 			__( 'Settings', 'docuknow' ),
 			__( 'Settings', 'docuknow' ),
-			'manage_options',
+			\DocuKnow\Core\Caps::get( 'settings' ),
 			self::THEME,
 			array( ThemePage::class, 'render' )
 		);

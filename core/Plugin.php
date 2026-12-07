@@ -21,10 +21,18 @@ final class Plugin {
 		Theme::init();
 		Modules::init();
 		Admin\Menu::init();
+		Admin\TemplatesPage::init();
 		\DocuKnow\Modules\Docs\Module::register();
 		\DocuKnow\Modules\Changelog\Module::register();
 		\DocuKnow\Modules\Pricing\Module::register();
 		Templates::init();
+		Features::init();
+		Admin\FeaturesPage::init();
+		Mcp::init();
+		Admin\McpPage::init();
+		\DocuKnow\Modules\Docs\AiReady::capture();
+		Stats::init();
+		Caps::init();
 		// @dk-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		do_action( 'docuknow_loaded' );

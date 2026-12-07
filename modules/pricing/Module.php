@@ -110,13 +110,30 @@ final class Module {
 	}
 
 	/**
+	 * Product the plan being saved belongs to (set by the Pricing screen before it saves).
+	 *
+	 * @var int
+	 */
+	private static $product = 0;
+
+	/**
+	 * Tell the free limit which product a plan is being saved into.
+	 *
+	 * @param int $product Product ID.
+	 */
+	public static function for_product( int $product ): void {
+		self::$product = $product;
+	}
+
+	/**
 	 * Number of published plans other than one post.
 	 *
 	 * @param int $except Post ID to leave out.
 	 */
-	private static function published_count( int $except ): int {
+	private static function published_count( int $except, int $product = 0 ): int {
 		$ids = get_posts(
 			array(
+				'tax_query'      => $product ? array( array( 'taxonomy' => Products::TAX, 'terms' => array( $product ) ) ) : array(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 4 rows.
 				'post_type'      => self::POST_TYPE,
 				'post_status'    => 'publish',
 				'posts_per_page' => self::FREE_LIMIT + 1,
@@ -142,7 +159,12 @@ final class Module {
 			return $data;
 		}
 		$id = is_array( $postarr ) && isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
-		if ( self::published_count( $id ) >= self::FREE_LIMIT ) {
+		$product = self::$product;
+		if ( ! $product && $id ) {
+			$own     = wp_get_object_terms( $id, Products::TAX, array( 'fields' => 'ids' ) );
+			$product = ( is_array( $own ) && $own ) ? (int) $own[0] : 0;
+		}
+		if ( self::published_count( $id, $product ) >= self::FREE_LIMIT ) {
 			$data['post_status'] = 'draft';
 			set_transient( 'docuknow_plan_limit_' . get_current_user_id(), 1, 60 );
 		}

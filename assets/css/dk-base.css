@@ -14,7 +14,7 @@
 .dk {
 	font-family: var(--dk-font-family, inherit);
 	font-size: var(--dk-fs-body);
-	line-height: 1.5;
+	line-height: var(--dk-lh-body, 1.5);
 	color: var(--dk-color-foreground);
 	background: var(--dk-color-background);
 	-webkit-text-size-adjust: 100%;
@@ -287,7 +287,8 @@
 }
 
 .dk-doc {
-	max-width: 1120px;
+	max-width: none;
+	width: 100%;
 	margin: 0 auto;
 }
 
@@ -1092,3 +1093,50 @@ main:has(.entry-content > .dk.alignwide) .wp-block-post-title {
 	margin-left: auto;
 	margin-right: auto;
 }
+
+/* P131 doc media fit: images, figures, tables and code never exceed the article column. */
+.dk-doc__grid > * { min-width: 0; }
+.dk-doc__content { min-width: 0; overflow-wrap: anywhere; }
+.dk-doc__content img,
+.dk-doc__content video,
+.dk-doc__content iframe,
+.dk-doc__content svg { max-width: 100%; height: auto; }
+.dk-doc__content figure { margin: 1.25em 0; max-width: 100%; }
+.dk-doc__content figure img { display: block; margin: 0 auto; border-radius: var(--dk-radius, 8px); border: 1px solid var(--dk-color-border, #e5e7eb); }
+.dk-doc__content figcaption { margin-top: 6px; text-align: center; font-size: .875em; color: var(--dk-color-muted-foreground, #6b7280); }
+.dk-doc__content pre { max-width: 100%; overflow-x: auto; }
+.dk-doc__content table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* P133 doc full width: the doc template fills the page width; the theme's content cap is lifted for it. */
+.single-dk_doc .entry-content,
+.single-dk_doc .wp-block-post-content { max-width: none; }
+/* P134 theme wide width: the doc follows the active theme's wide size (same column as the page title and header). */
+.single-dk_doc .entry-content > .dk-doc,
+.single-dk_doc .wp-block-post-content > .dk-doc { max-width: var(--wp--style--global--wide-size, 1340px); width: 100%; margin-left: auto; margin-right: auto; }
+
+/* P135 fonts: heading font and weight come from Frontend Design; unset values inherit from the theme. */
+.dk h1, .dk h2, .dk h3, .dk h4, .dk h5, .dk h6,
+.dk .dk-toc__title, .dk .dk-related__title { font-family: var(--dk-font-heading, inherit); }
+.dk .dk-doc__content h1, .dk .dk-doc__content h2, .dk .dk-doc__content h3,
+.dk .dk-doc__content h4, .dk .dk-doc__content h5, .dk .dk-doc__content h6 { font-weight: var(--dk-fw-heading, inherit); }
+
+/* P143 theme defaults: on the public site, text size and line height come from the theme unless Frontend Design sets them. */
+body:not(.wp-admin) .dk { font-size: var(--dk-fs-text, inherit); line-height: var(--dk-lh-body, inherit); }
+
+/* P146 theme-relative sizes: on the public site every DocuKnow text size is a share of the theme's text size
+   (em), so menus, TOC, breadcrumb and buttons follow the theme. Setting Text size in Frontend Design rescales all of it. */
+body:not(.wp-admin) .dk {
+	--dk-fs-xs: .8em;
+	--dk-fs-sm: .86em;
+	--dk-fs-base: 1em;
+	--dk-fs-body: 1em;
+	--dk-fs-lg: 1.1em;
+	--dk-fs-xl: 1.25em;
+	--dk-fs-2xl: 1.4em;
+	--dk-fs-3xl: 1.7em;
+}
+
+/* P151 list view wins over layout templates: templates set the category grid to 3 columns with a stronger
+   selector, which left the "List view" switch with no visible effect. */
+.dk .dk-catgrid.dk-catgrid--list { grid-template-columns: minmax(0, 1fr); }
+.dk-catgrid > .dk-cat { min-width: 0; }

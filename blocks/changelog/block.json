@@ -11,11 +11,18 @@
 		"limit": {
 			"type": "number",
 			"default": 10
+		},
+		"product": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {
 		"html": false,
-		"align": ["wide", "full"]
+		"align": [
+			"wide",
+			"full"
+		]
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

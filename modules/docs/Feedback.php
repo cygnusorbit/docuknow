@@ -68,6 +68,7 @@ final class Feedback {
 		set_transient( $key, 1, DAY_IN_SECONDS );
 		$meta = $request->get_param( 'helpful' ) ? self::YES : self::NO;
 		update_post_meta( $id, $meta, (int) get_post_meta( $id, $meta, true ) + 1 );
+		do_action( 'docuknow_feedback', $id, self::YES === $meta );
 		return new \WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 

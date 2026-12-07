@@ -42,6 +42,7 @@ final class Product {
 		add_filter( 'docuknow_doc_query_args', array( self::class, 'scope_query' ) );
 		add_filter( 'get_terms_args', array( self::class, 'scope_terms' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue_copy' ) );
+		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_assets' ) );
 		if ( is_admin() ) {
 			add_action( 'wp_insert_post', array( self::class, 'preset' ), 10, 3 );
 			add_action( 'admin_post_docuknow_docs_multi', array( self::class, 'multi_save' ) );
@@ -333,7 +334,7 @@ final class Product {
 	 */
 	public static function purge( $product ): void {
 		$product = (int) $product;
-		foreach ( array( Components::POST_TYPE, Glossary::POST_TYPE ) as $type ) {
+		foreach ( array( Components::POST_TYPE, Glossary::POST_TYPE, \DocuKnow\Modules\Pricing\Module::POST_TYPE ) as $type ) {
 			$ids = get_posts(
 				array(
 					'post_type'      => $type,
@@ -360,6 +361,28 @@ final class Product {
 				wp_delete_term( $term_id, $tax );
 			}
 		}
+	}
+
+	/**
+	 * Block editor: the product dropdown script and the list of products it offers.
+	 */
+	public static function editor_assets(): void {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => self::TAX,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		$list  = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			$list[] = array(
+				'slug' => $term->slug,
+				'name' => $term->name,
+			);
+		}
+		wp_enqueue_script( 'docuknow-block-product', DOCUKNOW_URL . 'assets/js/block-product.js', array( 'wp-element', 'wp-i18n', 'wp-components' ), \DocuKnow\Core\Assets::ver( 'assets/js/block-product.js' ), true );
+		wp_add_inline_script( 'docuknow-block-product', 'window.dkProducts = ' . wp_json_encode( $list ) . ';', 'before' );
 	}
 
 	/**
@@ -494,6 +517,10 @@ final class Product {
 			'changelog' => array(
 				'label' => __( 'Changelog', 'docuknow' ),
 				'code'  => '[docuknow_changelog="' . $slug . '"]',
+			),
+			'pricing'   => array(
+				'label' => __( 'Pricing', 'docuknow' ),
+				'code'  => '[docuknow_pricing="' . $slug . '"]',
 			),
 		);
 	}

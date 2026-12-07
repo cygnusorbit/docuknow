@@ -51,7 +51,7 @@ final class PricingPage {
 			return;
 		}
 		if ( ! self::current_product() ) {
-			Products::enqueue();
+			\DocuKnow\Modules\Changelog\Products::enqueue();
 			return;
 		}
 		wp_enqueue_script( 'docuknow-list', DOCUKNOW_URL . 'assets/js/list.js', array(), Assets::ver( 'assets/js/list.js' ), true );
@@ -82,7 +82,7 @@ final class PricingPage {
 	 * The product chosen in the address bar, or null on the product list.
 	 */
 	private static function current_product(): ?\WP_Term {
-		$id = isset( $_GET['product'] ) ? absint( wp_unslash( $_GET['product'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		$id = \DocuKnow\Modules\Docs\Product::current();
 		if ( ! $id ) {
 			return null;
 		}
@@ -99,7 +99,14 @@ final class PricingPage {
 		}
 		$product = self::current_product();
 		if ( ! $product ) {
-			Products::render();
+			\DocuKnow\Modules\Docs\Product::render_step(
+				self::SLUG,
+				__( 'Pricing Plans', 'docuknow' ),
+				__( 'Plans', 'docuknow' ),
+				static function ( int $id ): int {
+					return \DocuKnow\Modules\Docs\Product::count_posts( Module::POST_TYPE, $id );
+				}
+			);
 			return;
 		}
 		$posts = get_posts(
@@ -121,7 +128,7 @@ final class PricingPage {
 		);
 		Ui::brand( __( 'Add New Plan', 'docuknow' ), __( 'Pricing Plans', 'docuknow' ) );
 		echo '<div data-dkc>';
-		echo '<p class="dkc-crumb"><a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">&larr; ' . esc_html__( 'All products', 'docuknow' ) . '</a><span aria-hidden="true">/</span><strong>' . esc_html( $product->name ) . '</strong></p>';
+		echo \DocuKnow\Modules\Docs\Product::crumb( (int) $product->term_id, self::SLUG, 'pricing' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
 		Ui::bar( count( $posts ), __( 'Search plans...', 'docuknow' ) );
 		echo '<div class="dkx-card dkt"><div class="dkt-wrap"><table class="dkt-table dkc-table"><thead><tr><th class="dkt-check"><input type="checkbox" data-dkc-all aria-label="' . esc_attr__( 'Select all', 'docuknow' ) . '" /></th><th>' . esc_html__( 'Plan', 'docuknow' ) . '</th><th>' . esc_html__( 'Price', 'docuknow' ) . '</th><th>' . esc_html__( 'Featured', 'docuknow' ) . '</th><th>' . esc_html__( 'Enabled', 'docuknow' ) . '</th><th class="dkt-act">' . esc_html__( 'Actions', 'docuknow' ) . '</th></tr></thead><tbody data-dkc-body>';
 		if ( ! $posts ) {
@@ -217,6 +224,7 @@ final class PricingPage {
 		if ( $id ) {
 			$data['ID'] = $id;
 		}
+		Module::for_product( $product );
 		$result = wp_insert_post( $data, true );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );

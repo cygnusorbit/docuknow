@@ -28,6 +28,7 @@
 		var none = box.getAttribute( 'data-dk-none' ) || '';
 		var timer = null;
 		var seq = 0;
+		var settle = null;
 		if ( ! input || ! list || ! rest || ! window.fetch ) {
 			return;
 		}
@@ -82,6 +83,12 @@
 				.then( function ( items ) {
 					if ( mine === seq ) {
 						show( Array.isArray( items ) ? items : [] );
+						window.clearTimeout( settle );
+						settle = window.setTimeout( function () {
+							if ( input.value.trim() === q ) {
+								window.fetch( url + '&log=1', { credentials: 'same-origin' } ).catch( function () {} );
+							}
+						}, 1500 );
 					}
 				} )
 				.catch( hide );

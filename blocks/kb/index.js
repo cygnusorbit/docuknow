@@ -2,13 +2,23 @@
 	'use strict';
 
 	var el = wp.element.createElement;
+	var __ = wp.i18n.__;
 
 	wp.blocks.registerBlockType( 'docuknow/kb', {
-		edit: function () {
+		edit: function ( props ) {
 			return el(
 				'div',
 				wp.blockEditor.useBlockProps(),
-				el( wp.serverSideRender, { block: 'docuknow/kb' } )
+				el(
+					wp.blockEditor.InspectorControls,
+					null,
+					el(
+						wp.components.PanelBody,
+						{ title: __( 'Knowledge bases settings', 'docuknow' ) },
+						window.dkBlockProduct ? window.dkBlockProduct( props ) : null
+					)
+				),
+				el( wp.serverSideRender, { block: 'docuknow/kb', attributes: props.attributes } )
 			);
 		},
 		save: function () {

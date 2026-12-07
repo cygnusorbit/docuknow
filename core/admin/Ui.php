@@ -16,6 +16,26 @@ defined( 'ABSPATH' ) || exit;
 final class Ui {
 
 	/**
+	 * Scheme of the admin screens: dark only when the setting is on and the screen is a DocuKnow page.
+	 */
+	public static function scheme(): string {
+		if ( ! \DocuKnow\Core\Settings::get( 'admin_dark' ) ) {
+			return 'light';
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $screen && false !== strpos( (string) $screen->id, 'docuknow' ) ? 'dark' : 'light';
+	}
+
+	/**
+	 * Filter: mark the page body so the WordPress chrome around a dark DocuKnow screen is dark too.
+	 *
+	 * @param string $classes Admin body classes.
+	 */
+	public static function body_class( $classes ) {
+		return 'dark' === self::scheme() ? $classes . ' dkx-dark' : $classes;
+	}
+
+	/**
 	 * Hook: load the admin stylesheet on every DocuKnow screen.
 	 *
 	 * @param string $hook Admin page hook.
@@ -27,6 +47,7 @@ final class Ui {
 			wp_enqueue_style( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/css/admin-toast.css', array(), Assets::ver( 'assets/css/admin-toast.css' ) );
 			wp_enqueue_script( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/js/admin-toast.js', array(), Assets::ver( 'assets/js/admin-toast.js' ), true );
 			wp_localize_script( 'docuknow-admin-toast', 'dkToast', array( 'dismiss' => __( 'Dismiss this notice.', 'docuknow' ) ) );
+			wp_add_inline_style( 'docuknow-admin-toast', self::admin_global_css() );
 		}
 		if ( $ours ) {
 			wp_enqueue_style( 'docuknow-admin-lists', DOCUKNOW_URL . 'assets/css/admin-lists.css', array(), Assets::ver( 'assets/css/admin-lists.css' ) );
@@ -37,6 +58,9 @@ final class Ui {
 		Assets::enqueue();
 		wp_enqueue_style( 'docuknow-admin-ui', DOCUKNOW_URL . 'assets/css/admin-ui.css', array( 'docuknow' ), Assets::ver( 'assets/css/admin-ui.css' ) );
 		wp_add_inline_style( 'docuknow-admin-ui', self::admin_css() );
+		if ( 'dark' === self::scheme() ) {
+			wp_enqueue_style( 'docuknow-admin-dark', DOCUKNOW_URL . 'assets/css/admin-dark.css', array( 'docuknow-admin-ui' ), Assets::ver( 'assets/css/admin-dark.css' ) );
+		}
 	}
 
 	/**
@@ -80,13 +104,40 @@ final class Ui {
 	}
 
 	/**
+	 * Backend Design colors and corner radius for screens outside the DocuKnow wrapper: the WordPress list and
+	 * category screens of DocuKnow, and the toast notices. Admin only, the front end is never touched.
+	 */
+	public static function admin_global_css(): string {
+		$design = \DocuKnow\Core\Settings::get( 'admin_design' );
+		if ( ! is_array( $design ) || ! $design ) {
+			return '';
+		}
+		$vars = '';
+		if ( isset( $design['radius'] ) ) {
+			$radius = (int) $design['radius'];
+			$vars  .= '--dk-radius-md:' . $radius . 'px;--dk-radius-sm:' . (int) round( $radius / 2 ) . 'px;';
+		}
+		if ( ! empty( $design['colors'] ) && is_array( $design['colors'] ) ) {
+			foreach ( $design['colors'] as $key => $value ) {
+				if ( in_array( $key, \DocuKnow\Core\Settings::ADMIN_COLORS, true ) ) {
+					$vars .= '--dk-' . $key . ':' . $value . ';';
+				}
+			}
+			if ( isset( $design['colors']['color-primary'] ) ) {
+				$vars .= '--dk-color-primary-hover:' . $design['colors']['color-primary'] . ';--dk-color-primary-hover:color-mix(in srgb,' . $design['colors']['color-primary'] . ' 88%,#000);';
+			}
+		}
+		return '' === $vars ? '' : 'body[class*="post-type-dk_"],body[class*="taxonomy-dk_"],.dk-toasts{' . $vars . '}';
+	}
+
+	/**
 	 * Open a screen: wrapper, title and action buttons.
 	 *
 	 * @param string $title   Heading.
 	 * @param array  $actions List of array( label, url, primary(bool), icon ).
 	 */
 	public static function open( string $title, array $actions = array() ): void {
-		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="light">';
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
 		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 		foreach ( $actions as $action ) {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
@@ -101,7 +152,7 @@ final class Ui {
 	 * @param string $add_label Label of the primary add button.
 	 */
 	public static function brand( string $add_label, string $title = '' ): void {
-		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="light">';
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
 		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions"><button type="button" class="dkc-icon dkc-icon--lg" data-dkc-scheme aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button><a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 	}
 
@@ -181,6 +232,8 @@ final class Ui {
 			'design'  => array( __( 'Frontend Design', 'docuknow' ), $base . '#design', true ),
 			'backend' => array( __( 'Backend Design', 'docuknow' ), $base . '#backend', true ),
 			'help'    => array( __( 'Help cards', 'docuknow' ), $base . '#help', true ),
+			'features' => array( __( 'Features', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::SLUG ), false ),
+			'mcp'     => array( __( 'MCP', 'docuknow' ), admin_url( 'admin.php?page=' . McpPage::SLUG ), false ),
 			'tools'   => array( __( 'Import / Export', 'docuknow' ), admin_url( 'admin.php?page=' . ToolsPage::SLUG ), false ),
 			'stale'   => array( __( 'Stale documentations', 'docuknow' ), admin_url( 'admin.php?page=docuknow-stale' ), false ),
 			'setup'   => array( __( 'Quick Setup', 'docuknow' ), admin_url( 'admin.php?page=' . Wizard::SLUG ), false ),

@@ -65,6 +65,7 @@ final class GlossaryPage {
 				'editBtn'   => __( 'Save Term', 'docuknow' ),
 			)
 		);
+		wp_enqueue_script( 'docuknow-glossary-suggest', DOCUKNOW_URL . 'assets/js/glossary-suggest.js', array( 'docuknow-glossary' ), Assets::ver( 'assets/js/glossary-suggest.js' ), true );
 	}
 
 	/**
@@ -117,6 +118,7 @@ final class GlossaryPage {
 		Ui::brand( __( 'Add New Term', 'docuknow' ), __( 'Glossary', 'docuknow' ) );
 		echo '<div data-dkc>';
 		echo Product::crumb( $product, self::SLUG, 'glossary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
+		GlossarySuggest::render( $product );
 		Ui::bar( count( $posts ), __( 'Search terms...', 'docuknow' ) );
 		echo '<div class="dkx-card dkt"><div class="dkt-wrap"><table class="dkt-table dkc-table"><thead><tr><th class="dkt-check"><input type="checkbox" data-dkc-all aria-label="' . esc_attr__( 'Select all', 'docuknow' ) . '" /></th><th>' . esc_html__( 'Term & Definition', 'docuknow' ) . '</th><th>' . esc_html__( 'Used in', 'docuknow' ) . '</th><th>' . esc_html__( 'Enabled', 'docuknow' ) . '</th><th class="dkt-act">' . esc_html__( 'Actions', 'docuknow' ) . '</th></tr></thead><tbody data-dkc-body>';
 		if ( ! $posts ) {

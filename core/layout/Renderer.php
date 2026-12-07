@@ -40,11 +40,12 @@ final class Renderer {
 		if ( class_exists( Assets::class ) ) {
 			Assets::enqueue();
 			Assets::add_inline( implode( '', $css ) );
+			Library::enqueue_style( $module );
 		}
 		$scheme = (string) apply_filters( 'docuknow_scheme', 'auto' );
 		$scheme = in_array( $scheme, array( 'auto', 'light', 'dark' ), true ) ? $scheme : 'auto';
 
-		return '<div class="dk dk-layout alignwide dk-module--' . esc_attr( $module ) . '" data-dk-scheme="' . esc_attr( $scheme ) . '" data-dk-module="' . esc_attr( $module ) . '">' . self::scheme_toggle() . $html . '</div>';
+		return '<div class="dk dk-layout alignwide dk-module--' . esc_attr( $module ) . esc_attr( ( '' !== Library::css_class( $module ) ? ' ' : '' ) . Library::css_class( $module ) ) . '" data-dk-scheme="' . esc_attr( $scheme ) . '" data-dk-module="' . esc_attr( $module ) . '">' . self::scheme_toggle() . $html . '</div>';
 	}
 
 	/**
@@ -83,9 +84,9 @@ final class Renderer {
 	 * The visitor dark-mode switch, when the owner turned it on in the Theme page.
 	 */
 	private static function scheme_toggle(): string {
-		if ( empty( Settings::get( 'scheme_toggle' ) ) ) {
-			return '';
-		}
+		// P149: no visitor dark-mode switch on the frontend.
+		return '';
+		// phpcs:ignore Squiz.PHP.NonExecutableCode.Unreachable -- kept for reference.
 		Assets::script( 'scheme' );
 		return '<div class="dk-scheme"><label class="dk-switch-row">' . Icons::get( 'moon' ) . '<span>' . esc_html__( 'Dark mode', 'docuknow' ) . '</span><input type="checkbox" class="dk-switch" role="switch" data-dk-scheme-toggle /></label></div>';
 	}

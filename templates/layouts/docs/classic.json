@@ -1,0 +1,36 @@
+{
+	"name": "Classic grid",
+	"description": "Search on top, categories as a card grid.",
+	"order": 1,
+	"default": true,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "cats",
+						"type": "component",
+						"component": "docs.categories"
+					}
+				]
+			}
+		]
+	}
+}

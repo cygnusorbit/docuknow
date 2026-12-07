@@ -17,6 +17,7 @@
 					el(
 						wp.components.PanelBody,
 						{ title: __( 'Docs settings', 'docuknow' ) },
+						window.dkBlockProduct ? window.dkBlockProduct( props ) : null,
 						el( wp.components.TextControl, {
 							label: __( 'Knowledge base slug', 'docuknow' ),
 							help: __( 'Leave empty to show all docs.', 'docuknow' ),

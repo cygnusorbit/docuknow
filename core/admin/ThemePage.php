@@ -11,7 +11,6 @@ namespace DocuKnow\Core\Admin;
 use DocuKnow\Core\Assets;
 use DocuKnow\Core\Contrast;
 use DocuKnow\Core\Layout\Choices;
-use DocuKnow\Core\Layout\Renderer;
 use DocuKnow\Core\License;
 use DocuKnow\Core\Packs;
 use DocuKnow\Core\Settings;
@@ -68,6 +67,20 @@ final class ThemePage {
 	}
 
 	/**
+	 * Label for a Backend Design color.
+	 *
+	 * @param string $key Token name.
+	 */
+	private static function admin_color_label( string $key ): string {
+		$labels = array(
+			'color-border'  => __( 'Border (cards)', 'docuknow' ),
+			'color-divider' => __( 'Divider lines', 'docuknow' ),
+			'color-input'   => __( 'Field border', 'docuknow' ),
+		);
+		return $labels[ $key ] ?? self::label( $key );
+	}
+
+	/**
 	 * Admin assets for this screen only.
 	 *
 	 * @param string $hook Current admin page hook.
@@ -80,6 +93,8 @@ final class ThemePage {
 		wp_enqueue_style( 'docuknow-admin', DOCUKNOW_URL . 'assets/css/admin.css', array( 'docuknow' ), Assets::ver( 'assets/css/admin.css' ) );
 		wp_enqueue_script( 'docuknow-layout-editor', DOCUKNOW_URL . 'assets/js/layout-editor.js', array(), Assets::ver( 'assets/js/layout-editor.js' ), true );
 		wp_enqueue_script( 'docuknow-admin-tabs', DOCUKNOW_URL . 'assets/js/admin-tabs.js', array(), Assets::ver( 'assets/js/admin-tabs.js' ), true );
+		wp_enqueue_script( 'docuknow-font-fields', DOCUKNOW_URL . 'assets/js/font-fields.js', array(), Assets::ver( 'assets/js/font-fields.js' ), true );
+		wp_enqueue_script( 'docuknow-save-position', DOCUKNOW_URL . 'assets/js/save-position.js', array(), Assets::ver( 'assets/js/save-position.js' ), true ); // P153 return to same tab and scroll after save
 		wp_enqueue_script( 'docuknow-theme-page', DOCUKNOW_URL . 'assets/js/theme-page.js', array(), Assets::ver( 'assets/js/theme-page.js' ), true );
 	}
 
@@ -87,7 +102,7 @@ final class ThemePage {
 	 * Render the page.
 	 */
 	public static function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( \DocuKnow\Core\Caps::get( 'settings' ) ) ) {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
 		$settings = Settings::get();
@@ -138,21 +153,12 @@ final class ThemePage {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="dk-scheme"><?php echo esc_html__( 'Light or dark', 'docuknow' ); ?></label></th>
+						<th scope="row"><?php echo esc_html__( 'Dark admin screens', 'docuknow' ); ?></th>
 						<td>
-							<select id="dk-scheme" name="<?php echo esc_attr( $name ); ?>[scheme]">
-								<option value="auto" <?php selected( $settings['scheme'], 'auto' ); ?>><?php echo esc_html__( 'Follow the visitor\'s device', 'docuknow' ); ?></option>
-								<option value="light" <?php selected( $settings['scheme'], 'light' ); ?>><?php echo esc_html__( 'Always light', 'docuknow' ); ?></option>
-								<option value="dark" <?php selected( $settings['scheme'], 'dark' ); ?>><?php echo esc_html__( 'Always dark', 'docuknow' ); ?></option>
-							</select>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php echo esc_html__( 'Dark-mode switch', 'docuknow' ); ?></th>
-						<td>
-							<label class="dk dk-switch-row" data-dk-scheme="light">
-								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[scheme_toggle]" value="1" <?php checked( ! empty( $settings['scheme_toggle'] ) ); ?> />
-								<span class="dk-switch-row__label"><?php echo esc_html__( 'Show visitors a light and dark switch above each DocuKnow output', 'docuknow' ); ?></span>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[admin_dark]" value="0" />
+							<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
+								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[admin_dark]" value="1" <?php checked( ! empty( $settings['admin_dark'] ) ); ?> />
+								<span class="dk-switch-row__label"><?php echo esc_html__( 'Use a dark look on the DocuKnow screens in the WordPress admin', 'docuknow' ); ?></span>
 							</label>
 						</td>
 					</tr>
@@ -166,18 +172,6 @@ final class ThemePage {
 								<option value="kit" <?php selected( $settings['icon_source'], 'kit' ); ?> <?php disabled( ! $kit_ok ); ?>><?php echo esc_html( $kit_ok ? __( 'Font Awesome Kit', 'docuknow' ) : __( 'Font Awesome Kit (Pro)', 'docuknow' ) ); ?></option>
 							</select>
 							<p class="description"><?php echo esc_html__( 'The built-in icons need nothing else. The Font Awesome choices only use its classes; DocuKnow does not load Font Awesome for you.', 'docuknow' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="dk-font"><?php echo esc_html__( 'Font', 'docuknow' ); ?></label></th>
-						<td>
-							<?php $font = $settings['tokens']['shared']['font'] ?? ''; ?>
-							<select id="dk-font" name="<?php echo esc_attr( $name ); ?>[tokens][shared][font]">
-								<option value="" <?php selected( $font, '' ); ?>><?php echo esc_html__( 'Use the pack default (your theme font)', 'docuknow' ); ?></option>
-								<option value="theme" <?php selected( $font, 'theme' ); ?>><?php echo esc_html__( 'Theme font', 'docuknow' ); ?></option>
-								<option value="inter" <?php selected( $font, 'inter' ); ?>><?php echo esc_html__( 'Inter (if installed on the device)', 'docuknow' ); ?></option>
-								<option value="system" <?php selected( $font, 'system' ); ?>><?php echo esc_html__( 'System font', 'docuknow' ); ?></option>
-							</select>
 						</td>
 					</tr>
 				</table>
@@ -222,21 +216,14 @@ final class ThemePage {
 						</td>
 					</tr>
 				</table>
-				<table class="widefat dk-colors">
-					<thead>
+				<h3 class="dkx-subhead"><?php echo esc_html__( 'Colors (light mode)', 'docuknow' ); ?></h3>
+				<table class="form-table dkx-colorrows" role="presentation">
+					<?php foreach ( Settings::ADMIN_COLORS as $key ) : ?>
 						<tr>
-							<th><?php echo esc_html__( 'Color', 'docuknow' ); ?></th>
-							<th><?php echo esc_html__( 'Light', 'docuknow' ); ?></th>
+							<th scope="row"><?php echo esc_html( self::admin_color_label( $key ) ); ?></th>
+							<td><?php self::color_field( $name . '[admin_design][colors][' . $key . ']', 'admin', $key, $admin_design['colors'][ $key ] ?? '', $defaults[ $key ] ?? ( 'color-divider' === $key ? '#d0d5dd' : '' ) ); ?></td>
 						</tr>
-					</thead>
-					<tbody>
-						<?php foreach ( Settings::ADMIN_COLORS as $key ) : ?>
-							<tr>
-								<td><?php echo esc_html( self::label( $key ) ); ?></td>
-								<td><?php self::color_field( $name . '[admin_design][colors][' . $key . ']', 'admin', $key, $admin_design['colors'][ $key ] ?? '', $defaults[ $key ] ?? '' ); ?></td>
-							</tr>
-						<?php endforeach; ?>
-					</tbody>
+					<?php endforeach; ?>
 				</table>
 
 				</section>
@@ -245,6 +232,113 @@ final class ThemePage {
 				<h2><?php echo esc_html__( 'Help cards', 'docuknow' ); ?></h2>
 				<?php HelpCards::fields( $name ); ?>
 
+				</section>
+
+				<section class="dkx-card dkx-panel dkx-fontscard" data-dkx-panel="design"> <?php /* P136 fonts live in Frontend Design */ ?>
+				<h2><?php echo esc_html__( 'Fonts', 'docuknow' ); ?></h2>
+				<table class="form-table dkx-fonts" role="presentation">
+					<?php
+					$shared_set = $settings['tokens']['shared'] ?? array();
+					$split_font = static function ( string $v ): array {
+						return 0 === strpos( $v, 'custom:' ) ? array( 'custom', substr( $v, 7 ) ) : array( $v, '' );
+					};
+					list( $body_font, $body_custom ) = $split_font( 'theme' === ( $shared_set['font'] ?? '' ) ? '' : (string) ( $shared_set['font'] ?? '' ) );
+					list( $head_font, $head_custom ) = $split_font( (string) ( $shared_set['font-heading'] ?? '' ) );
+					$font_choices = array(
+						'system' => __( 'System font', 'docuknow' ),
+						'inter'  => __( 'Inter (if installed on the device)', 'docuknow' ),
+						'serif'  => __( 'Serif (Georgia)', 'docuknow' ),
+						'mono'   => __( 'Monospace', 'docuknow' ),
+						'custom' => __( 'Custom font name', 'docuknow' ),
+					);
+					$cur_size = (string) ( $shared_set['fs-text'] ?? '' );
+					$cur_fw   = (string) ( $shared_set['fw-heading'] ?? '' );
+					$cur_lh   = (string) ( $shared_set['lh-body'] ?? '' );
+					?>
+					<tr>
+						<th scope="row"><label for="dk-font"><?php echo esc_html__( 'Body font', 'docuknow' ); ?></label></th>
+						<td>
+							<div class="dkx-fieldrow" data-dkx-fontrow>
+							<select id="dk-font" name="<?php echo esc_attr( $name ); ?>[tokens][shared][font]">
+								<option value="" <?php selected( $body_font, '' ); ?>><?php echo esc_html__( 'Default (Theme Settings)', 'docuknow' ); ?></option>
+								<?php foreach ( $font_choices as $fk => $fl ) : ?>
+									<option value="<?php echo esc_attr( $fk ); ?>" <?php selected( $body_font, $fk ); ?>><?php echo esc_html( $fl ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<input type="text" class="regular-text dkx-font-custom" name="<?php echo esc_attr( $name ); ?>[tokens][shared][font_custom]" value="<?php echo esc_attr( $body_custom ); ?>" placeholder="Poppins, Open Sans" aria-label="<?php echo esc_attr__( 'Custom body font name', 'docuknow' ); ?>" maxlength="100" />
+							</div>
+							<p class="description dkx-font-custom-note"><?php echo esc_html__( 'Type the font name your theme or site already loads. DocuKnow never downloads fonts from other websites. If the font is missing, a system font is used.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dk-font-heading"><?php echo esc_html__( 'Heading font', 'docuknow' ); ?></label></th>
+						<td>
+							<div class="dkx-fieldrow" data-dkx-fontrow>
+							<select id="dk-font-heading" name="<?php echo esc_attr( $name ); ?>[tokens][shared][font-heading]">
+								<option value="" <?php selected( $head_font, '' ); ?>><?php echo esc_html__( 'Default (Theme Settings)', 'docuknow' ); ?></option>
+								<?php foreach ( $font_choices as $fk => $fl ) : ?>
+									<?php if ( 'theme' === $fk ) { continue; } ?>
+									<option value="<?php echo esc_attr( $fk ); ?>" <?php selected( $head_font, $fk ); ?>><?php echo esc_html( $fl ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<input type="text" class="regular-text dkx-font-custom" name="<?php echo esc_attr( $name ); ?>[tokens][shared][font_heading_custom]" value="<?php echo esc_attr( $head_custom ); ?>" placeholder="Playfair Display" aria-label="<?php echo esc_attr__( 'Custom heading font name', 'docuknow' ); ?>" maxlength="100" />
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dk-font-size"><?php echo esc_html__( 'Text size', 'docuknow' ); ?></label></th>
+						<td>
+							<select id="dk-font-size" name="<?php echo esc_attr( $name ); ?>[tokens][shared][fs-text]">
+								<option value="" <?php selected( $cur_size, '' ); ?>><?php echo esc_html__( 'Default (Theme Settings)', 'docuknow' ); ?></option>
+								<?php foreach ( array( 13, 14, 15, 16, 17, 18, 20 ) as $px ) : ?>
+									<option value="<?php echo esc_attr( $px . 'px' ); ?>" <?php selected( $cur_size, $px . 'px' ); ?>><?php echo esc_html( $px . 'px' ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php echo esc_html__( 'Frontend only. Menus, table of contents and buttons scale with this size. WordPress admin screens are not affected.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dk-font-lh"><?php echo esc_html__( 'Line height', 'docuknow' ); ?></label></th>
+						<td>
+							<select id="dk-font-lh" name="<?php echo esc_attr( $name ); ?>[tokens][shared][lh-body]">
+								<option value="" <?php selected( $cur_lh, '' ); ?>><?php echo esc_html__( 'Default (Theme Settings)', 'docuknow' ); ?></option>
+								<?php foreach ( array( '1.3', '1.4', '1.6', '1.7', '1.8', '2' ) as $lh ) : ?>
+									<option value="<?php echo esc_attr( $lh ); ?>" <?php selected( $cur_lh, $lh ); ?>><?php echo esc_html( $lh ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dk-font-fw"><?php echo esc_html__( 'Heading weight', 'docuknow' ); ?></label></th>
+						<td>
+							<select id="dk-font-fw" name="<?php echo esc_attr( $name ); ?>[tokens][shared][fw-heading]">
+								<option value="" <?php selected( $cur_fw, '' ); ?>><?php echo esc_html__( 'Default (Theme Settings)', 'docuknow' ); ?></option>
+								<?php foreach ( array( '400' => __( 'Normal', 'docuknow' ), '500' => __( 'Medium', 'docuknow' ), '600' => __( 'Semibold', 'docuknow' ), '700' => __( 'Bold', 'docuknow' ) ) as $fwv => $fwl ) : ?>
+									<option value="<?php echo esc_attr( $fwv ); ?>" <?php selected( $cur_fw, $fwv ); ?>><?php echo esc_html( $fwl ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</td>
+					</tr>
+				</table>
+				</section>
+
+				<section class="dkx-card dkx-panel" data-dkx-panel="design"> <?php /* P152 category box columns */ ?>
+				<h2><?php echo esc_html__( 'Category boxes', 'docuknow' ); ?></h2>
+				<table class="form-table dkx-fonts" role="presentation">
+					<tr>
+						<th scope="row"><label for="dk-cat-cols"><?php echo esc_html__( 'Columns', 'docuknow' ); ?></label></th>
+						<td>
+							<?php $cur_cols = (string) ( $settings['tokens']['shared']['cat-cols'] ?? '' ); ?>
+							<select id="dk-cat-cols" name="<?php echo esc_attr( $name ); ?>[tokens][shared][cat-cols]">
+								<option value="" <?php selected( $cur_cols, '' ); ?>><?php echo esc_html__( 'Default (Template)', 'docuknow' ); ?></option>
+								<?php foreach ( array( '1', '2', '3', '4' ) as $nc ) : ?>
+									<option value="<?php echo esc_attr( $nc ); ?>" <?php selected( $cur_cols, $nc ); ?>><?php echo esc_html( sprintf( /* translators: %s: number of columns. */ _n( '%s column', '%s columns', (int) $nc, 'docuknow' ), $nc ) ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php echo esc_html__( 'How many category boxes sit side by side on wide screens. Tablets show at most 2 and phones show 1. The List view switch still gives visitors a single column.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+				</table>
 				</section>
 
 				<section class="dkx-card dkx-panel" data-dkx-panel="design">
@@ -305,14 +399,14 @@ final class ThemePage {
 					?>
 					<details class="dk-module" data-dk-layout>
 						<summary><?php echo esc_html( self::module_label( $module ) ); ?></summary>
-						<label class="dk dk-switch-row" data-dk-scheme="light">
+						<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
 							<input type="checkbox" class="dk-switch" role="switch" data-dk-layout-on <?php checked( $custom ); ?> />
 							<span class="dk-switch-row__label"><?php echo esc_html__( 'Customize this layout', 'docuknow' ); ?></span>
 						</label>
 						<ul class="dk-layout-list">
 							<?php foreach ( array_merge( $chosen, $rest ) as $component ) : ?>
 								<li data-dk-comp>
-									<label class="dk dk-switch-row" data-dk-scheme="light">
+									<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
 										<input type="checkbox" class="dk-switch" role="switch" data-dk-comp-on <?php checked( in_array( $component, $chosen, true ) || ! $custom ); ?> />
 										<span class="dk-switch-row__label"><?php echo esc_html( self::component_label( $component ) ); ?></span>
 									</label>
@@ -335,7 +429,7 @@ final class ThemePage {
 
 				<section class="dkx-card dkx-panel" data-dkx-panel="general">
 				<h2><?php echo esc_html__( 'Data', 'docuknow' ); ?></h2>
-				<label class="dk dk-switch-row" data-dk-scheme="light">
+				<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
 					<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[delete_data]" value="1" <?php checked( ! empty( $settings['delete_data'] ) ); ?> />
 					<span class="dk-switch-row__label"><?php echo esc_html__( 'Delete all DocuKnow content (documentations, categories, releases, plans, glossary) when the plugin is deleted', 'docuknow' ); ?></span>
 				</label>
@@ -345,26 +439,6 @@ final class ThemePage {
 			</form>
 
 			</div>
-			<aside class="dkx-aside" data-dkx-panel="design" aria-label="<?php echo esc_attr__( 'Live preview', 'docuknow' ); ?>">
-				<div class="dkx-card dkx-previewcard">
-					<div class="dkx-previewcard__head">
-						<h2><?php echo esc_html__( 'Live preview', 'docuknow' ); ?></h2>
-						<div class="dk-preview__bar" role="group" aria-label="<?php echo esc_attr__( 'Preview scheme', 'docuknow' ); ?>">
-							<button type="button" class="button" data-dk-preview-scheme="light"><?php echo esc_html__( 'Light', 'docuknow' ); ?></button>
-							<button type="button" class="button" data-dk-preview-scheme="dark"><?php echo esc_html__( 'Dark', 'docuknow' ); ?></button>
-						</div>
-					</div>
-					<div class="dk-preview" data-dk-preview>
-						<div class="dk-preview__frame">
-							<?php
-							// Escaped by construction in the renderer, and filtered through wp_kses.
-							echo wp_kses( Renderer::module( 'docs', array(), true ), Renderer::allowed_html() );
-							?>
-						</div>
-					</div>
-					<p class="description"><?php echo esc_html__( 'Updates as you edit colors. Shows saved layout.', 'docuknow' ); ?></p>
-				</div>
-			</aside>
 			</div>
 		</div>
 		</div>

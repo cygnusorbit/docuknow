@@ -1,0 +1,103 @@
+/* Templates screen. Scaled live previews inside cards. */
+.dkt-page {
+	padding: 4px 0 24px;
+}
+
+.dkt-lead {
+	margin: 0 0 16px;
+	max-width: 720px;
+}
+
+.dkt-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 20px;
+	border-bottom: 1px solid var(--dk-color-border);
+}
+
+.dkt-tab {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	padding: 10px 16px;
+	font: inherit;
+	font-weight: 600;
+	color: var(--dk-color-muted-foreground);
+	cursor: pointer;
+}
+
+.dkt-tab:hover {
+	color: var(--dk-color-foreground);
+}
+
+.dkt-tab.is-active {
+	color: var(--dk-color-primary);
+	border-bottom-color: var(--dk-color-primary);
+}
+
+.dkt-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+.dkt-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--dk-color-card);
+	border: 1px solid var(--dk-color-border);
+	border-radius: var(--dk-radius-lg);
+	overflow: hidden;
+}
+
+.dkt-card.is-active {
+	border-color: var(--dk-color-primary);
+	box-shadow: 0 0 0 1px var(--dk-color-primary);
+}
+
+.dkt-card.is-locked .dkt-prev {
+	opacity: 0.55;
+}
+
+.dkt-prev {
+	position: relative;
+	height: 280px;
+	overflow: hidden;
+	background: var(--dk-color-background);
+	border-bottom: 1px solid var(--dk-color-border);
+	pointer-events: none;
+}
+
+.dkt-prev__in {
+	width: 720px;
+	transform: scale(0.42);
+	transform-origin: top left;
+	padding: 24px;
+}
+
+.dkt-prev .dk-scheme {
+	display: none;
+}
+
+.dkt-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	flex: 1;
+}
+
+.dkt-meta p {
+	margin: 0;
+}
+
+.dkt-meta form {
+	margin-top: auto;
+}
+
+.dkt-card--promo {
+	justify-content: center;
+	border-style: dashed;
+}

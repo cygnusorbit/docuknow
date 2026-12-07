@@ -1,0 +1,52 @@
+/*
+ * DocuKnow free templates. Every rule hangs on the wrapper class dk-tpl--<module>-<template>, so nothing here
+ * touches a site that has not chosen one. Colors and sizes come from the --dk-* tokens.
+ */
+
+/* Docs: grid with recent */
+.dk-tpl--docs-with-recent .dk-catgrid {
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.dk-tpl--docs-with-recent .dk-comp--docs-list .dk-card,
+.dk-tpl--kb-grid-recent .dk-comp--docs-list .dk-card {
+	background: var(--dk-color-muted);
+}
+
+.dk-tpl--docs-with-recent .dk-comp--docs-list,
+.dk-tpl--kb-grid-recent .dk-comp--docs-list {
+	margin-top: 28px;
+}
+
+/* Knowledge base: grid with recent */
+.dk-tpl--kb-grid-recent .dk-kbgrid {
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Changelog: release cards */
+.dk-tpl--changelog-cards .dk-timeline {
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	max-width: none;
+	align-items: start;
+}
+
+.dk-tpl--changelog-cards .dk-release {
+	border-top: 3px solid var(--dk-color-primary);
+}
+
+/* Pricing: outlined plans */
+.dk-tpl--pricing-outlined .dk-plan.dk-card {
+	background: transparent;
+	box-shadow: none;
+	border: 2px solid var(--dk-color-border);
+}
+
+.dk-tpl--pricing-outlined .dk-plan--featured.dk-card {
+	border-color: var(--dk-color-primary);
+}
+
+@media (max-width: 782px) {
+	.dk-tpl--changelog-cards .dk-timeline {
+		grid-template-columns: 1fr;
+	}
+}

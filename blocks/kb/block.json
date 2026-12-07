@@ -7,9 +7,18 @@
 	"icon": "book-alt",
 	"description": "Shows a card for each knowledge base.",
 	"textdomain": "docuknow",
+	"attributes": {
+		"product": {
+			"type": "string",
+			"default": ""
+		}
+	},
 	"supports": {
 		"html": false,
-		"align": ["wide", "full"]
+		"align": [
+			"wide",
+			"full"
+		]
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

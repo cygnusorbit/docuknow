@@ -39,13 +39,17 @@ final class Module {
 		Components::register();
 		Search::init();
 		Feedback::init();
+		AiReady::init();
+		Faq::init();
 		Single::init();
 		Review::init();
 		Kb::init();
 		CategoryPage::init();
 		Board::init();
+		FindReplace::init();
 		CategoriesPage::init();
 		GlossaryPage::init();
+		GlossarySuggest::init();
 		Product::init();
 		Glossary::init();
 		Attachments::init();
@@ -82,11 +86,38 @@ final class Module {
 	}
 
 	/**
+	 * Avoid the /docs/ clash: when another documentation plugin already owns the slug,
+	 * use "documentation" so doc links resolve. Flushes rewrites once when it changes.
+	 *
+	 * @param string $slug Wanted slug.
+	 */
+	private static function docuknow_effective_slug( string $slug ): string {
+		if ( 'docs' === $slug ) {
+			$active = (array) get_option( 'active_plugins', array() );
+			$taken  = post_type_exists( 'docs' ) || defined( 'BETTERDOCS_VERSION' );
+			foreach ( $active as $p ) {
+				if ( 0 === strpos( (string) $p, 'betterdocs' ) || 0 === strpos( (string) $p, 'heroic-' ) ) {
+					$taken = true;
+				}
+			}
+			if ( $taken ) {
+				$slug = 'documentation';
+			}
+		}
+		if ( get_option( 'docuknow_slug_used' ) !== $slug ) {
+			update_option( 'docuknow_slug_used', $slug );
+			update_option( 'docuknow_flush', 1 );
+		}
+		return $slug;
+	}
+
+	/**
 	 * Post type and taxonomies. Knowledge bases are a taxonomy on the same post type.
 	 */
 	private static function register_types(): void {
 		$slug = sanitize_title( (string) apply_filters( 'docuknow_docs_slug', 'docs' ) );
 		$slug = '' === $slug ? 'docs' : $slug;
+		$slug = self::docuknow_effective_slug( $slug );
 
 		register_post_type(
 			Components::POST_TYPE,

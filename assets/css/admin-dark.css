@@ -1,0 +1,14 @@
+/* DocuKnow dark admin screens. Loaded only when "Dark admin screens" is on and a DocuKnow page is open. */
+html:has(body.dkx-dark), body.dkx-dark, body.dkx-dark #wpcontent, body.dkx-dark #wpbody { background: #09090b; }
+body.dkx-dark #wpfooter, body.dkx-dark #wpfooter a { color: #a1a1aa; }
+.dkx[data-dk-scheme="dark"] { color-scheme: dark; color: var(--dk-color-foreground); }
+.dkx[data-dk-scheme="dark"] :is(h1, h2, h3, h4, label, th, td, strong) { color: var(--dk-color-foreground); }
+.dkx[data-dk-scheme="dark"] :is(p, .description, .dkx-row__help) { color: var(--dk-color-muted-foreground); }
+.dkx[data-dk-scheme="dark"] :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="search"], input[type="password"], input[type="date"], select, textarea) { background: var(--dk-color-muted); color: var(--dk-color-foreground); border-color: var(--dk-color-input); }
+.dkx[data-dk-scheme="dark"] .button:not(.button-primary) { background: var(--dk-color-secondary); color: var(--dk-color-secondary-foreground); border-color: var(--dk-color-input); }
+.dkx[data-dk-scheme="dark"] .widefat, .dkx[data-dk-scheme="dark"] .widefat :is(td, th), .dkx[data-dk-scheme="dark"] .striped > tbody > :nth-child(odd) { background: var(--dk-color-card); border-color: var(--dk-color-border); color: var(--dk-color-foreground); }
+.dkx[data-dk-scheme="dark"] code { background: var(--dk-color-muted); color: var(--dk-color-foreground); }
+.dkx[data-dk-scheme="dark"] a:not(.button):not(.dkx-cta):not(.dkx-tab):not(.dk-btn) { color: var(--dk-color-link); }
+.dkx[data-dk-scheme="dark"] .dk-btn--primary { color: var(--dk-color-primary-foreground); }
+.dkx[data-dk-scheme="dark"] a.dkx-cta, .dkx[data-dk-scheme="dark"] a.dkx-cta:hover { color: #1f1300; }
+.dkx[data-dk-scheme="dark"] .dkx-tab.is-active, .dkx[data-dk-scheme="dark"] .button-primary { color: var(--dk-color-primary-foreground); }

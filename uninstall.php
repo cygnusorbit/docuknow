@@ -12,7 +12,7 @@ $docuknow_settings = get_option( 'docuknow_settings' );
 if ( is_array( $docuknow_settings ) && ! empty( $docuknow_settings['delete_data'] ) ) {
 	$docuknow_ids = get_posts(
 		array(
-			'post_type'   => array( 'dk_doc', 'dk_release', 'dk_plan', 'dk_term' ),
+			'post_type'   => array( 'dk_doc', 'dk_release', 'dk_plan', 'dk_term', 'dk_faq' ),
 			'post_status' => 'any',
 			'numberposts' => -1,
 			'fields'      => 'ids',
@@ -44,4 +44,14 @@ delete_option( 'docuknow_flush' );
 delete_option( 'docuknow_rewrite_v' );
 delete_option( 'docuknow_products_v' );
 delete_option( 'docuknow_plan_products_v' );
+delete_option( 'docuknow_plan_products_v2' );
+delete_option( 'docuknow_templates' );
+delete_option( 'docuknow_features' );
+delete_option( 'docuknow_mcp' );
+delete_option( 'docuknow_stats_v' );
+wp_clear_scheduled_hook( 'docuknow_stats_prune' );
+if ( is_array( $docuknow_settings ) && ! empty( $docuknow_settings['delete_data'] ) ) {
+	global $wpdb;
+	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'dk_stats' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- own table, uninstall.
+}
 delete_transient( 'docuknow_incompat' );

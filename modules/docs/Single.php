@@ -47,22 +47,30 @@ final class Single {
 		}
 		$words  = self::word_count( $body );
 
-		$toc   = self::toc( $parsed['headings'] );
+		$toc   = \DocuKnow\Core\Features::on( 'toc' ) ? self::toc( $parsed['headings'] ) : '';
 		$nav   = (bool) apply_filters( 'docuknow_doc_sidebar', true ) ? self::sidebar( $post ) : '';
-		$class = 'dk dk-doc alignwide' . ( '' !== $toc ? ' dk-doc--has-toc' : '' ) . ( '' !== $nav ? ' dk-doc--has-nav' : '' );
+		$class = 'dk dk-doc alignwide' . ( '' !== $toc ? ' dk-doc--has-toc' : '' ) . ( '' !== $nav ? ' dk-doc--has-nav' : '' ) . ( \DocuKnow\Core\Features::on( 'toc_sticky' ) ? '' : ' dk-doc--toc-static' );
 		$html  = '<div class="' . esc_attr( $class ) . '" data-dk-scheme="' . esc_attr( self::scheme() ) . '"><div class="dk-doc__grid">';
 		if ( '' !== $nav ) {
 			$html .= '<aside class="dk-doc__nav" aria-label="' . esc_attr__( 'Documentation', 'docuknow' ) . '">' . $nav . '</aside>';
 		}
-		$html .= '<div class="dk-doc__main">' . self::crumbs( $post );
+		$html .= '<div class="dk-doc__main">' . ( \DocuKnow\Core\Features::on( 'crumbs' ) ? self::crumbs( $post ) : '' );
 		$html .= '<div class="dk-doc__bar">' . self::meta_line( $post, $words ) . '</div>';
+		$html .= AiReady::actions( $post );
 		$html .= '<div class="dk-doc__content" data-dk-copy data-dk-copy-label="' . esc_attr__( 'Copy', 'docuknow' ) . '" data-dk-copied-label="' . esc_attr__( 'Copied', 'docuknow' ) . '">' . $body . '</div>';
 		$html .= Attachments::render( (int) $post->ID );
-		/* translators: %s: date the doc was last changed. */
-		$html .= '<div class="dk-doc__updated"><span>' . sprintf( esc_html__( 'Updated on %s', 'docuknow' ), esc_html( get_the_modified_date( '', $post ) ) ) . '</span><button type="button" class="dk-btn dk-btn--outline dk-btn--sm dk-print" data-dk-print>' . Icons::get( 'printer' ) . esc_html__( 'Print', 'docuknow' ) . '</button></div>';
+		$upd = \DocuKnow\Core\Features::on( 'updated' ) ? '<span>' . sprintf( /* translators: %s: date the doc was last changed. */ esc_html__( 'Updated on %s', 'docuknow' ), esc_html( get_the_modified_date( '', $post ) ) ) . '</span>' : '<span></span>';
+		$prt = \DocuKnow\Core\Features::on( 'print' ) ? '<button type="button" class="dk-btn dk-btn--outline dk-btn--sm dk-print" data-dk-print>' . Icons::get( 'printer' ) . esc_html__( 'Print', 'docuknow' ) . '</button>' : '';
+		if ( '' !== $prt || \DocuKnow\Core\Features::on( 'updated' ) ) {
+			$html .= '<div class="dk-doc__updated">' . $upd . $prt . '</div>';
+		}
 		$html .= self::feedback( $post );
-		$html .= self::share( $post );
-		$html .= self::related( $post );
+		if ( \DocuKnow\Core\Features::on( 'share' ) ) {
+			$html .= self::share( $post );
+		}
+		if ( \DocuKnow\Core\Features::on( 'related' ) ) {
+			$html .= self::related( $post );
+		}
 		$html .= '</div>';
 		if ( '' !== $toc ) {
 			$html .= '<aside class="dk-doc__side">' . $toc . '</aside>';
@@ -155,7 +163,7 @@ final class Single {
 		$headings = array();
 		$used     = array();
 		$html     = (string) preg_replace_callback(
-			'#<h([23])([^>]*)>(.*?)</h\1>#is',
+			'#<h([' . \DocuKnow\Core\Features::toc_levels() . '])([^>]*)>(.*?)</h\1>#is',
 			static function ( array $m ) use ( &$headings, &$used ): string {
 				$text = trim( wp_strip_all_tags( $m[3] ) );
 				if ( '' === $text ) {
@@ -226,17 +234,19 @@ final class Single {
 		$items = array();
 		$root  = get_post_type_archive_link( Components::POST_TYPE );
 		if ( $root ) {
-			$items[] = '<a href="' . esc_url( $root ) . '">' . esc_html__( 'Documentations', 'docuknow' ) . '</a>';
+			$items[] = '<a href="' . esc_url( $root ) . '">' . esc_html( \DocuKnow\Core\Features::crumb_home() ) . '</a>';
 		}
 		$terms = get_the_terms( $post, Components::TAX_CAT );
-		if ( is_array( $terms ) && $terms ) {
+		if ( \DocuKnow\Core\Features::on( 'crumb_cat' ) && is_array( $terms ) && $terms ) {
 			$term = reset( $terms );
 			$url  = get_term_link( $term );
 			if ( ! is_wp_error( $url ) ) {
 				$items[] = '<a href="' . esc_url( $url ) . '">' . esc_html( $term->name ) . '</a>';
 			}
 		}
-		$items[] = '<span aria-current="page">' . esc_html( get_the_title( $post ) ) . '</span>';
+		if ( \DocuKnow\Core\Features::on( 'crumb_title' ) ) {
+			$items[] = '<span aria-current="page">' . esc_html( get_the_title( $post ) ) . '</span>';
+		}
 		return '<nav class="dk-crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'docuknow' ) . '">' . implode( $sep, $items ) . '</nav>';
 	}
 
@@ -248,8 +258,10 @@ final class Single {
 	 */
 	private static function meta_line( \WP_Post $post, int $words ): string {
 		$bits   = array();
-		/* translators: %d: minutes. */
-		$bits[] = sprintf( esc_html__( '%d min read', 'docuknow' ), self::minutes( $words ) );
+		if ( \DocuKnow\Core\Features::on( 'read_time' ) ) {
+			/* translators: %d: minutes. */
+			$bits[] = sprintf( esc_html__( '%d min read', 'docuknow' ), self::minutes( $words ) );
+		}
 		$owner = (int) get_post_meta( $post->ID, Review::OWNER, true );
 		if ( $owner > 0 ) {
 			$user = get_userdata( $owner );
@@ -263,7 +275,7 @@ final class Single {
 			/* translators: %s: date. */
 			$bits[] = sprintf( esc_html__( 'Review by %s', 'docuknow' ), esc_html( mysql2date( get_option( 'date_format' ), $review ) ) );
 		}
-		return '<p class="dk-doc__meta">' . implode( ' &middot; ', $bits ) . '</p>';
+		return $bits ? '<p class="dk-doc__meta">' . implode( ' &middot; ', $bits ) . '</p>' : '';
 	}
 
 	/**
@@ -272,10 +284,11 @@ final class Single {
 	 * @param array $headings Headings.
 	 */
 	private static function toc( array $headings ): string {
-		if ( count( $headings ) < 3 ) {
+		if ( count( $headings ) < max( 1, (int) \DocuKnow\Core\Features::get( 'toc_min' ) ) ) {
 			return '';
 		}
-		$html = '<nav class="dk-toc dk-card" aria-label="' . esc_attr__( 'Table of contents', 'docuknow' ) . '"><div class="dk-card__body"><p class="dk-toc__title">' . esc_html__( 'Table of Contents', 'docuknow' ) . '</p><ul class="dk-list">';
+		$mods = ( \DocuKnow\Core\Features::on( 'toc_sticky' ) ? ' is-sticky' : '' ) . ( \DocuKnow\Core\Features::on( 'toc_numbers' ) ? ' is-numbered' : '' ) . ( \DocuKnow\Core\Features::on( 'toc_collapse' ) ? ' is-collapsible' : '' );
+		$html = '<nav class="dk-toc dk-card' . $mods . '" aria-label="' . esc_attr__( 'Table of contents', 'docuknow' ) . '"><div class="dk-card__body"><p class="dk-toc__title">' . esc_html__( 'Table of Contents', 'docuknow' ) . '</p><ul class="dk-list">';
 		foreach ( $headings as $h ) {
 			$html .= '<li class="dk-toc__l' . (int) $h['level'] . '"><a href="#' . esc_attr( $h['id'] ) . '">' . esc_html( $h['text'] ) . '</a></li>';
 		}

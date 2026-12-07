@@ -1,0 +1,24 @@
+{
+	"name": "Timeline",
+	"description": "One release after another, newest first.",
+	"order": 1,
+	"default": true,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "changelog.list"
+					}
+				]
+			}
+		]
+	}
+}

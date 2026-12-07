@@ -87,7 +87,7 @@ final class Wizard {
 		$settings['pack']   = isset( $_POST['pack'] ) ? sanitize_key( wp_unslash( $_POST['pack'] ) ) : $settings['pack'];
 		$settings['scheme'] = isset( $_POST['scheme'] ) ? sanitize_key( wp_unslash( $_POST['scheme'] ) ) : $settings['scheme'];
 		$color              = isset( $_POST['primary'] ) ? Tokens::sanitize_color( sanitize_text_field( wp_unslash( $_POST['primary'] ) ) ) : '';
-		$color = '#00b884' === strtolower( $color ) ? '' : $color;
+		$color = in_array( strtolower( $color ), array( '#00b884', '#047857' ), true ) ? '' : $color;
 		$settings['tokens']['light']['color-primary'] = $color;
 		$settings['tokens']['dark']['color-primary']  = $color;
 		update_option( Settings::OPTION, Settings::sanitize( $settings ) );
@@ -153,7 +153,7 @@ final class Wizard {
 		foreach ( array( 'auto' => __( "Follow the visitor's device", 'docuknow' ), 'light' => __( 'Always light', 'docuknow' ), 'dark' => __( 'Always dark', 'docuknow' ) ) as $value => $label ) {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( $settings['scheme'], $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select></p><p><label for="dkx-primary"><strong>' . esc_html__( 'Brand color (optional)', 'docuknow' ) . '</strong></label><br /><input type="color" id="dkx-primary" name="primary" value="' . esc_attr( preg_match( '/^#[0-9a-f]{6}$/i', $primary ) ? $primary : '#00b884' ) . '" /></p>';
+		echo '</select></p><p><label for="dkx-primary"><strong>' . esc_html__( 'Brand color (optional)', 'docuknow' ) . '</strong></label><br /><input type="color" id="dkx-primary" name="primary" value="' . esc_attr( preg_match( '/^#[0-9a-f]{6}$/i', $primary ) ? $primary : '#047857' ) . '" /></p>';
 		echo '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save design', 'docuknow' ) . '</button></form></section>';
 
 		// 5.

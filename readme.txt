@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,31 @@ Not yet. Activate it on a single site.
 
 No. The plugin makes no external requests and sends no data. Helpful votes are counted on your own site; a visitor is recognised only by a one-way hash that expires after a day.
 
+= Does it use any outside service? =
+
+The plugin itself makes no outside requests. Two optional features give the visitor or you a link to a third party, and nothing is sent until someone clicks:
+
+* "Open with" buttons on doc pages link to ChatGPT, Claude, Google AI Studio, Perplexity or Grok with the doc address in the prompt. They are normal links opened by the reader. Each one can be switched off in DocuKnow > Settings > Features.
+* The MCP server (off by default) lets an AI app that you connect read your public docs with a private token. It runs on your own site.
+
+= What do the daily counters store? =
+
+Only totals per day: doc views, searches, helpful votes and visits from AI apps. No IP address, cookie or user id is saved. You can switch counting off in Features.
+
 == Changelog ==
+
+= 1.0.2 =
+* New Templates screen: pick a ready-made layout for Documentation, Knowledge base, Changelog and Pricing, with live previews. Two free layouts per module.
+* Products: one shared product list now scopes docs, knowledge bases, changelog and pricing plans. Existing pricing plan groups are moved over automatically.
+* Product control added to the Gutenberg blocks and Elementor widgets.
+* Pricing plan limit on the free version is now counted per product.
+* New Settings > Features tab: switch each doc page feature on or off (breadcrumbs, read time, print, updated date, share, related docs, table of contents options, search length).
+* AI-ready docs (all optional): add .md to a doc address to get it as Markdown, a /llms.txt index, and "Open with" buttons for ChatGPT, Claude, Google AI Studio, Perplexity and Grok.
+* MCP server (off by default): lets an AI app you connect read your public docs with a private token. Internal docs are never served.
+* FAQ post type with a block and shortcode: accordion layout plus FAQPage structured data.
+* Daily counters for views, searches, searches with no result, helpful votes and visits from AI apps. Totals only, no IP address or cookie. Can be switched off. Pages served from a page cache are not counted.
+* Access roles for docs, settings and analytics (used when DocuKnow Pro is active).
+* Search hook for analytics add-ons (fires after a visitor stops typing).
 
 = 1.0.1 =
 * First Version

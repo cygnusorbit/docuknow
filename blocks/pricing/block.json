@@ -7,9 +7,18 @@
 	"icon": "tickets-alt",
 	"description": "Shows your plans side by side with a monthly and yearly switch.",
 	"textdomain": "docuknow",
+	"attributes": {
+		"product": {
+			"type": "string",
+			"default": ""
+		}
+	},
 	"supports": {
 		"html": false,
-		"align": ["wide", "full"]
+		"align": [
+			"wide",
+			"full"
+		]
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

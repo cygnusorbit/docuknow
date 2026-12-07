@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 final class Tokens {
 
 	public const MODULES     = array( 'docs', 'kb', 'changelog', 'pricing' );
-	public const USER_SHARED = array( 'font', 'radius', 'radius-sm', 'radius-md', 'radius-lg', 'space' );
+	public const USER_SHARED = array( 'font', 'font-heading', 'fs-text', 'cat-cols', 'fw-heading', 'lh-body', 'radius', 'radius-sm', 'radius-md', 'radius-lg', 'space' );
 
 	/**
 	 * Empty token set.
@@ -91,13 +91,13 @@ final class Tokens {
 			'color-secondary-foreground' => '#344054',
 			'color-accent'               => '#f2fbf8',
 			'color-accent-foreground'    => '#027a48',
-			'color-primary'              => '#00b884',
+			'color-primary'              => '#047857',
 			'color-primary-foreground'   => '#ffffff',
-			'color-primary-hover'        => '#00a374',
+			'color-primary-hover'        => '#065f46',
 			'color-link'                 => '#027a48',
 			'color-border'               => '#f2f4f7',
 			'color-input'                => '#d0d5dd',
-			'color-ring'                 => '#00b884',
+			'color-ring'                 => '#047857',
 			'color-destructive'          => '#dc2626',
 			'color-badge-new'            => '#15803d',
 			'color-badge-fixed'          => '#b45309',
@@ -109,7 +109,7 @@ final class Tokens {
 			'color-tag-bg'               => '#e7f6f0',
 			'color-tag-border'           => '#9fdcc5',
 			'color-tag-fg'               => '#05603a',
-			'color-pricing-highlight'    => '#00b884',
+			'color-pricing-highlight'    => '#047857',
 		);
 	}
 
@@ -128,13 +128,13 @@ final class Tokens {
 			'color-secondary-foreground' => '#fafafa',
 			'color-accent'               => '#27272a',
 			'color-accent-foreground'    => '#fafafa',
-			'color-primary'              => '#00b884',
+			'color-primary'              => '#047857',
 			'color-primary-foreground'   => '#ffffff',
-			'color-primary-hover'        => '#00a374',
+			'color-primary-hover'        => '#065f46',
 			'color-link'                 => '#32d583',
 			'color-border'               => '#27272a',
 			'color-input'                => '#27272a',
-			'color-ring'                 => '#00b884',
+			'color-ring'                 => '#047857',
 			'color-destructive'          => '#dc2626',
 			'color-badge-new'            => '#15803d',
 			'color-badge-fixed'          => '#b45309',
@@ -146,7 +146,7 @@ final class Tokens {
 			'color-tag-bg'               => 'rgba(0,184,132,.18)',
 			'color-tag-border'           => 'rgba(0,184,132,.4)',
 			'color-tag-fg'               => '#6ce9a6',
-			'color-pricing-highlight'    => '#00b884',
+			'color-pricing-highlight'    => '#047857',
 		);
 	}
 
@@ -207,7 +207,14 @@ final class Tokens {
 				return '"Inter",' . $system;
 			case 'system':
 				return $system;
+			case 'serif':
+				return 'Georgia,"Times New Roman",Times,serif';
+			case 'mono':
+				return 'ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
 			default:
+				if ( 0 === strpos( $key, 'custom:' ) ) {
+					return substr( $key, 7 ) . ',' . $system;
+				}
 				return 'inherit';
 		}
 	}
@@ -243,8 +250,17 @@ final class Tokens {
 	 */
 	private static function shared_value( string $key, $value ): string {
 		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
-		if ( 'font' === $key ) {
-			return in_array( $value, array( 'theme', 'inter', 'system' ), true ) ? $value : '';
+		if ( 'font' === $key || 'font-heading' === $key ) {
+			if ( in_array( $value, array( 'theme', 'inter', 'system', 'serif', 'mono' ), true ) ) {
+				return $value;
+			}
+			return preg_match( '/^custom:[A-Za-z0-9 ,"\'\-]{1,100}$/', $value ) ? $value : '';
+		}
+		if ( 'cat-cols' === $key ) {
+			return preg_match( '/^[1-4]$/', $value ) ? $value : '';
+		}
+		if ( 'lh-body' === $key ) {
+			return preg_match( '/^(?:1(?:\.\d{1,2})?|2)$/', $value ) ? $value : '';
 		}
 		if ( 0 === strpos( $key, 'fw-' ) ) {
 			return preg_match( '/^[1-9]00$/', $value ) ? $value : '';
@@ -315,6 +331,17 @@ final class Tokens {
 		);
 		$allowed_shared = $user ? self::USER_SHARED : array_keys( self::shared_defaults() );
 		$shared         = isset( $in['shared'] ) && is_array( $in['shared'] ) ? $in['shared'] : array();
+		foreach ( array( 'font' => 'font_custom', 'font-heading' => 'font_heading_custom' ) as $fk => $ck ) {
+			if ( isset( $shared[ $fk ] ) && 'custom' === $shared[ $fk ] ) {
+				$stack = isset( $shared[ $ck ] ) && is_scalar( $shared[ $ck ] ) ? trim( (string) $shared[ $ck ] ) : '';
+				if ( preg_match( '/^[A-Za-z0-9 ,"\'\-]{1,100}$/', $stack ) ) {
+					$shared[ $fk ] = 'custom:' . $stack;
+				} else {
+					unset( $shared[ $fk ] );
+				}
+			}
+			unset( $shared[ $ck ] );
+		}
 		foreach ( $shared as $key => $value ) {
 			$key = (string) $key;
 			if ( ! in_array( $key, $allowed_shared, true ) ) {
@@ -436,7 +463,7 @@ final class Tokens {
 		$css = '';
 		foreach ( $vars as $key => $value ) {
 			$name  = 'font' === $key ? 'font-family' : $key;
-			$value = 'font' === $key ? self::font_stack( (string) $value ) : (string) $value;
+			$value = ( 'font' === $key || 'font-heading' === $key ) ? self::font_stack( (string) $value ) : (string) $value;
 			$css  .= '--dk-' . $name . ':' . str_replace( array( ';', '{', '}', '<', '>' ), '', $value ) . ';';
 		}
 		return $css;

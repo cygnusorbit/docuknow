@@ -63,7 +63,7 @@ final class Search {
 	 */
 	public static function handle( \WP_REST_Request $request ): \WP_REST_Response {
 		$q = trim( (string) $request->get_param( 'q' ) );
-		if ( strlen( $q ) < 2 || strlen( $q ) > 100 ) {
+		if ( strlen( $q ) < max( 1, (int) \DocuKnow\Core\Features::get( 'search_min' ) ) || strlen( $q ) > 100 ) {
 			return new \WP_REST_Response( array(), 200 );
 		}
 		$args = array(
@@ -71,7 +71,7 @@ final class Search {
 			'post_status'         => 'publish',
 			'has_password'        => false,
 			's'                   => $q,
-			'posts_per_page'      => 8,
+			'posts_per_page'      => max( 1, min( 50, (int) \DocuKnow\Core\Features::get( 'search_max' ) ) ),
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
 		);
@@ -98,6 +98,17 @@ final class Search {
 				'url'     => (string) get_permalink( $post ),
 				'excerpt' => wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 16 ),
 			);
+		}
+		/**
+		 * A visitor's search has settled (the live search sends log=1 once typing stops). No personal data is passed.
+		 *
+		 * @param string $q       Search text.
+		 * @param int    $count   Number of docs found.
+		 * @param string $product Product slug ('' = none).
+		 * @param string $kb      Knowledge base slug ('' = none).
+		 */
+		if ( '1' === (string) $request->get_param( 'log' ) ) {
+			do_action( 'docuknow_search', $q, count( $out ), (string) $request->get_param( 'product' ), $kb );
 		}
 		return new \WP_REST_Response( $out, 200 );
 	}

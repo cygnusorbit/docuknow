@@ -61,6 +61,16 @@ abstract class Base extends \Elementor\Widget_Base {
 			);
 		}
 		$this->add_control(
+			'product',
+			array(
+				'label'       => esc_html__( 'Product', 'docuknow' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => $this->product_options(),
+				'description' => esc_html__( 'Show only this product. Automatic uses all products, or the product of the doc being read.', 'docuknow' ),
+			)
+		);
+		$this->add_control(
 			'dk_note',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
@@ -69,6 +79,28 @@ abstract class Base extends \Elementor\Widget_Base {
 			)
 		);
 		$this->end_controls_section();
+	}
+
+	/**
+	 * Product choices: automatic, or one by slug.
+	 *
+	 * @return array<string,string>
+	 */
+	private function product_options(): array {
+		$options = array( '' => esc_html__( 'Automatic', 'docuknow' ) );
+		$terms   = get_terms(
+			array(
+				'taxonomy'   => 'dk_product',
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		if ( is_array( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$options[ $term->slug ] = $term->name;
+			}
+		}
+		return $options;
 	}
 
 	/**
@@ -102,6 +134,17 @@ abstract class Base extends \Elementor\Widget_Base {
 			$args['kb'] = sanitize_title( (string) $settings['kb'] );
 		}
 		$editing = class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
-		echo wp_kses( Renderer::component( $this->component_name(), $args, $editing ), Renderer::allowed_html() );
+		$product = ! empty( $settings['product'] ) ? sanitize_title( (string) $settings['product'] ) : '';
+		if ( '' !== $product ) {
+			$args['product'] = $product;
+		}
+		$name = $this->component_name();
+		$html = \DocuKnow\Modules\Docs\Product::scope(
+			$product,
+			static function () use ( $name, $args, $editing ): string {
+				return Renderer::component( $name, $args, $editing );
+			}
+		);
+		echo wp_kses( $html, Renderer::allowed_html() );
 	}
 }

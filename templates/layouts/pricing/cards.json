@@ -1,0 +1,24 @@
+{
+	"name": "Plan cards",
+	"description": "Plans side by side as cards.",
+	"order": 1,
+	"default": true,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "pricing.plans"
+					}
+				]
+			}
+		]
+	}
+}

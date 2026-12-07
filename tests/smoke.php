@@ -115,7 +115,7 @@ check( 'pack mode reports unknown token', (bool) $pack_mode['errors'] );
 
 $css = Tokens::css( array( Tokens::defaults() ) );
 check( 'css has base rule', 0 === strpos( $css, '.dk{' ) );
-check( 'css has primary', false !== strpos( $css, '--dk-color-primary:#00b884;' ) );
+check( 'css has primary', false !== strpos( $css, '--dk-color-primary:#047857;' ) );
 check( 'css has dark rule', false !== strpos( $css, '.dk[data-dk-scheme="dark"]{' ) );
 check( 'css has auto dark media', false !== strpos( $css, '@media (prefers-color-scheme:dark){.dk[data-dk-scheme="auto"]{' ) );
 check( 'css maps font to font-family', false !== strpos( $css, '--dk-font-family:inherit;' ) );
@@ -138,7 +138,7 @@ $module_css = Tokens::css( $module_layers );
 check( 'module light rule emitted', false !== strpos( $module_css, '.dk[data-dk-module="docs"]{--dk-color-primary:#112233;}' ) );
 check(
 	'module dark rule resets light override (no leak into dark)',
-	false !== strpos( $module_css, '.dk[data-dk-scheme="dark"][data-dk-module="docs"]{--dk-color-primary:#00b884;}' )
+	false !== strpos( $module_css, '.dk[data-dk-scheme="dark"][data-dk-module="docs"]{--dk-color-primary:#047857;}' )
 );
 check(
 	'module dark rule comes after module light rule',
@@ -149,11 +149,12 @@ check(
 check( 'white on black is 21:1', abs( Contrast::ratio( '#ffffff', '#000000' ) - 21.0 ) < 0.01 );
 $primary_ratio = Contrast::ratio( '#ffffff', '#00b884' );
 check( 'white on #00B884 is about 2.6:1 (flagged by the audit)', $primary_ratio > 2.3 && $primary_ratio < 3.0, (string) $primary_ratio );
+check( 'white on #047857 passes 4.5 (AA primary)', Contrast::ratio( '#ffffff', '#047857' ) >= 4.5 );
 check( 'link #027A48 on white passes 4.5', Contrast::ratio( '#027a48', '#ffffff' ) >= 4.5 );
 check( '#00B884 on dark background passes 4.5', Contrast::ratio( '#00b884', '#09090b' ) >= 4.5 );
 $audit = Contrast::audit( Tokens::resolve( array( Tokens::defaults() ), 'light' ), 'light' );
 $failing = array_filter( $audit, static function ( $row ) { return ! $row['pass']; } ); // phpcs:ignore
-check( 'default light palette flags only the primary pair', 1 === count( $failing ) && 'color-primary' === reset( $failing )['adjust'] );
+check( 'default light palette passes the contrast audit', 0 === count( $failing ) );
 $suggest = Contrast::suggest( '#00b884', '#ffffff', 4.5 );
 check( 'suggestion passes 4.5', Contrast::ratio( $suggest, '#ffffff' ) >= 4.5, $suggest );
 check( 'suggestion is close to the original (stays green)', hexdec( substr( $suggest, 3, 2 ) ) > 100, $suggest );
@@ -338,7 +339,7 @@ Packs::register_tree( DOCUKNOW_DIR . 'templates/free', 'core' );
 Theme::init();
 
 $css = Theme::css();
-check( 'theme default css has mint primary', false !== strpos( $css, '--dk-color-primary:#00b884;' ) );
+check( 'theme default css has mint primary', false !== strpos( $css, '--dk-color-primary:#047857;' ) );
 check( 'theme default is compact', false !== strpos( $css, '--dk-control-h:38px;' ) );
 check( 'theme default scheme is light', 'light' === apply_filters( 'docuknow_scheme', 'auto' ) );
 
@@ -356,7 +357,7 @@ $GLOBALS['dk_options']['docuknow_settings'] = array(
 $css = Theme::css();
 check( 'your color beats the pack color', false !== strpos( $css, '--dk-color-primary:#112233;' ) && false === strpos( $css, '--dk-color-primary:#18181b;' ) );
 check( 'density setting reaches the css', false !== strpos( $css, '--dk-control-h:44px;' ) );
-check( 'scheme setting reaches the wrapper', 'dark' === apply_filters( 'docuknow_scheme', 'auto' ) );
+check( 'frontend is light only, whatever the old scheme setting says', 'light' === apply_filters( 'docuknow_scheme', 'auto' ) );
 check( 'dark colors of the pack still apply when only light is overridden', false !== strpos( $css, '--dk-color-primary:#fafafa;' ) );
 
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'default', 'module_theme' => array( 'docs' => 'mono' ), 'module_layout' => array( 'docs' => 'mono' ) );

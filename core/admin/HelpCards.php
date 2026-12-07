@@ -157,7 +157,7 @@ final class HelpCards {
 		?>
 		<p class="description"><?php echo esc_html__( 'The four cards shown at the bottom of the DocuKnow list screens. Leave a field empty to use the built-in text.', 'docuknow' ); ?></p>
 		<input type="hidden" name="<?php echo esc_attr( $base ); ?>[_]" value="1" />
-		<label class="dk dk-switch-row" data-dk-scheme="light">
+		<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
 			<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $base ); ?>[show]" value="1" <?php checked( ! empty( $state['show'] ) ); ?> />
 			<span class="dk-switch-row__label"><?php echo esc_html__( 'Show the help cards', 'docuknow' ); ?></span>
 		</label>
@@ -169,7 +169,7 @@ final class HelpCards {
 			$key  = $base . '[cards][' . $id . ']';
 			?>
 			<fieldset class="dkx-helpcard">
-				<label class="dk dk-switch-row" data-dk-scheme="light">
+				<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
 					<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $key ); ?>[on]" value="1" <?php checked( $on ); ?> />
 					<span class="dk-switch-row__label"><strong><?php echo esc_html( $card['title'] ); ?></strong></span>
 				</label>
