@@ -472,5 +472,20 @@ check( 'docs templates get a wider column', false !== strpos( Templates::wrap( '
 $ah = Renderer::allowed_html();
 check( 'kses allows the icon svg', isset( $ah['svg']['viewbox'], $ah['path']['d'], $ah['i']['class'] ) );
 
+
+/* ---- Stale rule (P207) ---- */
+$now = 1800000000;
+check( 'stale: review date passed', 'date' === \DocuKnow\Modules\Docs\StaleRule::reason( '2026-01-01', $now, 0, '2026-12-11', $now, false, 180 ) );
+check( 'stale: future review date is fine', '' === \DocuKnow\Modules\Docs\StaleRule::reason( '2027-01-01', $now - 400 * 86400, 0, '2026-12-11', $now, false, 180 ) );
+check( 'stale: old doc only with age rule on', '' === \DocuKnow\Modules\Docs\StaleRule::reason( '', $now - 200 * 86400, 0, '2026-12-11', $now, false, 180 ) && 'age' === \DocuKnow\Modules\Docs\StaleRule::reason( '', $now - 200 * 86400, 0, '2026-12-11', $now, true, 180 ) );
+check( 'stale: a recent review resets the age', '' === \DocuKnow\Modules\Docs\StaleRule::reason( '', $now - 200 * 86400, $now - 5 * 86400, '2026-12-11', $now, true, 180 ) );
+check( 'stale: bad review date ignored', '' === \DocuKnow\Modules\Docs\StaleRule::reason( 'soon', $now, 0, '2026-12-11', $now, true, 180 ) );
+
+/* ---- Glossary per knowledge base (P207) ---- */
+$c = \DocuKnow\Modules\Docs\GlossaryKb::clause( array() );
+check( 'glossary kb: no kb means shared terms only', 'NOT EXISTS' === $c['operator'] );
+$c = \DocuKnow\Modules\Docs\GlossaryKb::clause( array( 4, '7' ) );
+check( 'glossary kb: shared or this kb', 'OR' === $c['relation'] && 'NOT EXISTS' === $c[0]['operator'] && array( 4, 7 ) === $c[1]['terms'] );
+
 echo "\n$passed passed, $failed failed\n";
 exit( $failed ? 1 : 0 );

@@ -64,7 +64,7 @@ final class AiReady {
 		$previous = $GLOBALS['post'] ?? null;
 		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored below; shortcodes read it.
 		setup_postdata( $post );
-		$html = (string) apply_filters( 'the_content', $post->post_content );
+		$html = (string) apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
 		if ( $previous instanceof \WP_Post ) {
 			$GLOBALS['post'] = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 			setup_postdata( $previous );
@@ -116,7 +116,7 @@ final class AiReady {
 		if ( '.md' === substr( $req, -3 ) && strlen( $req ) > 3 ) {
 			$slug  = sanitize_title( basename( substr( $req, 0, -3 ) ) );
 			$id    = ( did_action( 'wp' ) && is_singular( Components::POST_TYPE ) ) ? (int) get_queried_object_id() : 0;
-			$found = $id > 0 ? array( $id ) : get_posts( array( 'post_type' => Components::POST_TYPE, 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'suppress_filters' => true ) );
+			$found = $id > 0 ? array( $id ) : get_posts( array( 'post_type' => Components::POST_TYPE, 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
 			$id    = $found ? (int) $found[0] : 0;
 		} elseif ( did_action( 'wp' ) && isset( $_GET['dk_md'] ) && is_singular( Components::POST_TYPE ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
 			$id = (int) get_queried_object_id();

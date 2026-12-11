@@ -141,7 +141,7 @@ final class FindReplace {
 		$cat  = isset( $_POST['cat'] ) ? absint( wp_unslash( $_POST['cat'] ) ) : 0;
 		$cat  = ( $cat && term_exists( $cat, Components::TAX_CAT ) ) ? $cat : 0;
 		$flag = static function ( string $key ): bool {
-			return isset( $_POST[ $key ] ) && '1' === (string) wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in input().
+			return isset( $_POST[ $key ] ) && '1' === sanitize_text_field( wp_unslash( $_POST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in input().
 		};
 		$ids  = isset( $_POST['ids'] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) ) ) ) : array();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing

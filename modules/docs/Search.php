@@ -94,9 +94,9 @@ final class Search {
 		foreach ( get_posts( $args ) as $post ) {
 			$out[] = array(
 				'id'      => (int) $post->ID,
-				'title'   => wp_strip_all_tags( get_the_title( $post ) ),
+				'title'   => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
 				'url'     => (string) get_permalink( $post ),
-				'excerpt' => wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 16 ),
+				'excerpt' => html_entity_decode( wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $post ) ), 16 ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
 			);
 		}
 		/**

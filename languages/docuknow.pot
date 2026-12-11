@@ -1,768 +1,3003 @@
-# Copyright (C) DocuKnow
-# This file is distributed under the GPL-2.0-or-later.
+# Copyright (C) 2026 DocuKnow
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocuKnow 1.0.0\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: DocuKnow 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/docuknow\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T07:37:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Domain: docuknow\n"
 
-#: core/admin/ToolsPage.php:168
-msgid "%d doc imported."
-msgid_plural "%d docs imported."
-msgstr[0] ""
-msgstr[1] ""
-
-#: modules/docs/Single.php:140
-msgid "%d min read"
+#: docuknow.php:33
+msgid "DocuKnow needs PHP 8.0 or newer."
 msgstr ""
 
-#: modules/docs/Kb.php:54
-msgid "A knowledge base groups docs for one product or topic."
+#: assets/js/block-product.js:12
+msgid "Automatic (all products, or the doc being read)"
 msgstr ""
 
-#: core/admin/ThemePage.php:121
-msgid "A pack sets the theme and layout of every module. Your color choices below always win."
+#: assets/js/block-product.js:18 modules/changelog/Products.php:70 modules/changelog/Products.php:187 modules/docs/Product.php:63
+#: modules/docs/Product.php:574 modules/docs/Product.php:603 modules/elementor/widgets/Base.php:66 modules/pricing/Products.php:28
+msgid "Product"
+msgstr ""
+
+#: blocks/changelog/block.json
+msgctxt "block title"
+msgid "DocuKnow Changelog"
+msgstr ""
+
+#: blocks/changelog/block.json
+msgctxt "block description"
+msgid "Shows your newest releases. Set the count to 1 for a what's new box."
+msgstr ""
+
+#: blocks/changelog/index.js:17
+msgid "Changelog settings"
+msgstr ""
+
+#: blocks/changelog/index.js:20
+msgid "Releases to show"
+msgstr ""
+
+#: blocks/docs/block.json
+msgctxt "block title"
+msgid "DocuKnow Docs"
+msgstr ""
+
+#: blocks/docs/block.json
+msgctxt "block description"
+msgid "Shows your docs with the active DocuKnow template pack."
+msgstr ""
+
+#: blocks/docs/index.js:19
+msgid "Docs settings"
+msgstr ""
+
+#: blocks/docs/index.js:22 core/admin/FeaturesPage.php:133 modules/elementor/Widget.php:84
+msgid "Knowledge base slug"
+msgstr ""
+
+#: blocks/docs/index.js:23
+msgid "Leave empty to show all docs."
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block title"
+msgid "DocuKnow FAQ"
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block description"
+msgid "Shows a FAQ group."
+msgstr ""
+
+#: blocks/faq/index.js:18
+msgid "FAQ settings"
+msgstr ""
+
+#: blocks/faq/index.js:20
+msgid "FAQ group ID"
+msgstr ""
+
+#: blocks/faq/index.js:21
+msgid "Find the ID in DocuKnow > FAQs."
+msgstr ""
+
+#: blocks/faq/index.js:27 core/admin/ThemePage.php:392
+msgid "Layout"
+msgstr ""
+
+#: blocks/faq/index.js:30
+msgid "Accordion"
+msgstr ""
+
+#: blocks/faq/index.js:31
+msgid "Open list"
+msgstr ""
+
+#: blocks/faq/index.js:32
+msgid "Two columns"
+msgstr ""
+
+#: blocks/faq/index.js:40
+msgid "Choose a FAQ group in the block settings."
+msgstr ""
+
+#: blocks/kb/block.json
+msgctxt "block title"
+msgid "DocuKnow Knowledge Bases"
+msgstr ""
+
+#: blocks/kb/block.json
+msgctxt "block description"
+msgid "Shows a card for each knowledge base."
+msgstr ""
+
+#: blocks/kb/index.js:17
+msgid "Knowledge bases settings"
+msgstr ""
+
+#: blocks/pricing/block.json
+msgctxt "block title"
+msgid "DocuKnow Pricing"
+msgstr ""
+
+#: blocks/pricing/block.json
+msgctxt "block description"
+msgid "Shows your plans side by side with a monthly and yearly switch."
+msgstr ""
+
+#: blocks/pricing/index.js:17
+msgid "Pricing settings"
+msgstr ""
+
+#: core/Caps.php:100
+msgid "You do not have permission to add docs."
+msgstr ""
+
+#: core/Features.php:137 core/admin/DataSets.php:34 core/admin/ThemePage.php:456 modules/docs/Board.php:452
+#: modules/docs/CategoriesPage.php:227 modules/docs/Module.php:128 modules/docs/Module.php:135 modules/docs/Product.php:132
+#: modules/docs/Single.php:139 modules/elementor/Widget.php:74
+msgid "Documentations"
+msgstr ""
+
+#: core/Features.php:165 core/Settings.php:173
+msgid "Settings saved."
+msgstr ""
+
+#: core/Mcp.php:72
+msgid "AI app"
+msgstr ""
+
+#. translators: 1: add-on name, 2: reason.
+#: core/Modules.php:158
+msgid "DocuKnow did not load \"%1$s\": %2$s. DocuKnow and your other add-ons keep working."
+msgstr ""
+
+#: core/Plugin.php:50
+msgid "DocuKnow does not support network activation yet. Activate it on a single site."
+msgstr ""
+
+#. translators: %s: technical description of the rejected value.
+#: core/Settings.php:145
+msgid "A theme value was ignored: %s"
+msgstr ""
+
+#: core/Templates.php:53 modules/docs/Module.php:129 modules/docs/Review.php:202
+msgid "Doc"
 msgstr ""
 
 #: core/Templates.php:54
 msgid "A single documentation page."
 msgstr ""
 
-#: core/Templates.php:66
-msgid "A single release in the changelog."
-msgstr ""
-
-#: core/Settings.php:105
-msgid "A theme value was ignored: %s"
-msgstr ""
-
-#: modules/docs/Module.php:92
-msgid "Add new doc"
-msgstr ""
-
-#: modules/pricing/Module.php:52
-msgid "Add plan"
-msgstr ""
-
-#: modules/changelog/Module.php:59
-msgid "Add release"
-msgstr ""
-
-#: modules/docs/Glossary.php:27
-msgid "Add term"
-msgstr ""
-
-#: core/admin/ThemePage.php:331
-msgid "All checked text and background pairs reach a contrast ratio of 4.5:1."
-msgstr ""
-
-#: core/Templates.php:72
-msgid "All releases as a timeline."
-msgstr ""
-
-#: core/admin/ThemePage.php:139
-msgid "Always dark"
-msgstr ""
-
-#: core/admin/ThemePage.php:138
-msgid "Always light"
-msgstr ""
-
-#: modules/pricing/Module.php:331
-msgid "Bill yearly"
-msgstr ""
-
-#: core/admin/ThemePage.php:53
-msgid "Borders and focus"
-msgstr ""
-
-#: core/admin/ThemePage.php:50
-msgid "Brand"
-msgstr ""
-
-#: modules/pricing/Module.php:204
-msgid "Button label"
-msgstr ""
-
-#: modules/pricing/Module.php:205
-msgid "Button link"
-msgstr ""
-
-#: core/admin/ThemePage.php:36
-msgid "Categories with docs"
-msgstr ""
-
-#: core/Templates.php:74 core/admin/ThemePage.php:288 modules/changelog/Feed.php:21 modules/changelog/Module.php:61 modules/elementor/Widget.php:58
-msgid "Changelog"
-msgstr ""
-
-#: core/Templates.php:71
-msgid "Changelog archive"
-msgstr ""
-
-#: core/admin/ThemePage.php:54
-msgid "Changelog badges"
-msgstr ""
-
-#: modules/docs/Patterns.php:25
-msgid "Changelog page"
-msgstr ""
-
-#: modules/changelog/Module.php:152
-msgid "Changes (one per line: new, improved, fixed, security or removed, then a colon)"
-msgstr ""
-
-#: core/admin/ToolsPage.php:170
-msgid "Choose a .csv or .xml file up to 2 MB."
-msgstr ""
-
-#: modules/docs/Attachments.php:101 modules/docs/Attachments.php:83
-msgid "Choose files"
-msgstr ""
-
-#: core/admin/ThemePage.php:183
-msgid "Color"
-msgstr ""
-
-#: core/admin/ThemePage.php:178
-msgid "Colors"
-msgstr ""
-
-#: core/admin/ThemePage.php:129
-msgid "Comfortable"
-msgstr ""
-
-#: core/admin/ThemePage.php:128
-msgid "Compact"
-msgstr ""
-
-#: core/admin/ThemePage.php:249
-msgid "Contrast check"
-msgstr ""
-
-#: modules/pricing/Module.php:200
-msgid "Currency symbol"
-msgstr ""
-
-#: core/admin/ThemePage.php:231
-msgid "Customize this layout"
-msgstr ""
-
-#: core/admin/ThemePage.php:185 core/admin/ThemePage.php:266 core/admin/ThemePage.php:340
-msgid "Dark"
-msgstr ""
-
-#: core/layout/Renderer.php:58
-msgid "Dark mode"
-msgstr ""
-
-#: core/admin/ThemePage.php:144
-msgid "Dark-mode switch"
-msgstr ""
-
-#: core/admin/ThemePage.php:252
-msgid "Data"
-msgstr ""
-
-#: core/admin/ThemePage.php:255
-msgid "Delete all DocuKnow content (docs, categories, releases, plans, glossary) when the plugin is deleted"
-msgstr ""
-
-#: core/admin/ThemePage.php:125
-msgid "Density"
-msgstr ""
-
-#: core/Templates.php:53 modules/docs/Module.php:91 modules/docs/Review.php:195
-msgid "Doc"
-msgstr ""
-
-#: modules/docs/Module.php:133
-msgid "Doc categories"
-msgstr ""
-
-#: modules/docs/Module.php:134
-msgid "Doc category"
-msgstr ""
-
-#: modules/docs/Feedback.php:61
-msgid "Doc not found."
-msgstr ""
-
-#: core/admin/ThemePage.php:286 modules/docs/Module.php:90 modules/docs/Module.php:97 modules/elementor/Widget.php:56
-msgid "Docs"
-msgstr ""
-
 #: core/Templates.php:59
-msgid "Docs archive"
-msgstr ""
-
-#: core/admin/Menu.php:33 core/admin/Menu.php:34 modules/docs/Patterns.php:21 modules/elementor/Widget.php:27 modules/elementor/Widget.php:48
-msgid "DocuKnow"
-msgstr ""
-
-#: core/Modules.php:158
-msgid "DocuKnow did not load \"%1$s\": %2$s. DocuKnow and your other add-ons keep working."
-msgstr ""
-
-#: core/Plugin.php:41
-msgid "DocuKnow does not support network activation yet. Activate it on a single site."
-msgstr ""
-
-#: core/admin/ThemePage.php:157
-msgid "DocuKnow icons (built in)"
-msgstr ""
-
-#: docuknow.php:33
-msgid "DocuKnow needs PHP 8.0 or newer."
-msgstr ""
-
-#: core/admin/ThemePage.php:106
-msgid "DocuKnow Theme"
-msgstr ""
-
-#: modules/changelog/Widget.php:22
-msgid "DocuKnow: What's new"
-msgstr ""
-
-#: core/Templates.php:62 modules/docs/Patterns.php:23
-msgid "Documentation"
-msgstr ""
-
-#: modules/docs/Patterns.php:23
-msgid "Documentation home"
-msgstr ""
-
-#: core/admin/ToolsPage.php:176
-msgid "Download"
-msgstr ""
-
-#: modules/docs/Attachments.php:145 modules/docs/Attachments.php:66
-msgid "Downloads"
-msgstr ""
-
-#: modules/docs/Module.php:93
-msgid "Edit doc"
-msgstr ""
-
-#: modules/pricing/Module.php:53
-msgid "Edit plan"
-msgstr ""
-
-#: modules/changelog/Module.php:60
-msgid "Edit release"
-msgstr ""
-
-#: modules/docs/Glossary.php:28
-msgid "Edit term"
-msgstr ""
-
-#: core/admin/ToolsPage.php:172
-msgid "Export"
-msgstr ""
-
-#: modules/pricing/Module.php:203
-msgid "Features (one per line, start a line with - for a feature the plan does not include)"
-msgstr ""
-
-#: modules/changelog/Module.php:274
-msgid "First release"
-msgstr ""
-
-#: modules/changelog/Module.php:254
-msgid "Fixed"
-msgstr ""
-
-#: core/admin/ThemePage.php:137
-msgid "Follow the visitor's device"
-msgstr ""
-
-#: core/admin/ThemePage.php:165
-msgid "Font"
-msgstr ""
-
-#: core/admin/ThemePage.php:158
-msgid "Font Awesome Free (your site loads it)"
-msgstr ""
-
-#: core/admin/ThemePage.php:159
-msgid "Font Awesome Kit"
-msgstr ""
-
-#: core/admin/ThemePage.php:159
-msgid "Font Awesome Kit (Pro)"
-msgstr ""
-
-#: modules/pricing/Module.php:272
-msgid "Free"
-msgstr ""
-
-#: core/admin/ThemePage.php:111 modules/docs/Components.php:107
-msgid "General"
-msgstr ""
-
-#: modules/docs/Components.php:240
-msgid "Getting started"
-msgstr ""
-
-#: modules/docs/Glossary.php:25 modules/docs/Glossary.php:29
-msgid "Glossary"
-msgstr ""
-
-#: modules/docs/Components.php:252
-msgid "Guides"
-msgstr ""
-
-#: modules/docs/Review.php:121
-msgid "Helpful: %1$d yes, %2$d no"
-msgstr ""
-
-#: modules/pricing/Module.php:206
-msgid "Highlight this plan"
-msgstr ""
-
-#: core/admin/ThemePage.php:153
-msgid "Icons"
-msgstr ""
-
-#: core/admin/ToolsPage.php:177 core/admin/ToolsPage.php:183
-msgid "Import"
-msgstr ""
-
-#: core/admin/ToolsPage.php:165 core/admin/ToolsPage.php:37
-msgid "Import / Export"
-msgstr ""
-
-#: modules/changelog/Module.php:253
-msgid "Improved"
-msgstr ""
-
-#: modules/docs/Components.php:126 modules/docs/Components.php:260
-msgid "Installing the plugin"
-msgstr ""
-
-#: core/admin/ThemePage.php:171
-msgid "Inter (if installed on the device)"
-msgstr ""
-
-#: core/admin/ThemePage.php:287 modules/docs/Module.php:118 modules/docs/Patterns.php:24
-msgid "Knowledge base"
-msgstr ""
-
-#: core/admin/ThemePage.php:38
-msgid "Knowledge base cards"
-msgstr ""
-
-#: modules/elementor/Widget.php:66
-msgid "Knowledge base slug"
-msgstr ""
-
-#: modules/docs/Module.php:117 modules/docs/Patterns.php:24 modules/elementor/Widget.php:57
-msgid "Knowledge bases"
-msgstr ""
-
-#: modules/changelog/Feed.php:23
-msgid "Latest releases"
-msgstr ""
-
-#: core/admin/ThemePage.php:219
-msgid "Layout"
-msgstr ""
-
-#: core/admin/ThemePage.php:179
-msgid "Leave a field empty to use the pack color. Hex, rgb() and hsl() values are accepted."
-msgstr ""
-
-#: core/admin/ThemePage.php:184 core/admin/ThemePage.php:265 core/admin/ThemePage.php:340
-msgid "Light"
-msgstr ""
-
-#: core/admin/ThemePage.php:134
-msgid "Light or dark"
-msgstr ""
-
-#: core/admin/ThemePage.php:335
-msgid "Mode"
-msgstr ""
-
-#: modules/pricing/Module.php:289 modules/pricing/Module.php:307 modules/pricing/Module.php:308
-msgid "month"
-msgstr ""
-
-#: modules/pricing/Module.php:331
-msgid "Monthly"
-msgstr ""
-
-#: modules/pricing/Module.php:201
-msgid "Monthly price"
-msgstr ""
-
-#: core/admin/ThemePage.php:242
-msgid "Move down"
-msgstr ""
-
-#: core/admin/ThemePage.php:241
-msgid "Move up"
-msgstr ""
-
-#: modules/changelog/Module.php:252 modules/changelog/Module.php:274
-msgid "New"
-msgstr ""
-
-#: modules/docs/Single.php:182
-msgid "No"
-msgstr ""
-
-#: modules/docs/Module.php:96
-msgid "No docs found"
-msgstr ""
-
-#: modules/docs/Components.php:65
-msgid "No docs yet."
-msgstr ""
-
-#: modules/docs/Kb.php:54
-msgid "No knowledge bases yet."
-msgstr ""
-
-#: modules/pricing/Module.php:287
-msgid "No plans yet."
-msgstr ""
-
-#: modules/changelog/Module.php:272
-msgid "No releases yet."
-msgstr ""
-
-#: modules/docs/Components.php:43
-msgid "No results"
-msgstr ""
-
-#: modules/docs/Review.php:111
-msgid "None"
-msgstr ""
-
-#: modules/docs/Review.php:192
-msgid "Nothing is overdue for review."
-msgstr ""
-
-#: modules/docs/Single.php:166
-msgid "On this page"
-msgstr ""
-
-#: core/admin/ThemePage.php:203
-msgid "Optional. Give one module its own brand colors. Empty means it follows the site-wide colors above."
-msgstr ""
-
-#: core/admin/ThemePage.php:220
-msgid "Optional. Turn on a module to choose which parts it shows and in what order. Off means the template pack decides."
-msgstr ""
-
-#: modules/docs/Review.php:105 modules/docs/Review.php:195
-msgid "Owner"
-msgstr ""
-
-#: modules/docs/Review.php:93
-msgid "Owner and review"
-msgstr ""
-
-#: modules/docs/Single.php:146
-msgid "Owner: %s"
-msgstr ""
-
-#: core/admin/ThemePage.php:335
-msgid "Pair"
-msgstr ""
-
-#: core/admin/ThemePage.php:202
-msgid "Per-module colors"
-msgstr ""
-
-#: modules/pricing/Module.php:51
-msgid "Plan"
-msgstr ""
-
-#: modules/pricing/Module.php:187
-msgid "Plan details"
-msgstr ""
-
-#: core/admin/ThemePage.php:40 modules/pricing/Module.php:50
-msgid "Plans"
-msgstr ""
-
-#: modules/pricing/Module.php:305
-msgid "Popular"
-msgstr ""
-
-#: core/admin/ThemePage.php:261
-msgid "Preview"
-msgstr ""
-
-#: core/admin/ThemePage.php:264
-msgid "Preview scheme"
-msgstr ""
-
-#: core/admin/ThemePage.php:55 modules/docs/Patterns.php:26 modules/elementor/Widget.php:59 modules/pricing/Module.php:54
-msgid "Pricing"
-msgstr ""
-
-#: modules/docs/Patterns.php:26
-msgid "Pricing page"
-msgstr ""
-
-#: core/admin/ThemePage.php:289
-msgid "Pricing tables"
-msgstr ""
-
-#: modules/docs/Kb.php:54
-msgid "Product guide"
-msgstr ""
-
-#: core/admin/ToolsPage.php:181
-msgid "Publish imported docs (otherwise they are saved as drafts)"
-msgstr ""
-
-#: core/admin/ThemePage.php:335
-msgid "Ratio"
-msgstr ""
-
-#: core/admin/ThemePage.php:37
-msgid "Recent docs"
-msgstr ""
-
-#: modules/docs/Single.php:217
-msgid "Related docs"
-msgstr ""
-
-#: core/Templates.php:65 modules/changelog/Module.php:58
-msgid "Release"
-msgstr ""
-
-#: modules/changelog/Module.php:151
-msgid "Release date"
-msgstr ""
-
-#: modules/changelog/Module.php:139
-msgid "Release details"
-msgstr ""
-
-#: core/admin/ThemePage.php:39
-msgid "Release timeline"
-msgstr ""
-
-#: modules/changelog/Module.php:57
-msgid "Releases"
-msgstr ""
-
-#: modules/changelog/Widget.php:68
-msgid "Releases to show (1 to 5):"
-msgstr ""
-
-#: modules/changelog/Module.php:256
-msgid "Removed"
-msgstr ""
-
-#: modules/docs/Components.php:267
-msgid "Requirements"
-msgstr ""
-
-#: core/admin/ThemePage.php:310
-msgid "Reset"
-msgstr ""
-
-#: modules/docs/Review.php:115 modules/docs/Review.php:195
-msgid "Review by"
-msgstr ""
-
-#: modules/docs/Single.php:152
-msgid "Review by %s"
-msgstr ""
-
-#: modules/changelog/Module.php:274 modules/docs/Components.php:229 modules/docs/Kb.php:54 modules/pricing/Module.php:289
-msgid "Sample content"
-msgstr ""
-
-#: modules/pricing/Module.php:311
-msgid "Save %d%% with yearly billing"
-msgstr ""
-
-#: core/admin/ThemePage.php:262
-msgid "Saved settings are shown. Color edits above update this preview as you type."
-msgstr ""
-
-#: modules/docs/Components.php:47
-msgid "Search"
-msgstr ""
-
-#: core/admin/ThemePage.php:35
-msgid "Search box"
-msgstr ""
-
-#: modules/docs/Module.php:95
-msgid "Search docs"
-msgstr ""
-
-#: modules/docs/Components.php:45
-msgid "Search the docs"
-msgstr ""
-
-#: modules/changelog/Module.php:255
-msgid "Security"
-msgstr ""
-
-#: core/Settings.php:131
-msgid "Settings saved."
-msgstr ""
-
-#: modules/docs/Components.php:246
-msgid "Setup"
-msgstr ""
-
-#: modules/elementor/Widget.php:52
-msgid "Show"
-msgstr ""
-
-#: core/admin/ThemePage.php:148
-msgid "Show visitors a light and dark switch above each DocuKnow output"
-msgstr ""
-
-#: modules/changelog/Widget.php:25
-msgid "Shows your newest releases from the DocuKnow changelog."
-msgstr ""
-
-#: modules/docs/Review.php:155 modules/docs/Review.php:156 modules/docs/Review.php:190
-msgid "Stale docs"
-msgstr ""
-
-#: modules/pricing/Module.php:289
-msgid "Starter"
-msgstr ""
-
-#: core/admin/ThemePage.php:335
-msgid "Suggestion"
-msgstr ""
-
-#: core/admin/ThemePage.php:51
-msgid "Surfaces"
-msgstr ""
-
-#: core/admin/ThemePage.php:172
-msgid "System font"
-msgstr ""
-
-#: modules/docs/Single.php:166
-msgid "Table of contents"
-msgstr ""
-
-#: core/admin/ThemePage.php:114
-msgid "Template pack"
-msgstr ""
-
-#: modules/docs/Glossary.php:26
-msgid "Term"
-msgstr ""
-
-#: core/admin/ThemePage.php:52
-msgid "Text"
-msgstr ""
-
-#: modules/docs/Single.php:179
-msgid "Thanks for your feedback."
-msgstr ""
-
-#: modules/docs/Feedback.php:66
-msgid "Thanks, you already voted."
-msgstr ""
-
-#: core/admin/ThemePage.php:161
-msgid "The built-in icons need nothing else. The Font Awesome choices only use its classes; DocuKnow does not load Font Awesome for you."
+msgid "Documentations archive"
 msgstr ""
 
 #: core/Templates.php:60
 msgid "The documentation home with search and categories."
 msgstr ""
 
-#: modules/docs/Module.php:74
-msgid "The free version has one knowledge base. DocuKnow Pro allows more."
+#: core/Templates.php:62 core/admin/HelpCards.php:26 core/admin/HelpCards.php:28 core/admin/TemplatesPage.php:45
+#: core/admin/Wizard.php:71 core/layout/Demo.php:67 modules/docs/Board.php:50 modules/docs/Board.php:50
+#: modules/docs/Board.php:451 modules/docs/Board.php:493 modules/docs/CategoryPage.php:64 modules/docs/Patterns.php:23
+#: modules/docs/Product.php:506 modules/docs/Single.php:62
+msgid "Documentation"
 msgstr ""
 
-#: modules/pricing/Module.php:162
-msgid "The free version publishes up to %d plans. This plan was saved as a draft. DocuKnow Pro removes the limit."
+#: core/Templates.php:65 core/admin/ToolsPage.php:387 modules/docs/Module.php:172
+msgid "Doc category"
 msgstr ""
 
-#: core/admin/Menu.php:43 core/admin/Menu.php:44
-msgid "Theme"
+#: core/Templates.php:66
+msgid "One documentation category with its documentations."
+msgstr ""
+
+#: core/Templates.php:71 core/admin/TemplatesPage.php:46 core/admin/ThemePage.php:457 core/admin/ToolsPage.php:387
+#: core/layout/Demo.php:68 modules/docs/CategoriesPage.php:227 modules/docs/Module.php:156 modules/docs/Patterns.php:24
+#: modules/elementor/widgets/Base.php:56
+msgid "Knowledge base"
+msgstr ""
+
+#: core/Templates.php:72
+msgid "One knowledge base with its documentations."
+msgstr ""
+
+#: core/Templates.php:77 modules/changelog/ChangelogPage.php:168 modules/changelog/Module.php:59
+msgid "Release"
+msgstr ""
+
+#: core/Templates.php:78
+msgid "A single release in the changelog."
+msgstr ""
+
+#: core/Templates.php:83
+msgid "Changelog archive"
+msgstr ""
+
+#: core/Templates.php:84
+msgid "All releases as a timeline."
+msgstr ""
+
+#: core/Templates.php:86 core/admin/TemplatesPage.php:47 core/admin/ThemePage.php:458 core/layout/Demo.php:69
+#: modules/changelog/ChangelogPage.php:43 modules/changelog/ChangelogPage.php:43 modules/changelog/ChangelogPage.php:164 modules/changelog/Feed.php:21
+#: modules/changelog/Module.php:62 modules/changelog/Products.php:184 modules/docs/Product.php:518 modules/elementor/Widget.php:76
+msgid "Changelog"
+msgstr ""
+
+#: core/admin/ClassicBridge.php:74
+msgid "DocuKnow UI"
+msgstr ""
+
+#: core/admin/Dashboard.php:37 core/admin/FeaturesPage.php:79 core/admin/McpPage.php:133 core/admin/ThemePage.php:106
+#: core/admin/Wizard.php:102 modules/changelog/ChangelogPage.php:140 modules/docs/Board.php:445 modules/docs/CategoriesPage.php:202
+#: modules/docs/FaqPage.php:84 modules/docs/GlossaryPage.php:94 modules/docs/Product.php:127 modules/pricing/PricingPage.php:98
+msgid "You do not have permission to open this page."
+msgstr ""
+
+#: core/admin/Dashboard.php:47 core/admin/Menu.php:94 core/admin/Menu.php:95
+msgid "Dashboard"
+msgstr ""
+
+#: core/admin/Dashboard.php:49 modules/changelog/ChangelogPage.php:115 modules/changelog/ChangelogPage.php:164
+msgid "Add New Release"
+msgstr ""
+
+#: core/admin/Dashboard.php:50 modules/docs/Board.php:500 modules/docs/Board.php:520
+msgid "Add New Doc"
+msgstr ""
+
+#: core/admin/Dashboard.php:54
+msgid "Created Documentations"
+msgstr ""
+
+#: core/admin/Dashboard.php:55
+msgid "Published Documentations"
+msgstr ""
+
+#: core/admin/Dashboard.php:56 modules/changelog/Module.php:58 modules/changelog/Products.php:187 modules/changelog/Products.php:200
+msgid "Releases"
+msgstr ""
+
+#: core/admin/Dashboard.php:57 modules/pricing/PricingPage.php:104 modules/pricing/PricingPage.php:129
+msgid "Pricing Plans"
+msgstr ""
+
+#: core/admin/Dashboard.php:60 core/admin/Wizard.php:130
+msgid "Welcome to DocuKnow"
+msgstr ""
+
+#: core/admin/Dashboard.php:60
+msgid "Write documentation, build a knowledge base, publish a changelog and show pricing, all with one design. Pick a look in Settings, then add your first doc."
+msgstr ""
+
+#: core/admin/Dashboard.php:61 core/admin/Wizard.php:162
+msgid "Open Settings"
+msgstr ""
+
+#: core/admin/Dashboard.php:64
+msgid "Recent Documentations"
+msgstr ""
+
+#: core/admin/Dashboard.php:64
+msgid "View All"
+msgstr ""
+
+#: core/admin/Dashboard.php:68 modules/docs/Board.php:388 modules/docs/Board.php:518 modules/docs/FaqPage.php:106
+#: modules/docs/FindReplace.php:373
+msgid "(no title)"
+msgstr ""
+
+#: core/admin/Dashboard.php:72 modules/docs/Components.php:83
+msgid "No documentations yet."
+msgstr ""
+
+#: core/admin/Dashboard.php:77
+msgid "Want more features?"
+msgstr ""
+
+#: core/admin/Dashboard.php:78
+msgid "Extra template packs"
+msgstr ""
+
+#: core/admin/Dashboard.php:78
+msgid "Per-module colours and layouts"
+msgstr ""
+
+#: core/admin/Dashboard.php:78
+msgid "Font Awesome Kit icons"
+msgstr ""
+
+#: core/admin/Dashboard.php:78
+msgid "Priority support"
+msgstr ""
+
+#: core/admin/Dashboard.php:81
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: core/admin/Dashboard.php:84
+msgid "What's New"
+msgstr ""
+
+#: core/admin/Dashboard.php:92
+msgid "Releases you publish appear here."
+msgstr ""
+
+#: core/admin/Dashboard.php:96
+msgid "Quick links"
+msgstr ""
+
+#: core/admin/Dashboard.php:98
+msgid "Documentations categories"
+msgstr ""
+
+#: core/admin/Dashboard.php:99 modules/docs/CategoriesPage.php:68 modules/docs/CategoriesPage.php:68 modules/docs/CategoriesPage.php:211
+#: modules/docs/Module.php:155 modules/docs/Patterns.php:24 modules/docs/Product.php:510 modules/elementor/Widget.php:75
+msgid "Knowledge bases"
+msgstr ""
+
+#: core/admin/Dashboard.php:100 core/admin/FeaturesPage.php:82 core/admin/McpPage.php:141 core/admin/Menu.php:102
+#: core/admin/Menu.php:103 core/admin/ThemePage.php:122 core/admin/ToolsPage.php:346 core/admin/Wizard.php:115
+#: modules/docs/Review.php:195
+msgid "Settings"
+msgstr ""
+
+#: core/admin/Dashboard.php:101
+msgid "Tools: import and export"
+msgstr ""
+
+#: core/admin/DataSets.php:39
+msgid "Knowledge bases and categories"
+msgstr ""
+
+#: core/admin/DataSets.php:44 modules/docs/Glossary.php:25 modules/docs/Glossary.php:29 modules/docs/GlossaryPage.php:41
+#: modules/docs/GlossaryPage.php:41 modules/docs/GlossaryPage.php:100 modules/docs/GlossaryPage.php:118 modules/docs/Product.php:514
+msgid "Glossary"
+msgstr ""
+
+#: core/admin/DataSets.php:49
+msgid "Changelog (products and releases)"
+msgstr ""
+
+#: core/admin/DataSets.php:54
+msgid "Pricing (products and plans)"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:34 core/admin/FeaturesPage.php:34 core/admin/Ui.php:236 modules/pricing/PricingPage.php:164
+msgid "Features"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:88
+msgid "AI-ready docs"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:88
+msgid "Let readers and AI tools get a clean copy of any public doc. Internal, private and password-protected docs are never included."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:89
+msgid "Serve docs as Markdown"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:89
+msgid "Every public doc is also available at its address plus .md, for example /docs/getting-started.md."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:90
+msgid "Publish /llms.txt"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:90
+msgid "A short index of your docs for AI tools, in the common llms.txt format."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:91
+msgid "Show AI actions on doc pages"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:91
+msgid "A button row under the breadcrumb. The links open the reader's own AI app; DocuKnow sends nothing."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:92
+msgid "Copy page button"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:92
+msgid "Copies the doc as Markdown. Needs Markdown on."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:93
+msgid "View as Markdown link"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:94 modules/docs/AiReady.php:213
+msgid "Open in ChatGPT"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:95 modules/docs/AiReady.php:214
+msgid "Open in Claude"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:96 modules/docs/AiReady.php:215
+msgid "Open in Google AI Studio"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:96
+msgid "Gemini cannot take a prompt from a link, so this opens Google AI Studio. A Google account is needed."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:97 modules/docs/AiReady.php:216
+msgid "Open in Perplexity"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:98 modules/docs/AiReady.php:217
+msgid "Open in Grok"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:99
+msgid "Prompt sent to the AI app"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:99
+msgid "Use {URL} for the address of the doc."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:100
+msgid "Listen button"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:100
+msgid "Reads the doc aloud with the visitor's browser voice. No audio files and no outside service."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:101
+msgid "Listen speed button"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:101
+msgid "Lets readers cycle the speed between 0.75× and 2×."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:104
+msgid "Doc page"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:105 modules/docs/Single.php:327
+msgid "Table of contents"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:106
+msgid "Headings in the table of contents"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:106
+msgid "H2 and H3"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:106
+msgid "H2, H3 and H4"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:107
+msgid "Show it from this many headings"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:108
+msgid "Sticky table of contents"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:108
+msgid "Stays in view while the reader scrolls."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:109
+msgid "Number the headings"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:110
+msgid "Collapsible on small screens"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:111 modules/docs/CategoryPage.php:109 modules/docs/Single.php:286
+msgid "Breadcrumb"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:112
+msgid "First breadcrumb text"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:112
+msgid "Empty uses \"Documentations\"."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:113
+msgid "Category in the breadcrumb"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:114
+msgid "Doc title in the breadcrumb"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:115
+msgid "Estimated reading time"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:116
+msgid "Last updated line"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:117
+msgid "Print button"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:118
+msgid "Share links"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:119
+msgid "Related docs"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:120
+msgid "DocuKnow layout on archive pages"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:120
+msgid "The docs archive, doc categories and knowledge bases use the DocuKnow layout inside your theme header and footer. Turn off to keep your theme list."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:121
+msgid "DocuKnow layout on doc pages"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:121
+msgid "A single doc is printed by DocuKnow, with its title, sidebar and table of contents, inside your theme header and footer. Turn off to keep your theme single template."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:122
+msgid "Product picker on the docs archive"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:122
+msgid "With two or more products that have docs, the docs archive first shows a card for each product."
+msgstr ""
+
+#. translators: %d: number of items.
+#: core/admin/FeaturesPage.php:125 core/admin/Ui.php:167 modules/docs/Components.php:65 modules/docs/Single.php:131
+msgid "Search"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:126
+msgid "Minimum characters before searching"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:127
+msgid "Results shown in live search"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:130
+msgid "Permalinks"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:130
+msgid "Leave a field empty to keep the default. Changing a slug changes the doc addresses; the site refreshes its address rules when you save."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:131
+msgid "Docs root slug"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:132
+msgid "Category slug"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:136
+msgid "Search engines and analytics"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:137
+msgid "FAQ schema"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:137
+msgid "Adds FAQ structured data to pages that show an FAQ group."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:138
+msgid "Count views, searches and reactions"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:138
+msgid "Daily totals only. No IP address, no cookie, no user id is stored."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:139
+msgid "Count unique visitors"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:139
+msgid "Uses a one-way hash that is deleted within a day. It cannot be turned back into an address."
+msgstr ""
+
+#: core/admin/FeaturesPage.php:140
+msgid "Leave out known bots"
+msgstr ""
+
+#: core/admin/FeaturesPage.php:140
+msgid "Search engine and AI crawlers are not counted as readers."
+msgstr ""
+
+#: core/admin/HelpCards.php:27
+msgid "Get started by spending some time with the documentation to get familiar with DocuKnow and build a knowledge base for your customers."
+msgstr ""
+
+#: core/admin/HelpCards.php:33
+msgid "Join Our Community"
+msgstr ""
+
+#: core/admin/HelpCards.php:34
+msgid "Discuss ideas with fellow users on the support forum. A good place to share feedback on your projects."
+msgstr ""
+
+#: core/admin/HelpCards.php:35
+msgid "Join Now"
+msgstr ""
+
+#: core/admin/HelpCards.php:40
+msgid "Need Help?"
+msgstr ""
+
+#: core/admin/HelpCards.php:41
+msgid "Stuck with something? Open a support topic and we will help you out."
+msgstr ""
+
+#: core/admin/HelpCards.php:42
+msgid "Get Support"
+msgstr ""
+
+#: core/admin/HelpCards.php:47
+msgid "Show Your Love"
+msgstr ""
+
+#: core/admin/HelpCards.php:48
+msgid "Enjoying DocuKnow? Take two minutes to review it and help others discover it."
+msgstr ""
+
+#: core/admin/HelpCards.php:49
+msgid "Leave a Review"
+msgstr ""
+
+#: core/admin/HelpCards.php:158
+msgid "The four cards shown at the bottom of the DocuKnow list screens. Leave a field empty to use the built-in text."
+msgstr ""
+
+#: core/admin/HelpCards.php:162
+msgid "Show the help cards"
+msgstr ""
+
+#: core/admin/HelpCards.php:176 modules/changelog/ChangelogPage.php:191 modules/docs/Board.php:371 modules/docs/FindReplace.php:68
+msgid "Title"
+msgstr ""
+
+#: core/admin/HelpCards.php:177 core/admin/ThemePage.php:51
+msgid "Text"
+msgstr ""
+
+#: core/admin/HelpCards.php:178 modules/pricing/Module.php:228 modules/pricing/PricingPage.php:166
+msgid "Button label"
+msgstr ""
+
+#: core/admin/HelpCards.php:179 modules/pricing/Module.php:229 modules/pricing/PricingPage.php:167
+msgid "Button link"
+msgstr ""
+
+#: core/admin/McpPage.php:36 core/admin/McpPage.php:36 core/admin/Ui.php:237
+msgid "MCP"
+msgstr ""
+
+#: core/admin/McpPage.php:81 core/admin/TemplatesPage.php:71 core/admin/ToolsPage.php:94 core/admin/ToolsPage.php:117
+#: core/admin/ToolsPage.php:157 core/admin/ToolsPage.php:212 core/admin/ToolsPage.php:227 core/admin/Wizard.php:65
+#: core/admin/Wizard.php:84 modules/changelog/ChangelogPage.php:210 modules/changelog/Products.php:250 modules/docs/CategoriesPage.php:297
+#: modules/docs/FaqPage.php:137 modules/docs/FindReplace.php:127 modules/docs/GlossaryPage.php:159 modules/docs/Product.php:669
+#: modules/pricing/PricingPage.php:200
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: core/admin/McpPage.php:145
+msgid "Saved."
+msgstr ""
+
+#: core/admin/McpPage.php:147
+msgid "Connection removed. Its token no longer works."
+msgstr ""
+
+#. translators: %d: number of tools.
+#: core/admin/McpPage.php:152
+msgid "The server answers and asks for a token, as it should. %d tools are available."
+msgstr ""
+
+#. translators: %d: number of tools.
+#: core/admin/McpPage.php:152
+msgid "The server did not answer as expected. Check that the REST API is reachable from this site."
+msgstr ""
+
+#: core/admin/McpPage.php:156
+msgid "Copy this token now. It is shown once and cannot be shown again."
+msgstr ""
+
+#: core/admin/McpPage.php:159
+msgid "This site is not on HTTPS. Tokens would travel in clear text. Use MCP only on an HTTPS address (a local test site is fine)."
+msgstr ""
+
+#: core/admin/McpPage.php:162
+msgid "MCP server"
+msgstr ""
+
+#: core/admin/McpPage.php:162
+msgid "Lets AI apps such as Claude and ChatGPT read your public docs through a private connection. Internal, private and password-protected docs are never shared."
+msgstr ""
+
+#: core/admin/McpPage.php:165
+msgid "Enable MCP server"
+msgstr ""
+
+#: core/admin/McpPage.php:165
+msgid "Off by default. Nothing is reachable until you switch this on and make a connection."
+msgstr ""
+
+#: core/admin/McpPage.php:166
+msgid "Allow write access"
+msgstr ""
+
+#: core/admin/McpPage.php:166
+msgid "Lets connected apps create draft docs and edit existing ones. Leave off for read-only."
+msgstr ""
+
+#: core/admin/McpPage.php:167
+msgid "Save"
+msgstr ""
+
+#: core/admin/McpPage.php:168
+msgid "Server address"
+msgstr ""
+
+#: core/admin/McpPage.php:169
+msgid "Connection test"
+msgstr ""
+
+#: core/admin/McpPage.php:169
+msgid "Checks the address answers and lists the tools."
+msgstr ""
+
+#: core/admin/McpPage.php:169
+msgid "Run test"
+msgstr ""
+
+#: core/admin/McpPage.php:172
+msgid "Connected apps"
+msgstr ""
+
+#: core/admin/McpPage.php:174
+msgid "No connections yet."
+msgstr ""
+
+#. translators: %s: time ago.
+#: core/admin/McpPage.php:177
+msgid "Last used %s ago"
+msgstr ""
+
+#. translators: %s: time ago.
+#: core/admin/McpPage.php:177
+msgid "Never used"
+msgstr ""
+
+#: core/admin/McpPage.php:179
+msgid "Rotate token"
+msgstr ""
+
+#: core/admin/McpPage.php:179
+msgid "The old token stops working. Continue?"
+msgstr ""
+
+#: core/admin/McpPage.php:180
+msgid "Revoke"
+msgstr ""
+
+#: core/admin/McpPage.php:180
+msgid "Remove this connection?"
+msgstr ""
+
+#: core/admin/McpPage.php:185
+msgid "New connection"
+msgstr ""
+
+#: core/admin/McpPage.php:185
+msgid "Give it a name, for example \"Claude\"."
+msgstr ""
+
+#: core/admin/McpPage.php:185 core/admin/McpPage.php:190
+msgid "Claude"
+msgstr ""
+
+#: core/admin/McpPage.php:185
+msgid "Create"
+msgstr ""
+
+#: core/admin/McpPage.php:189
+msgid "How to connect"
+msgstr ""
+
+#: core/admin/McpPage.php:190
+msgid "In Claude Code, run this in a terminal (replace TOKEN):"
+msgstr ""
+
+#: core/admin/McpPage.php:191
+msgid "For Claude on the web or desktop, add a custom connector with the server address above. Apps that cannot send a custom header need a connector that accepts a bearer token."
+msgstr ""
+
+#: core/admin/McpPage.php:192
+msgid "ChatGPT"
+msgstr ""
+
+#: core/admin/McpPage.php:192
+msgid "Turn on developer mode, add a new connector, and enter the server address. Send the token as a bearer token if the app asks for authentication."
+msgstr ""
+
+#: core/admin/Menu.php:84 core/admin/Menu.php:85 core/admin/Ui.php:142 core/admin/Ui.php:157
+#: modules/docs/Patterns.php:21 modules/elementor/Loader.php:32 modules/elementor/Widget.php:27 modules/elementor/Widget.php:66
+msgid "DocuKnow"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:35 core/admin/TemplatesPage.php:35 core/admin/TemplatesPage.php:97 core/layout/Demo.php:89
+msgid "Templates"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:48 core/admin/ThemePage.php:55 core/layout/Demo.php:70 modules/docs/Patterns.php:26
+#: modules/docs/Product.php:522 modules/elementor/Widget.php:77 modules/pricing/Module.php:55 modules/pricing/PricingPage.php:41
+#: modules/pricing/PricingPage.php:41
+msgid "Pricing"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:101
+msgid "Template applied."
+msgstr ""
+
+#: core/admin/TemplatesPage.php:103
+msgid "That template could not be applied."
+msgstr ""
+
+#: core/admin/TemplatesPage.php:105
+msgid "Pick the layout you like for each part of your site. Previews use your own content and colors. Fonts, colors and density still come from Settings, Frontend Design."
+msgstr ""
+
+#: core/admin/TemplatesPage.php:146
+msgid "Active"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:152
+msgid "Use this template"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:154
+msgid "Activate your DocuKnow Pro license to use this template."
+msgstr ""
+
+#: core/admin/TemplatesPage.php:159
+msgid "Four more designs with DocuKnow Pro"
+msgstr ""
+
+#: core/admin/TemplatesPage.php:159
+msgid "Pro adds four extra ready-made layouts for this part of your site."
+msgstr ""
+
+#: core/admin/ThemePage.php:34
+msgid "Search box"
+msgstr ""
+
+#: core/admin/ThemePage.php:35
+msgid "Categories with documentations"
+msgstr ""
+
+#: core/admin/ThemePage.php:36
+msgid "Recent documentations"
+msgstr ""
+
+#: core/admin/ThemePage.php:37
+msgid "Knowledge base cards"
+msgstr ""
+
+#: core/admin/ThemePage.php:38
+msgid "Release timeline"
+msgstr ""
+
+#: core/admin/ThemePage.php:39 modules/pricing/Module.php:51 modules/pricing/PricingPage.php:105
+msgid "Plans"
+msgstr ""
+
+#: core/admin/ThemePage.php:49
+msgid "Brand"
+msgstr ""
+
+#: core/admin/ThemePage.php:50
+msgid "Surfaces"
+msgstr ""
+
+#: core/admin/ThemePage.php:52
+msgid "Borders and focus"
+msgstr ""
+
+#: core/admin/ThemePage.php:53
+msgid "Changelog badges"
+msgstr ""
+
+#: core/admin/ThemePage.php:54
+msgid "Tags and labels"
+msgstr ""
+
+#: core/admin/ThemePage.php:76
+msgid "Border (cards)"
+msgstr ""
+
+#: core/admin/ThemePage.php:77
+msgid "Divider lines"
+msgstr ""
+
+#: core/admin/ThemePage.php:78
+msgid "Field border"
+msgstr ""
+
+#: core/admin/ThemePage.php:133 core/admin/Ui.php:232 modules/docs/Components.php:130
+msgid "General"
+msgstr ""
+
+#: core/admin/ThemePage.php:136 core/admin/Wizard.php:148
+msgid "Template pack"
+msgstr ""
+
+#: core/admin/ThemePage.php:143
+msgid "A pack sets the theme and layout of every module. Your color choices below always win."
+msgstr ""
+
+#: core/admin/ThemePage.php:147
+msgid "Density"
+msgstr ""
+
+#: core/admin/ThemePage.php:150
+msgid "Compact"
+msgstr ""
+
+#: core/admin/ThemePage.php:151
+msgid "Comfortable"
+msgstr ""
+
+#: core/admin/ThemePage.php:156
+msgid "Dark admin screens"
+msgstr ""
+
+#: core/admin/ThemePage.php:161
+msgid "Use a dark look on the DocuKnow screens in the WordPress admin"
+msgstr ""
+
+#: core/admin/ThemePage.php:166
+msgid "Icons"
 msgstr ""
 
 #: core/admin/ThemePage.php:170
-msgid "Theme font"
+msgid "DocuKnow icons (built in)"
 msgstr ""
 
-#: core/admin/ThemePage.php:334
+#: core/admin/ThemePage.php:171
+msgid "Font Awesome Free (your site loads it)"
+msgstr ""
+
+#: core/admin/ThemePage.php:172
+msgid "Font Awesome Kit"
+msgstr ""
+
+#: core/admin/ThemePage.php:172
+msgid "Font Awesome Kit (Pro)"
+msgstr ""
+
+#: core/admin/ThemePage.php:174
+msgid "The built-in icons need nothing else. The Font Awesome choices only use its classes; DocuKnow does not load Font Awesome for you."
+msgstr ""
+
+#: core/admin/ThemePage.php:182 core/admin/Ui.php:234
+msgid "Backend Design"
+msgstr ""
+
+#: core/admin/ThemePage.php:183
+msgid "Styles the DocuKnow screens in wp-admin only (this page, lists, Quick Setup). Leave a field empty to follow Frontend Design. Colors apply in light mode."
+msgstr ""
+
+#: core/admin/ThemePage.php:187
+msgid "Font"
+msgstr ""
+
+#: core/admin/ThemePage.php:192
+msgid "DocuKnow default (IBM Plex Sans)"
+msgstr ""
+
+#: core/admin/ThemePage.php:193
+msgid "WordPress admin font"
+msgstr ""
+
+#: core/admin/ThemePage.php:194 core/admin/ThemePage.php:248
+msgid "System font"
+msgstr ""
+
+#: core/admin/ThemePage.php:195 core/admin/ThemePage.php:249
+msgid "Inter (if installed on the device)"
+msgstr ""
+
+#: core/admin/ThemePage.php:205
+msgid "Text size (px)"
+msgstr ""
+
+#: core/admin/ThemePage.php:208
+msgid "12 to 16. Empty uses 13."
+msgstr ""
+
+#: core/admin/ThemePage.php:212
+msgid "Corner radius (px)"
+msgstr ""
+
+#: core/admin/ThemePage.php:215
+msgid "0 to 16. Empty follows Frontend Design."
+msgstr ""
+
+#: core/admin/ThemePage.php:219
+msgid "Colors (light mode)"
+msgstr ""
+
+#: core/admin/ThemePage.php:232 core/admin/Ui.php:235
+msgid "Help cards"
+msgstr ""
+
+#: core/admin/ThemePage.php:238
+msgid "Fonts"
+msgstr ""
+
+#: core/admin/ThemePage.php:250
+msgid "Serif (Georgia)"
+msgstr ""
+
+#: core/admin/ThemePage.php:251
+msgid "Monospace"
+msgstr ""
+
+#: core/admin/ThemePage.php:252
+msgid "Custom font name"
+msgstr ""
+
+#: core/admin/ThemePage.php:259
+msgid "Body font"
+msgstr ""
+
+#: core/admin/ThemePage.php:263 core/admin/ThemePage.php:278 core/admin/ThemePage.php:292 core/admin/ThemePage.php:304
+#: core/admin/ThemePage.php:315
+msgid "Default (Theme Settings)"
+msgstr ""
+
+#: core/admin/ThemePage.php:268
+msgid "Custom body font name"
+msgstr ""
+
+#: core/admin/ThemePage.php:270
+msgid "Type the font name your theme or site already loads. DocuKnow never downloads fonts from other websites. If the font is missing, a system font is used."
+msgstr ""
+
+#: core/admin/ThemePage.php:274
+msgid "Heading font"
+msgstr ""
+
+#: core/admin/ThemePage.php:284
+msgid "Custom heading font name"
+msgstr ""
+
+#: core/admin/ThemePage.php:289
+msgid "Text size"
+msgstr ""
+
+#: core/admin/ThemePage.php:297
+msgid "Frontend only. Menus, table of contents and buttons scale with this size. WordPress admin screens are not affected."
+msgstr ""
+
+#: core/admin/ThemePage.php:301
+msgid "Line height"
+msgstr ""
+
+#: core/admin/ThemePage.php:312
+msgid "Heading weight"
+msgstr ""
+
+#: core/admin/ThemePage.php:316
+msgid "Normal"
+msgstr ""
+
+#: core/admin/ThemePage.php:316
+msgid "Medium"
+msgstr ""
+
+#: core/admin/ThemePage.php:316
+msgid "Semibold"
+msgstr ""
+
+#: core/admin/ThemePage.php:316
+msgid "Bold"
+msgstr ""
+
+#: core/admin/ThemePage.php:326
+msgid "Category boxes"
+msgstr ""
+
+#: core/admin/ThemePage.php:329
+msgid "Columns"
+msgstr ""
+
+#: core/admin/ThemePage.php:333
+msgid "Default (Template)"
+msgstr ""
+
+#. translators: %s: number of columns.
+#: core/admin/ThemePage.php:335
+msgid "%s column"
+msgid_plural "%s columns"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of columns.
+#: core/admin/ThemePage.php:338
+msgid "How many category boxes sit side by side on wide screens. Tablets show at most 2 and phones show 1. The List view switch still gives visitors a single column."
+msgstr ""
+
+#: core/admin/ThemePage.php:345
+msgid "Colors"
+msgstr ""
+
+#: core/admin/ThemePage.php:346
+msgid "Leave a field empty to use the pack color. Hex, rgb() and hsl() values are accepted."
+msgstr ""
+
+#: core/admin/ThemePage.php:350
+msgid "Color"
+msgstr ""
+
+#: core/admin/ThemePage.php:351 core/admin/ThemePage.php:510
+msgid "Light"
+msgstr ""
+
+#: core/admin/ThemePage.php:352 core/admin/ThemePage.php:510
+msgid "Dark"
+msgstr ""
+
+#: core/admin/ThemePage.php:372
+msgid "Per-module colors"
+msgstr ""
+
+#: core/admin/ThemePage.php:373
+msgid "Optional. Give one module its own brand colors. Empty means it follows the site-wide colors above."
+msgstr ""
+
+#: core/admin/ThemePage.php:393
+msgid "Optional. Turn on a module to choose which parts it shows and in what order. Off means the template pack decides."
+msgstr ""
+
+#: core/admin/ThemePage.php:404
+msgid "Customize this layout"
+msgstr ""
+
+#: core/admin/ThemePage.php:414 modules/docs/Faq.php:137 modules/docs/FaqPage.php:72
+msgid "Move up"
+msgstr ""
+
+#: core/admin/ThemePage.php:415 modules/docs/Faq.php:137 modules/docs/FaqPage.php:73
+msgid "Move down"
+msgstr ""
+
+#: core/admin/ThemePage.php:425
+msgid "Contrast check"
+msgstr ""
+
+#: core/admin/ThemePage.php:431
+msgid "Data"
+msgstr ""
+
+#: core/admin/ThemePage.php:434
+msgid "Delete all DocuKnow content (documentations, categories, releases, plans, glossary) when the plugin is deleted"
+msgstr ""
+
+#: core/admin/ThemePage.php:459
+msgid "Pricing tables"
+msgstr ""
+
+#: core/admin/ThemePage.php:480
+msgid "Reset"
+msgstr ""
+
+#: core/admin/ThemePage.php:501
+msgid "All checked text and background pairs reach a contrast ratio of 4.5:1."
+msgstr ""
+
+#: core/admin/ThemePage.php:504
 msgid "These pairs are below 4.5:1, which can be hard to read. Your colors are kept as chosen; the suggestion is the closest color that passes."
 msgstr ""
 
-#: modules/changelog/Widget.php:64
-msgid "Title:"
+#: core/admin/ThemePage.php:505
+msgid "Pair"
 msgstr ""
 
-#: core/admin/ToolsPage.php:182
-msgid "Up to %d docs per file. Columns: title, content, excerpt, status, kb, categories (separate with |), menu_order."
+#: core/admin/ThemePage.php:505
+msgid "Mode"
 msgstr ""
 
-#: core/admin/ThemePage.php:169
-msgid "Use the pack default (your theme font)"
+#: core/admin/ThemePage.php:505
+msgid "Ratio"
 msgstr ""
 
-#: modules/changelog/Module.php:150
+#: core/admin/ThemePage.php:505
+msgid "Suggestion"
+msgstr ""
+
+#: core/admin/ToolsPage.php:43 core/admin/ToolsPage.php:43 core/admin/ToolsPage.php:348 core/admin/Ui.php:238
+msgid "Import / Export"
+msgstr ""
+
+#. translators: %d: number of items.
+#: core/admin/ToolsPage.php:351
+msgid "%d item imported."
+msgid_plural "%d items imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items.
+#: core/admin/ToolsPage.php:353
+msgid "Choose a .csv or .xml file up to 2 MB."
+msgstr ""
+
+#: core/admin/ToolsPage.php:355
+msgid "Settings imported."
+msgstr ""
+
+#: core/admin/ToolsPage.php:357
+msgid "Choose a DocuKnow settings .json file up to 256 KB."
+msgstr ""
+
+#. translators: %d: row limit.
+#: core/admin/ToolsPage.php:361 core/admin/ToolsPage.php:373
+msgid "Import"
+msgstr ""
+
+#: core/admin/ToolsPage.php:361
+msgid "Export"
+msgstr ""
+
+#: core/admin/ToolsPage.php:365
+msgid "Import Data"
+msgstr ""
+
+#: core/admin/ToolsPage.php:365 core/admin/ToolsPage.php:376
+msgid "Import Settings"
+msgstr ""
+
+#: core/admin/ToolsPage.php:368
+msgid "Download sample csv file"
+msgstr ""
+
+#: core/admin/ToolsPage.php:369 core/admin/ToolsPage.php:385
+msgid "Select Data Type"
+msgstr ""
+
+#: core/admin/ToolsPage.php:369
+msgid "Choose what the file contains."
+msgstr ""
+
+#: core/admin/ToolsPage.php:370
+msgid "Import File"
+msgstr ""
+
+#: core/admin/ToolsPage.php:370
+msgid "Upload a .csv or .xml file."
+msgstr ""
+
+#: core/admin/ToolsPage.php:370 core/admin/ToolsPage.php:376
+msgid "Click to upload"
+msgstr ""
+
+#: core/admin/ToolsPage.php:371
+msgid "Publish imported items"
+msgstr ""
+
+#: core/admin/ToolsPage.php:371
+msgid "Off: everything is saved as a draft. Does not apply to knowledge bases and categories."
+msgstr ""
+
+#. translators: %d: row limit.
+#: core/admin/ToolsPage.php:372
+msgid "Up to %d rows per file. Download the sample file to see the columns for each data type. The free limits for knowledge bases and pricing plans still apply."
+msgstr ""
+
+#: core/admin/ToolsPage.php:376
+msgid "Upload a settings .json file exported from DocuKnow. It replaces the current settings."
+msgstr ""
+
+#: core/admin/ToolsPage.php:377
+msgid "Import settings"
+msgstr ""
+
+#: core/admin/ToolsPage.php:382
+msgid "Export Data"
+msgstr ""
+
+#: core/admin/ToolsPage.php:382 core/admin/ToolsPage.php:395
+msgid "Export Settings"
+msgstr ""
+
+#: core/admin/ToolsPage.php:385
+msgid "Choose what to export."
+msgstr ""
+
+#: core/admin/ToolsPage.php:387
+msgid "Select Documentations"
+msgstr ""
+
+#: core/admin/ToolsPage.php:387
+msgid "Export all documentations, one knowledge base, or one doc category."
+msgstr ""
+
+#: core/admin/ToolsPage.php:387
+msgid "All documentations"
+msgstr ""
+
+#: core/admin/ToolsPage.php:388
+msgid "Select Knowledge Base"
+msgstr ""
+
+#: core/admin/ToolsPage.php:388
+msgid "Only documentations in this knowledge base are exported."
+msgstr ""
+
+#: core/admin/ToolsPage.php:389
+msgid "Select Category"
+msgstr ""
+
+#: core/admin/ToolsPage.php:389
+msgid "Only documentations in this category are exported."
+msgstr ""
+
+#: core/admin/ToolsPage.php:391
+msgid "Select File Type"
+msgstr ""
+
+#: core/admin/ToolsPage.php:391
+msgid "Choose a file type."
+msgstr ""
+
+#: core/admin/ToolsPage.php:392
+msgid "Proceed"
+msgstr ""
+
+#: core/admin/ToolsPage.php:395
+msgid "Download your DocuKnow settings (pack, colors, layout, help cards) as a .json file."
+msgstr ""
+
+#: core/admin/ToolsPage.php:395
+msgid "Download settings"
+msgstr ""
+
+#: core/admin/Ui.php:50
+msgid "Dismiss this notice."
+msgstr ""
+
+#: core/admin/Ui.php:157
+msgid "Toggle dark mode"
+msgstr ""
+
+#: core/admin/Ui.php:167 core/admin/Ui.php:167 modules/docs/Board.php:369
+msgid "Bulk actions"
+msgstr ""
+
+#: core/admin/Ui.php:167 modules/changelog/ChangelogPage.php:185 modules/changelog/ChangelogPage.php:185 modules/changelog/Products.php:200
+#: modules/changelog/Products.php:200 modules/docs/CategoriesPage.php:254 modules/docs/CategoriesPage.php:254 modules/docs/FaqPage.php:114
+#: modules/docs/FaqPage.php:114 modules/docs/GlossaryPage.php:136 modules/docs/GlossaryPage.php:136 modules/docs/Product.php:619
+#: modules/docs/Product.php:619 modules/pricing/PricingPage.php:153 modules/pricing/PricingPage.php:153
+msgid "Delete"
+msgstr ""
+
+#: core/admin/Ui.php:167 modules/docs/Board.php:369
+msgid "Apply"
+msgstr ""
+
+#. translators: %d: number of items.
+#: core/admin/Ui.php:167
+msgid "%d total"
+msgid_plural "%d total"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/admin/Ui.php:183 modules/docs/FindReplace.php:89
+msgid "Close"
+msgstr ""
+
+#: core/admin/Ui.php:183
+msgid "Cancel"
+msgstr ""
+
+#: core/admin/Ui.php:213 modules/docs/Board.php:340 modules/docs/Board.php:356 modules/docs/Product.php:659
+msgid "Published"
+msgstr ""
+
+#: core/admin/Ui.php:233
+msgid "Frontend Design"
+msgstr ""
+
+#: core/admin/Ui.php:239 modules/docs/Review.php:155 modules/docs/Review.php:156
+msgid "Stale documentations"
+msgstr ""
+
+#: core/admin/Ui.php:240 core/admin/Wizard.php:36 core/admin/Wizard.php:36
+msgid "Quick Setup"
+msgstr ""
+
+#: core/admin/Ui.php:243
+msgid "Pro tools"
+msgstr ""
+
+#: core/admin/Ui.php:247
+msgid "Settings sections"
+msgstr ""
+
+#: core/admin/Wizard.php:108
+msgid "Getting Started"
+msgstr ""
+
+#: core/admin/Wizard.php:109
+msgid "Setup Page"
+msgstr ""
+
+#: core/admin/Wizard.php:110
+msgid "Create Content"
+msgstr ""
+
+#: core/admin/Wizard.php:111
+msgid "Design"
+msgstr ""
+
+#: core/admin/Wizard.php:112
+msgid "Finalize"
+msgstr ""
+
+#: core/admin/Wizard.php:119
+msgid "Documentation page created."
+msgstr ""
+
+#: core/admin/Wizard.php:121
+msgid "The page could not be created."
+msgstr ""
+
+#: core/admin/Wizard.php:130
+msgid "Four quick steps: add a documentation page, create your first content, choose a look, and you are live. You can change everything later in Settings."
+msgstr ""
+
+#: core/admin/Wizard.php:133
+msgid "Add a documentation page"
+msgstr ""
+
+#: core/admin/Wizard.php:133
+msgid "Create a page that shows your documentation with search and categories. Already have one? Skip this step."
+msgstr ""
+
+#: core/admin/Wizard.php:136
+msgid "Create Documentation page"
+msgstr ""
+
+#: core/admin/Wizard.php:139
+msgid "Create your content"
+msgstr ""
+
+#: core/admin/Wizard.php:139
+msgid "Add a category to group your documentations, then write the first doc."
+msgstr ""
+
+#: core/admin/Wizard.php:140
+msgid "Add a category"
+msgstr ""
+
+#: core/admin/Wizard.php:141
+msgid "Write a doc"
+msgstr ""
+
+#: core/admin/Wizard.php:145
+msgid "Choose a look"
+msgstr ""
+
+#: core/admin/Wizard.php:152
+msgid "Light or dark"
+msgstr ""
+
+#: core/admin/Wizard.php:153
+msgid "Follow the visitor's device"
+msgstr ""
+
+#: core/admin/Wizard.php:153
+msgid "Always light"
+msgstr ""
+
+#: core/admin/Wizard.php:153
+msgid "Always dark"
+msgstr ""
+
+#: core/admin/Wizard.php:156
+msgid "Brand color (optional)"
+msgstr ""
+
+#: core/admin/Wizard.php:157
+msgid "Save design"
+msgstr ""
+
+#: core/admin/Wizard.php:160
+msgid "You are all set"
+msgstr ""
+
+#: core/admin/Wizard.php:160
+msgid "Design saved."
+msgstr ""
+
+#: core/admin/Wizard.php:161
+msgid "Open Dashboard"
+msgstr ""
+
+#: core/admin/Wizard.php:165
+msgid "Back"
+msgstr ""
+
+#: core/admin/Wizard.php:165
+msgid "Proceed to Next Step"
+msgstr ""
+
+#: core/layout/Demo.php:52
+msgid "Look packs"
+msgstr ""
+
+#: core/layout/Demo.php:52
+msgid "Look:"
+msgstr ""
+
+#: core/layout/Demo.php:112
+msgid "This template needs DocuKnow Pro."
+msgstr ""
+
+#: core/layout/Renderer.php:91
+msgid "Dark mode"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:90 modules/changelog/ChangelogPage.php:168 modules/changelog/ChangelogPage.php:194
+msgid "Changes"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:91
+msgid "Type of change"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:92
+msgid "What changed"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:93
+msgid "Describe the change, then press + or Enter"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:94
+msgid "Add change"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:95
+msgid "Remove change"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:113
+msgid "Delete the selected releases?"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:114 modules/changelog/Products.php:162 modules/docs/CategoriesPage.php:94 modules/docs/FaqPage.php:64
+#: modules/docs/GlossaryPage.php:61 modules/docs/GlossarySuggest.php:251 modules/pricing/PricingPage.php:72
+msgid "Could not save the change."
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:116
+msgid "Edit Release"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:117
+msgid "Add Release"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:118
+msgid "Save Release"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:167
+msgid "Search releases..."
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:168 modules/changelog/Products.php:187 modules/docs/Board.php:370 modules/docs/CategoriesPage.php:227
+#: modules/docs/FaqPage.php:98 modules/docs/FindReplace.php:62 modules/docs/GlossaryPage.php:123 modules/docs/Product.php:603
+#: modules/pricing/PricingPage.php:133
+msgid "Select all"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:168 modules/docs/Board.php:371
+msgid "Date"
+msgstr ""
+
+#. translators: %d: number of docs.
+#: modules/changelog/ChangelogPage.php:168 modules/changelog/ChangelogPage.php:184 modules/changelog/ChangelogPage.php:196 modules/docs/FaqPage.php:98
+#: modules/docs/FaqPage.php:113 modules/docs/FaqPage.php:123 modules/docs/GlossaryPage.php:123 modules/docs/GlossaryPage.php:135
+#: modules/docs/GlossaryPage.php:145 modules/pricing/PricingPage.php:133 modules/pricing/PricingPage.php:152 modules/pricing/PricingPage.php:170
+msgid "Enabled"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:168 modules/changelog/Products.php:187 modules/docs/Board.php:393 modules/docs/CategoriesPage.php:227
+#: modules/docs/FaqPage.php:98 modules/docs/GlossaryPage.php:123 modules/docs/Product.php:603 modules/docs/Review.php:202
+#: modules/pricing/PricingPage.php:133
+msgid "Actions"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:170
+msgid "No releases yet. Add your first release."
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:181
+msgid "No changes listed"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:185 modules/changelog/ChangelogPage.php:185 modules/changelog/Products.php:200 modules/changelog/Products.php:200
+#: modules/docs/Board.php:386 modules/docs/CategoriesPage.php:254 modules/docs/CategoriesPage.php:254 modules/docs/FaqPage.php:114
+#: modules/docs/FaqPage.php:114 modules/docs/GlossaryPage.php:136 modules/docs/GlossaryPage.php:136 modules/docs/Product.php:619
+#: modules/docs/Product.php:619 modules/docs/Review.php:217 modules/docs/Review.php:217 modules/pricing/PricingPage.php:153
+#: modules/pricing/PricingPage.php:153
+msgid "Edit"
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:192 modules/changelog/Module.php:152
 msgid "Version"
 msgstr ""
 
-#: modules/docs/Module.php:94
-msgid "View doc"
+#: modules/changelog/ChangelogPage.php:193 modules/changelog/Module.php:153
+msgid "Release date"
 msgstr ""
 
-#: modules/docs/Single.php:180
-msgid "Was this helpful?"
+#: modules/changelog/ChangelogPage.php:195
+msgid "One per line: new, improved, fixed, security or removed, then a colon."
 msgstr ""
 
-#: modules/docs/Patterns.php:25
-msgid "What is new"
+#: modules/changelog/ChangelogPage.php:217
+msgid "Please enter a title."
+msgstr ""
+
+#: modules/changelog/ChangelogPage.php:221 modules/docs/FindReplace.php:139 modules/pricing/PricingPage.php:214
+msgid "Choose a product first."
+msgstr ""
+
+#: modules/changelog/Feed.php:23
+msgid "Latest releases"
+msgstr ""
+
+#: modules/changelog/Module.php:60
+msgid "Add release"
+msgstr ""
+
+#: modules/changelog/Module.php:61
+msgid "Edit release"
+msgstr ""
+
+#: modules/changelog/Module.php:141
+msgid "Release details"
+msgstr ""
+
+#: modules/changelog/Module.php:154
+msgid "Changes (one per line: new, improved, fixed, security or removed, then a colon)"
+msgstr ""
+
+#: modules/changelog/Module.php:279 modules/changelog/Module.php:302
+msgid "New"
+msgstr ""
+
+#: modules/changelog/Module.php:280
+msgid "Improved"
+msgstr ""
+
+#: modules/changelog/Module.php:281
+msgid "Fixed"
+msgstr ""
+
+#: modules/changelog/Module.php:282
+msgid "Security"
+msgstr ""
+
+#: modules/changelog/Module.php:283
+msgid "Removed"
+msgstr ""
+
+#: modules/changelog/Module.php:300
+msgid "No releases yet."
+msgstr ""
+
+#: modules/changelog/Module.php:302 modules/docs/Components.php:302 modules/docs/Kb.php:62 modules/pricing/Module.php:347
+msgid "Sample content"
+msgstr ""
+
+#: modules/changelog/Module.php:302
+msgid "First release"
+msgstr ""
+
+#: modules/changelog/Products.php:47 modules/changelog/Products.php:143
+msgid "Feature image"
+msgstr ""
+
+#: modules/changelog/Products.php:47
+msgid "Choose image"
+msgstr ""
+
+#: modules/changelog/Products.php:47 modules/docs/Faq.php:137 modules/docs/FaqPage.php:74
+msgid "Remove"
+msgstr ""
+
+#: modules/changelog/Products.php:69 modules/docs/Product.php:62 modules/docs/Product.php:119 modules/docs/Product.php:119
+#: modules/docs/Product.php:131 modules/pricing/Products.php:27
+msgid "Products"
+msgstr ""
+
+#: modules/changelog/Products.php:112 modules/docs/Product.php:173 modules/pricing/Products.php:92
+msgid "My product"
+msgstr ""
+
+#: modules/changelog/Products.php:144
+msgid "Use this image"
+msgstr ""
+
+#: modules/changelog/Products.php:160 modules/docs/AiReady.php:203 modules/docs/Product.php:554 modules/docs/Single.php:70
+msgid "Copied"
+msgstr ""
+
+#: modules/changelog/Products.php:161
+msgid "Delete the selected products and everything inside them: releases, docs, categories, knowledge bases and glossary terms?"
+msgstr ""
+
+#: modules/changelog/Products.php:163 modules/changelog/Products.php:165 modules/changelog/Products.php:184 modules/docs/Product.php:600
+msgid "Add Product"
+msgstr ""
+
+#: modules/changelog/Products.php:164
+msgid "Edit Product"
+msgstr ""
+
+#: modules/changelog/Products.php:166
+msgid "Save Product"
+msgstr ""
+
+#: modules/changelog/Products.php:186 modules/docs/Product.php:602
+msgid "Search products..."
+msgstr ""
+
+#: modules/changelog/Products.php:187 modules/docs/Faq.php:179 modules/docs/FaqPage.php:98
+msgid "Shortcode"
+msgstr ""
+
+#: modules/changelog/Products.php:187
+msgid "Latest"
+msgstr ""
+
+#: modules/changelog/Products.php:189
+msgid "No products yet. Add your first product, then add its releases."
+msgstr ""
+
+#: modules/changelog/Products.php:195 modules/docs/CategoriesPage.php:246 modules/docs/Product.php:612 modules/pricing/PricingPage.php:149
+msgid "No description"
+msgstr ""
+
+#. translators: %d: number of questions.
+#: modules/changelog/Products.php:197 modules/docs/FaqPage.php:112 modules/docs/Product.php:541 modules/docs/Product.php:615
+#: modules/docs/Single.php:70
+msgid "Copy"
+msgstr ""
+
+#: modules/changelog/Products.php:204 modules/docs/Product.php:623
+msgid "Product name"
+msgstr ""
+
+#: modules/changelog/Products.php:205 modules/docs/CategoriesPage.php:284 modules/docs/Product.php:624 modules/pricing/PricingPage.php:160
+msgid "Description"
+msgstr ""
+
+#: modules/changelog/Products.php:256
+msgid "Please enter a product name."
+msgstr ""
+
+#: modules/changelog/Widget.php:22
+msgid "DocuKnow: What's new"
+msgstr ""
+
+#: modules/changelog/Widget.php:25
+msgid "Shows your newest releases from the DocuKnow changelog."
 msgstr ""
 
 #: modules/changelog/Widget.php:60
 msgid "What's new"
 msgstr ""
 
-#: modules/docs/Components.php:274
+#: modules/changelog/Widget.php:64
+msgid "Title:"
+msgstr ""
+
+#: modules/changelog/Widget.php:68
+msgid "Releases to show (1 to 5):"
+msgstr ""
+
+#: modules/docs/AiReady.php:203 modules/docs/AiReady.php:206
+msgid "Copy page"
+msgstr ""
+
+#: modules/docs/AiReady.php:210
+msgid "View as Markdown"
+msgstr ""
+
+#: modules/docs/AiReady.php:225
+msgid "Open with"
+msgstr ""
+
+#: modules/docs/AiReady.php:233 modules/docs/AiReady.php:233
+msgid "Listen"
+msgstr ""
+
+#: modules/docs/AiReady.php:233
+msgid "Stop"
+msgstr ""
+
+#: modules/docs/AiReady.php:235
+msgid "Playback speed"
+msgstr ""
+
+#. translators: %s: search words.
+#: modules/docs/Archive.php:118
+msgid "Search results for \"%s\""
+msgstr ""
+
+#. translators: %s: number of results.
+#: modules/docs/Archive.php:120
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/docs/Archive.php:125
+msgid "No docs matched your search."
+msgstr ""
+
+#: modules/docs/Archive.php:125
+msgid "Try different or fewer words."
+msgstr ""
+
+#: modules/docs/Archive.php:126
+msgid "Browse all docs"
+msgstr ""
+
+#: modules/docs/Archive.php:145
+msgid "Search results pages"
+msgstr ""
+
+#: modules/docs/Archive.php:208
+msgid "All products"
+msgstr ""
+
+#: modules/docs/Archive.php:218
+msgid "Choose a product"
+msgstr ""
+
+#: modules/docs/Archive.php:218
+msgid "Pick a product to read its documentation."
+msgstr ""
+
+#. translators: %s: number of docs.
+#: modules/docs/Archive.php:221
+msgid "%s doc"
+msgid_plural "%s docs"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of categories.
+#: modules/docs/Archive.php:223
+msgid "%s category"
+msgid_plural "%s categories"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date.
+#: modules/docs/Archive.php:226
+msgid "Updated %s"
+msgstr ""
+
+#: modules/docs/Attachments.php:66 modules/docs/Attachments.php:145
+msgid "Downloads"
+msgstr ""
+
+#: modules/docs/Attachments.php:83 modules/docs/Attachments.php:101
+msgid "Choose files"
+msgstr ""
+
+#: modules/docs/Board.php:105
+msgid "Could not save the change. The page will reload."
+msgstr ""
+
+#: modules/docs/Board.php:163 modules/docs/Board.php:173 modules/docs/Board.php:204 modules/docs/Board.php:332
+#: modules/docs/CategoriesPage.php:262 modules/pricing/PricingPage.php:168
+msgid "Order"
+msgstr ""
+
+#: modules/docs/Board.php:163 modules/docs/Board.php:173
+msgid "Lower numbers come first on the Documentation board."
+msgstr ""
+
+#: modules/docs/Board.php:328
+msgid "Documentations updated."
+msgstr ""
+
+#: modules/docs/Board.php:331 modules/docs/Board.php:331
+msgid "Search Doc"
+msgstr ""
+
+#: modules/docs/Board.php:333
+msgid "Order: Date"
+msgstr ""
+
+#: modules/docs/Board.php:333
+msgid "Order: Title"
+msgstr ""
+
+#: modules/docs/Board.php:333
+msgid "Order: Last modified"
+msgstr ""
+
+#: modules/docs/Board.php:337
+msgid "All Authors"
+msgstr ""
+
+#: modules/docs/Board.php:338
+msgid "All Categories"
+msgstr ""
+
+#: modules/docs/Board.php:339 modules/docs/Board.php:339
+msgid "Doc Status"
+msgstr ""
+
+#: modules/docs/Board.php:340 modules/docs/Product.php:659
+msgid "Draft"
+msgstr ""
+
+#: modules/docs/Board.php:340
+msgid "Pending"
+msgstr ""
+
+#: modules/docs/Board.php:340
+msgid "Private"
+msgstr ""
+
+#: modules/docs/Board.php:340 modules/docs/Board.php:366 modules/docs/Board.php:386
+msgid "Trash"
+msgstr ""
+
+#: modules/docs/Board.php:343
+msgid "Filter"
+msgstr ""
+
+#: modules/docs/Board.php:355
+msgid "All"
+msgstr ""
+
+#: modules/docs/Board.php:357
+msgid "Drafts"
+msgstr ""
+
+#: modules/docs/Board.php:368
+msgid "Filter by status"
+msgstr ""
+
+#: modules/docs/Board.php:369
+msgid "Bulk action"
+msgstr ""
+
+#: modules/docs/Board.php:369 modules/docs/Board.php:385
+msgid "Restore"
+msgstr ""
+
+#: modules/docs/Board.php:369 modules/docs/Board.php:385
+msgid "Delete permanently"
+msgstr ""
+
+#: modules/docs/Board.php:369
+msgid "Publish"
+msgstr ""
+
+#: modules/docs/Board.php:369
+msgid "Move to draft"
+msgstr ""
+
+#: modules/docs/Board.php:369
+msgid "Move to Trash"
+msgstr ""
+
+#: modules/docs/Board.php:371
+msgid "Author"
+msgstr ""
+
+#: modules/docs/Board.php:371
+msgid "Doc Category"
+msgstr ""
+
+#: modules/docs/Board.php:371 modules/docs/CategoriesPage.php:278
+msgid "Knowledge Base"
+msgstr ""
+
+#: modules/docs/Board.php:371
+msgid "Helpful"
+msgstr ""
+
+#: modules/docs/Board.php:371
+msgid "Action"
+msgstr ""
+
+#: modules/docs/Board.php:373
+msgid "No documentations found."
+msgstr ""
+
+#: modules/docs/Board.php:386
+msgid "View"
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: total docs.
+#: modules/docs/Board.php:401
+msgid "Showing %1$s-%2$s of %3$s"
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: total docs.
+#: modules/docs/Board.php:402 modules/docs/FindReplace.php:71
+msgid "Rows per page"
+msgstr ""
+
+#: modules/docs/Board.php:406
+msgid "Pagination"
+msgstr ""
+
+#: modules/docs/Board.php:489
+msgid "Uncategorized"
+msgstr ""
+
+#: modules/docs/Board.php:495 modules/docs/FindReplace.php:89
+msgid "Find and replace"
+msgstr ""
+
+#: modules/docs/Board.php:496
+msgid "Classic UI"
+msgstr ""
+
+#: modules/docs/Board.php:498
+msgid "Table view"
+msgstr ""
+
+#: modules/docs/Board.php:499
+msgid "Board view"
+msgstr ""
+
+#: modules/docs/Board.php:511
+msgid "Drag a doc to reorder it or move it to another category. Keyboard: focus a doc and press Alt + Up or Down."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:67 modules/docs/CategoriesPage.php:67 modules/docs/CategoriesPage.php:211 modules/docs/CategoriesPage.php:227
+msgid "Categories"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:93
+msgid "Delete the selected knowledge bases? Their categories and documentations stay."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:93
+msgid "Delete the selected categories? Documentations in them stay, but lose the category."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:95 modules/docs/CategoriesPage.php:222
+msgid "Add New Knowledge Base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:95 modules/docs/CategoriesPage.php:222
+msgid "Add New Category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:96
+msgid "Edit Knowledge Base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:96
+msgid "Edit Category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:97
+msgid "Add Knowledge Base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:97
+msgid "Add Category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:98
+msgid "Save Knowledge Base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:98
+msgid "Save Category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:210 modules/docs/CategoriesPage.php:223
+msgid "Knowledge Bases"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:210 modules/docs/CategoriesPage.php:223
+msgid "Doc Categories"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:226
+msgid "Search knowledge bases..."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:226
+msgid "Search categories..."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:227
+msgid "Name & Description"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:227
+msgid "Count"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:229 modules/docs/Kb.php:62
+msgid "No knowledge bases yet."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:229
+msgid "No categories yet."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:253 modules/docs/CategoriesPage.php:253
+msgid "Add category to this knowledge base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:253 modules/docs/CategoriesPage.php:253
+msgid "Add sub category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:260
+msgid "Name"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:261
+msgid "Slug"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:264
+msgid "Categories in this knowledge base"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:266
+msgid "No categories yet. Add some on the Categories screen."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:273
+msgid "Parent Category"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:273 modules/docs/CategoriesPage.php:278 modules/docs/Product.php:653
+msgid "— None —"
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:308
+msgid "Please enter a name."
+msgstr ""
+
+#: modules/docs/CategoriesPage.php:311
+msgid "Choose a different parent category."
+msgstr ""
+
+#. translators: %s: number of docs.
+#: modules/docs/CategoryPage.php:68
+msgid "%s Doc"
+msgid_plural "%s Documentations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/docs/CategoryPage.php:77
+msgid "No documentations in this category yet."
+msgstr ""
+
+#: modules/docs/CategoryPage.php:83
+msgid "Last Updated"
+msgstr ""
+
+#: modules/docs/Components.php:60
+msgid "How can we help you?"
+msgstr ""
+
+#: modules/docs/Components.php:60
+msgid "Search the documentations or browse a topic below."
+msgstr ""
+
+#: modules/docs/Components.php:61
+msgid "No results"
+msgstr ""
+
+#: modules/docs/Components.php:63 modules/docs/Components.php:63
+msgid "Search the documentations"
+msgstr ""
+
+#: modules/docs/Components.php:140
+msgid "List view"
+msgstr ""
+
+#: modules/docs/Components.php:188 modules/docs/Components.php:333
+msgid "Installing the plugin"
+msgstr ""
+
+#: modules/docs/Components.php:188
+msgid "Your first doc"
+msgstr ""
+
+#. translators: %d: number of docs.
+#: modules/docs/Components.php:273 modules/docs/GlossaryPage.php:134 modules/docs/GlossarySuggest.php:260 modules/docs/Kb.php:72
+msgid "%d doc"
+msgid_plural "%d documentations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/docs/Components.php:279
+msgid "View all"
+msgstr ""
+
+#: modules/docs/Components.php:313
+msgid "Getting started"
+msgstr ""
+
+#: modules/docs/Components.php:319
+msgid "Setup"
+msgstr ""
+
+#: modules/docs/Components.php:325
+msgid "Guides"
+msgstr ""
+
+#: modules/docs/Components.php:340
+msgid "Requirements"
+msgstr ""
+
+#: modules/docs/Components.php:347
 msgid "Write your first doc"
 msgstr ""
 
-#: modules/pricing/Module.php:308
-msgid "year"
+#: modules/docs/Faq.php:47 modules/docs/Faq.php:51 modules/docs/FaqPage.php:42 modules/docs/FaqPage.php:42
+#: modules/docs/FaqPage.php:95
+msgid "FAQs"
 msgstr ""
 
-#: modules/pricing/Module.php:331
-msgid "Yearly"
+#: modules/docs/Faq.php:48 modules/docs/FaqPage.php:98
+msgid "FAQ group"
 msgstr ""
 
-#: modules/pricing/Module.php:202
-msgid "Yearly price"
+#: modules/docs/Faq.php:49 modules/docs/FaqPage.php:66 modules/docs/FaqPage.php:95
+msgid "Add FAQ group"
+msgstr ""
+
+#: modules/docs/Faq.php:50 modules/docs/FaqPage.php:67
+msgid "Edit FAQ group"
+msgstr ""
+
+#: modules/docs/Faq.php:104
+msgid "Questions and answers"
+msgstr ""
+
+#: modules/docs/Faq.php:118
+msgid "Add the questions in the order you want them shown. Answers can use basic formatting and links."
+msgstr ""
+
+#: modules/docs/Faq.php:123 modules/docs/FaqPage.php:122
+msgid "Add question"
+msgstr ""
+
+#: modules/docs/Faq.php:124
+msgid "Shortcode:"
+msgstr ""
+
+#: modules/docs/Faq.php:135 modules/docs/FaqPage.php:70
+msgid "Question"
+msgstr ""
+
+#: modules/docs/Faq.php:136 modules/docs/FaqPage.php:71
+msgid "Answer"
+msgstr ""
+
+#: modules/docs/Faq.php:178 modules/docs/FaqPage.php:98
+msgid "Questions"
+msgstr ""
+
+#: modules/docs/FaqPage.php:63
+msgid "Delete the selected FAQ groups? This cannot be undone."
+msgstr ""
+
+#: modules/docs/FaqPage.php:68
+msgid "Add group"
+msgstr ""
+
+#: modules/docs/FaqPage.php:69
+msgid "Save group"
+msgstr ""
+
+#: modules/docs/FaqPage.php:97
+msgid "Search FAQ groups..."
+msgstr ""
+
+#: modules/docs/FaqPage.php:100
+msgid "No FAQ groups yet. Add your first group."
+msgstr ""
+
+#. translators: %d: number of questions.
+#: modules/docs/FaqPage.php:111
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/docs/FaqPage.php:117
+msgid "Paste the shortcode into any page, or use the FAQ block. Only enabled groups show on your site."
+msgstr ""
+
+#: modules/docs/FaqPage.php:119
+msgid "Group name"
+msgstr ""
+
+#: modules/docs/FaqPage.php:120
+msgid "Questions and answers. Answers can use basic formatting and links."
+msgstr ""
+
+#: modules/docs/FaqPage.php:123
+msgid "Only enabled groups show on your site."
+msgstr ""
+
+#: modules/docs/FaqPage.php:141
+msgid "Please enter a group name."
+msgstr ""
+
+#: modules/docs/Feedback.php:61
+msgid "Doc not found."
+msgstr ""
+
+#: modules/docs/Feedback.php:66
+msgid "Thanks, you already voted."
+msgstr ""
+
+#: modules/docs/FindReplace.php:56
+msgid "Enter the word or phrase to find."
+msgstr ""
+
+#: modules/docs/FindReplace.php:57
+msgid "Working..."
+msgstr ""
+
+#: modules/docs/FindReplace.php:58 modules/docs/FindReplace.php:114
+msgid "Preview"
+msgstr ""
+
+#: modules/docs/FindReplace.php:59
+msgid "Matches found: {n}. Docs affected: {m}."
+msgstr ""
+
+#: modules/docs/FindReplace.php:60
+msgid "Nothing found. Check the spelling, or turn off Match case and Whole words only."
+msgstr ""
+
+#: modules/docs/FindReplace.php:61
+msgid "Only the first 500 docs were searched. Narrow it down with a category."
+msgstr ""
+
+#: modules/docs/FindReplace.php:63
+msgid "Replace in selected docs ({m})"
+msgstr ""
+
+#: modules/docs/FindReplace.php:64
+msgid "Replace in {m} docs? Earlier versions stay in each doc's revisions."
+msgstr ""
+
+#: modules/docs/FindReplace.php:65
+msgid "Done. Matches replaced: {n}. Docs changed: {m}."
+msgstr ""
+
+#: modules/docs/FindReplace.php:66
+msgid "Docs that could not be saved: {n}."
+msgstr ""
+
+#: modules/docs/FindReplace.php:67
+msgid "Reload the page"
+msgstr ""
+
+#: modules/docs/FindReplace.php:69
+msgid "Matches: {n}"
+msgstr ""
+
+#: modules/docs/FindReplace.php:70
+msgid "Showing {a}-{b} of {n}"
+msgstr ""
+
+#: modules/docs/FindReplace.php:72
+msgid "Previous"
+msgstr ""
+
+#: modules/docs/FindReplace.php:73
+msgid "Next"
+msgstr ""
+
+#: modules/docs/FindReplace.php:74
+msgid "{n} of {m} selected"
+msgstr ""
+
+#: modules/docs/FindReplace.php:75
+msgid "Something went wrong. Reload the page and try again."
+msgstr ""
+
+#: modules/docs/FindReplace.php:90
+msgid "Search the docs of this product, check the preview, then replace. The replacement is plain text. Earlier versions stay in each doc's revisions."
+msgstr ""
+
+#: modules/docs/FindReplace.php:92
+msgid "Find"
+msgstr ""
+
+#: modules/docs/FindReplace.php:93
+msgid "Replace with"
+msgstr ""
+
+#: modules/docs/FindReplace.php:94 modules/docs/Product.php:647
+msgid "Category"
+msgstr ""
+
+#: modules/docs/FindReplace.php:100
+msgid "All categories"
+msgstr ""
+
+#: modules/docs/FindReplace.php:109
+msgid "Match case"
+msgstr ""
+
+#: modules/docs/FindReplace.php:110
+msgid "Whole words only"
+msgstr ""
+
+#: modules/docs/FindReplace.php:111
+msgid "Include doc titles"
+msgstr ""
+
+#: modules/docs/FindReplace.php:112
+msgid "Include code blocks"
+msgstr ""
+
+#: modules/docs/FindReplace.php:113
+msgid "Include drafts and private docs"
+msgstr ""
+
+#: modules/docs/FindReplace.php:135
+msgid "Enter the word or phrase to find (up to 200 characters)."
+msgstr ""
+
+#: modules/docs/FindReplace.php:396
+msgid "Tick at least one doc."
+msgstr ""
+
+#: modules/docs/Glossary.php:26 modules/docs/GlossaryPage.php:142
+msgid "Term"
+msgstr ""
+
+#: modules/docs/Glossary.php:27
+msgid "Add term"
+msgstr ""
+
+#: modules/docs/Glossary.php:28
+msgid "Edit term"
+msgstr ""
+
+#: modules/docs/Glossary.php:67
+msgid "No terms yet."
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:60
+msgid "Delete the selected terms?"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:62 modules/docs/GlossaryPage.php:118
+msgid "Add New Term"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:63
+msgid "Edit Term"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:64
+msgid "Add Term"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:65
+msgid "Save Term"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:101
+msgid "Terms"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:122
+msgid "Search terms..."
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:123
+msgid "Term & Definition"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:123
+msgid "Used in"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:125
+msgid "No terms yet. Add your first term."
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:132
+msgid "No definition"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:143 modules/docs/GlossarySuggest.php:265
+msgid "Definition"
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:144
+msgid "The definition shows in a tooltip the first time the term appears in a doc."
+msgstr ""
+
+#: modules/docs/GlossaryPage.php:163
+msgid "Please enter a term."
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:252
+msgid "Suggested terms"
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:252
+msgid "Rescan"
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:253
+msgid "Words that appear in at least 2 of your docs and are not in the glossary yet. Type a definition and click Add."
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:255
+msgid "Nothing new to suggest right now."
+msgstr ""
+
+#. translators: %s: term.
+#: modules/docs/GlossarySuggest.php:262
+msgid "Definition of %s"
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:266
+msgid "Add"
+msgstr ""
+
+#: modules/docs/GlossarySuggest.php:267
+msgid "Ignore"
+msgstr ""
+
+#: modules/docs/Kb.php:62
+msgid "Product guide"
+msgstr ""
+
+#: modules/docs/Kb.php:62
+msgid "A knowledge base groups documentations for one product or topic."
+msgstr ""
+
+#: modules/docs/Module.php:85
+msgid "The free version has one knowledge base. DocuKnow Pro allows more."
+msgstr ""
+
+#: modules/docs/Module.php:130
+msgid "Add new doc"
+msgstr ""
+
+#: modules/docs/Module.php:131
+msgid "Edit doc"
+msgstr ""
+
+#: modules/docs/Module.php:132
+msgid "View doc"
+msgstr ""
+
+#: modules/docs/Module.php:133 modules/docs/Single.php:131
+msgid "Search documentations"
+msgstr ""
+
+#: modules/docs/Module.php:134
+msgid "No documentations found"
+msgstr ""
+
+#: modules/docs/Module.php:171
+msgid "Doc categories"
+msgstr ""
+
+#: modules/docs/Patterns.php:23
+msgid "Documentation home"
+msgstr ""
+
+#: modules/docs/Patterns.php:25
+msgid "Changelog page"
+msgstr ""
+
+#: modules/docs/Patterns.php:25
+msgid "What is new"
+msgstr ""
+
+#: modules/docs/Patterns.php:26
+msgid "Pricing page"
+msgstr ""
+
+#: modules/docs/Product.php:578
+msgid "Switch"
+msgstr ""
+
+#: modules/docs/Product.php:578
+msgid "Manage products"
+msgstr ""
+
+#: modules/docs/Product.php:603 modules/docs/Product.php:613
+msgid "Shortcodes"
+msgstr ""
+
+#: modules/docs/Product.php:605
+msgid "No products yet. Add your first product, then add its content."
+msgstr ""
+
+#: modules/docs/Product.php:619
+msgid "Open"
+msgstr ""
+
+#. translators: %d: number of docs created.
+#: modules/docs/Product.php:641
+msgid "%d doc added."
+msgid_plural "%d docs added."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of docs created.
+#: modules/docs/Product.php:643
+msgid "Add multiple docs"
+msgstr ""
+
+#: modules/docs/Product.php:646
+msgid "Doc titles, one per line"
+msgstr ""
+
+#: modules/docs/Product.php:659
+msgid "Status"
+msgstr ""
+
+#: modules/docs/Product.php:660
+msgid "Add docs"
+msgstr ""
+
+#: modules/docs/Review.php:93
+msgid "Owner and review"
+msgstr ""
+
+#: modules/docs/Review.php:105 modules/docs/Review.php:202
+msgid "Owner"
+msgstr ""
+
+#: modules/docs/Review.php:111
+msgid "None"
+msgstr ""
+
+#: modules/docs/Review.php:115 modules/docs/Review.php:202
+msgid "Review by"
+msgstr ""
+
+#. translators: 1: yes votes, 2: no votes.
+#: modules/docs/Review.php:121
+msgid "Helpful: %1$d yes, %2$d no"
+msgstr ""
+
+#: modules/docs/Review.php:198
+msgid "Nothing is overdue for review."
+msgstr ""
+
+#: modules/docs/Review.php:202
+msgid "Overdue"
+msgstr ""
+
+#. translators: %s: number of days.
+#: modules/docs/Review.php:214
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date the doc was last changed.
+#: modules/docs/Single.php:72
+msgid "Updated on %s"
+msgstr ""
+
+#. translators: %s: date the doc was last changed.
+#: modules/docs/Single.php:73
+msgid "Print"
+msgstr ""
+
+#: modules/docs/Single.php:158
+msgid "More"
+msgstr ""
+
+#: modules/docs/Single.php:180
+msgid "Facebook"
 msgstr ""
 
 #: modules/docs/Single.php:181
+msgid "X"
+msgstr ""
+
+#: modules/docs/Single.php:182
+msgid "LinkedIn"
+msgstr ""
+
+#: modules/docs/Single.php:183
+msgid "Email"
+msgstr ""
+
+#: modules/docs/Single.php:185
+msgid "Share this article"
+msgstr ""
+
+#. translators: %d: minutes.
+#: modules/docs/Single.php:299
+msgid "%d min read"
+msgstr ""
+
+#. translators: %s: person name.
+#: modules/docs/Single.php:306
+msgid "Owner: %s"
+msgstr ""
+
+#. translators: %s: date.
+#: modules/docs/Single.php:312
+msgid "Review by %s"
+msgstr ""
+
+#: modules/docs/Single.php:327
+msgid "Table of Contents"
+msgstr ""
+
+#: modules/docs/Single.php:340
+msgid "Thanks for your feedback."
+msgstr ""
+
+#: modules/docs/Single.php:341
+msgid "Was this helpful?"
+msgstr ""
+
+#: modules/docs/Single.php:342
 msgid "Yes"
 msgstr ""
 
-#: core/admin/ToolsPage.php:78 core/admin/ToolsPage.php:96
-msgid "You do not have permission to do this."
+#: modules/docs/Single.php:343
+msgid "No"
 msgstr ""
 
-#: core/admin/ThemePage.php:89
-msgid "You do not have permission to open this page."
+#: modules/docs/Single.php:378
+msgid "Related documentations"
 msgstr ""
 
-#: modules/docs/Components.php:126
-msgid "Your first doc"
+#: modules/elementor/Widget.php:70
+msgid "Show"
+msgstr ""
+
+#: modules/elementor/widgets/Base.php:51
+msgid "Content"
+msgstr ""
+
+#: modules/elementor/widgets/Base.php:70
+msgid "Show only this product. Automatic uses all products, or the product of the doc being read."
+msgstr ""
+
+#: modules/elementor/widgets/Base.php:77
+msgid "Colors, fonts and layout come from DocuKnow, Settings, Design, so every page stays uniform."
+msgstr ""
+
+#: modules/elementor/widgets/Base.php:90
+msgid "Automatic"
+msgstr ""
+
+#: modules/elementor/widgets/Base.php:112
+msgid "All knowledge bases"
+msgstr ""
+
+#: modules/elementor/widgets/CategoryGrid.php:19
+msgid "DocuKnow Category Grid"
+msgstr ""
+
+#: modules/elementor/widgets/ChangelogList.php:19
+msgid "DocuKnow Changelog"
+msgstr ""
+
+#: modules/elementor/widgets/KnowledgeBases.php:19
+msgid "DocuKnow Knowledge Bases"
+msgstr ""
+
+#: modules/elementor/widgets/PricingTable.php:19
+msgid "DocuKnow Pricing Table"
+msgstr ""
+
+#: modules/elementor/widgets/RecentDocs.php:19
+msgid "DocuKnow Recent Documentations"
+msgstr ""
+
+#: modules/elementor/widgets/SearchForm.php:19
+msgid "DocuKnow Search Form"
+msgstr ""
+
+#: modules/pricing/Module.php:52 modules/pricing/PricingPage.php:133
+msgid "Plan"
+msgstr ""
+
+#: modules/pricing/Module.php:53
+msgid "Add plan"
+msgstr ""
+
+#: modules/pricing/Module.php:54
+msgid "Edit plan"
+msgstr ""
+
+#. translators: %d: number of plans.
+#: modules/pricing/Module.php:186 modules/pricing/PricingPage.php:188
+msgid "The free version publishes up to %d plans. This plan was saved as a draft. DocuKnow Pro removes the limit."
+msgstr ""
+
+#: modules/pricing/Module.php:211
+msgid "Plan details"
+msgstr ""
+
+#: modules/pricing/Module.php:224
+msgid "Currency symbol"
+msgstr ""
+
+#: modules/pricing/Module.php:225 modules/pricing/PricingPage.php:162
+msgid "Monthly price"
+msgstr ""
+
+#: modules/pricing/Module.php:226 modules/pricing/PricingPage.php:163
+msgid "Yearly price"
+msgstr ""
+
+#: modules/pricing/Module.php:227
+msgid "Features (one per line, start a line with - for a feature the plan does not include)"
+msgstr ""
+
+#: modules/pricing/Module.php:230
+msgid "Highlight this plan"
+msgstr ""
+
+#: modules/pricing/Module.php:330 modules/pricing/PricingPage.php:146
+msgid "Free"
+msgstr ""
+
+#: modules/pricing/Module.php:345
+msgid "No plans yet."
+msgstr ""
+
+#: modules/pricing/Module.php:347
+msgid "Starter"
+msgstr ""
+
+#: modules/pricing/Module.php:347 modules/pricing/Module.php:365 modules/pricing/Module.php:366
+msgid "month"
+msgstr ""
+
+#: modules/pricing/Module.php:363
+msgid "Popular"
+msgstr ""
+
+#: modules/pricing/Module.php:366
+msgid "year"
+msgstr ""
+
+#. translators: %d: percent saved.
+#: modules/pricing/Module.php:369
+msgid "Save %d%% with yearly billing"
+msgstr ""
+
+#: modules/pricing/Module.php:389
+msgid "Monthly"
+msgstr ""
+
+#: modules/pricing/Module.php:389
+msgid "Bill yearly"
+msgstr ""
+
+#: modules/pricing/Module.php:389
+msgid "Yearly"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:71
+msgid "Delete the selected plans?"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:73 modules/pricing/PricingPage.php:129
+msgid "Add New Plan"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:74
+msgid "Edit Plan"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:75
+msgid "Add Plan"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:76
+msgid "Save Plan"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:132
+msgid "Search plans..."
+msgstr ""
+
+#: modules/pricing/PricingPage.php:133
+msgid "Price"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:133 modules/pricing/PricingPage.php:151 modules/pricing/PricingPage.php:169
+msgid "Featured"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:135
+msgid "No plans yet. Add your first plan."
+msgstr ""
+
+#: modules/pricing/PricingPage.php:146
+msgid "mo"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:146
+msgid "yr"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:159
+msgid "Plan name"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:161
+msgid "Currency"
+msgstr ""
+
+#: modules/pricing/PricingPage.php:165
+msgid "One feature per line. Start a line with - for a feature the plan does not include."
+msgstr ""
+
+#: modules/pricing/PricingPage.php:210
+msgid "Please enter a plan name."
 msgstr ""

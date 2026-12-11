@@ -2,9 +2,9 @@
 Contributors: docuknow
 Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,9 +16,13 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 
 **Docs**
 
-* Nested categories, a live search box, a table of contents, reading time and related docs on every doc.
-* Copy buttons on code blocks, a "Was this helpful?" vote, an owner and review date with a list of stale docs.
-* A glossary with tooltips, and downloads attached to a doc.
+* Nested categories, a live search box with a full search results page, a table of contents, reading time and related docs on every doc.
+* Copy buttons on code blocks, a "Was this helpful?" vote, and an owner and review date for each doc.
+* Stale docs: by review date, or (optional) when a doc was not updated or reviewed for a number of days. "Mark as reviewed" per doc or in bulk, and an optional weekly reminder email to each doc's owner.
+* A glossary with tooltips. A term can belong to one knowledge base, so its tooltip only shows there.
+* FAQ groups with accordion, list and column layouts and FAQ schema.
+* AI-ready docs: copy a page as Markdown, open it in an AI assistant, an llms.txt file, and an optional MCP server so AI apps can read your public docs. Nothing is sent anywhere unless you use these.
+* Downloads attached to a doc.
 
 **Knowledge base** - a landing page with a card for each knowledge base.
 
@@ -28,9 +32,9 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 
 **Theme** - a design system you can edit: template packs, light or dark, density, font, colors with a contrast check, a live preview and a simple layout editor.
 
-**Everything else** - blocks and shortcodes for every module, block patterns and Site Editor templates (block themes), a "What's new" widget, an optional light and dark switch for visitors, a choice of icon source, an Elementor widget, and CSV and XML import and export.
+**Everything else** - blocks and shortcodes for every module, block patterns and Site Editor templates (block themes), a "What's new" widget, light or dark that follows your theme (with an optional switch for visitors), a choice of icon source, Elementor widgets (including a FAQ widget), and CSV and XML import and export.
 
-Shortcodes: `[docuknow_docs kb=""]`, `[docuknow_kb]`, `[docuknow_changelog limit="10"]`, `[docuknow_pricing]`.
+Shortcodes: `[docuknow_docs kb=""]`, `[docuknow_kb]`, `[docuknow_glossary kb=""]`, `[docuknow_faq id="" layout="accordion"]`, `[docuknow_changelog limit="10"]`, `[docuknow_pricing]`. Each also takes a product: `[docuknow_docs="my-product"]`.
 
 == Installation ==
 
@@ -60,7 +64,25 @@ The plugin itself makes no outside requests. Two optional features give the visi
 
 Only totals per day: doc views, searches, helpful votes and visits from AI apps. No IP address, cookie or user id is saved. You can switch counting off in Features.
 
+== Screenshots ==
+
+1. A doc page: category sidebar, breadcrumb, reading time, AI-ready actions and a sticky table of contents.
+2. Search results page with the category, title and a short excerpt of each doc.
+3. Changelog timeline with typed changes (new, fixed, security).
+4. Pricing table with a monthly and yearly switch and a highlighted plan.
+5. The Documentation screen: products, shortcodes, filters, find and replace.
+6. Settings, Frontend Design: fonts, category boxes and colors in one place.
+
 == Changelog ==
+
+= 1.0.4 =
+* New: configurable stale rule (review date, or not updated or reviewed for a number of days), "Mark as reviewed" per doc, in bulk and from the editor, and an optional weekly reminder email to doc owners.
+* New: glossary terms per knowledge base, and `[docuknow_glossary kb="slug"]`.
+* New: Elementor FAQ widget.
+* Improved: headings inside docs keep DocuKnow's sizes in every theme.
+* Improved: live search shows plain text (no more `&gt;`).
+* Improved: old docs addresses redirect when the docs base changes (for example after removing another docs plugin).
+* Fixed: escaping, database placeholders and other Plugin Check findings.
 
 = 1.0.3 =
 * Front-end polish: search results page, dark mode, changelog timeline, product cards, pricing highlight

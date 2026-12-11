@@ -99,7 +99,7 @@ final class GlossarySuggest {
 		// Words the author already made bold or code.
 		if ( preg_match_all( '#<(strong|b|code)\b[^>]*>(.*?)</\1>#is', $html, $m ) ) {
 			foreach ( $m[2] as $raw ) {
-				$text = trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( strip_tags( $raw ), ENT_QUOTES, 'UTF-8' ) ) );
+				$text = trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $raw ), ENT_QUOTES, 'UTF-8' ) ) );
 				if ( preg_match( '/^[A-Za-z][A-Za-z0-9\- ]{1,38}$/', $text ) && ! preg_match( '/\b\d+\b/', $text ) && str_word_count( $text ) <= 4 && ! self::is_stop( $text ) ) {
 					$out[] = $text;
 				}
@@ -107,7 +107,7 @@ final class GlossarySuggest {
 		}
 
 		$html = (string) preg_replace( '#</?(p|h[1-6]|li|ul|ol|div|br|tr|td|th|blockquote|figcaption)\b[^>]*>#i', '. ', $html );
-		$text = html_entity_decode( strip_tags( $html ), ENT_QUOTES, 'UTF-8' );
+		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
 		$text = trim( (string) preg_replace( '/[ \t\r\f\v]+/', ' ', $text ) );
 
 		// Acronyms: two to six capitals, at least two letters.

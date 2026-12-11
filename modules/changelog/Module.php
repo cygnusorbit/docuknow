@@ -220,7 +220,7 @@ final class Module {
 			'meta_key'            => self::DATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- ordering, max 50 rows.
 			'orderby'             => array(
 				'menu_order' => 'ASC',
-				'meta_value' => 'DESC',
+				'meta_value' => 'DESC', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- ordering, max 50 rows.
 			),
 		);
 		if ( '' !== $product ) {

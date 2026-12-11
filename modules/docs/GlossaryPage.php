@@ -127,9 +127,10 @@ final class GlossaryPage {
 		foreach ( $posts as $post ) {
 			$used = self::used_in( $post->post_title );
 			$def  = trim( wp_strip_all_tags( $post->post_excerpt ) );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $post->ID ) . '" data-name="' . esc_attr( $post->post_title ) . '" data-slug="" data-def="' . esc_attr( $post->post_excerpt ) . '" data-on="' . ( 'publish' === $post->post_status ? '1' : '0' ) . '">';
+			$kb   = GlossaryKb::of( (int) $post->ID );
+			echo '<tr data-dkc-row="' . esc_attr( (string) $post->ID ) . '" data-name="' . esc_attr( $post->post_title ) . '" data-slug="" data-def="' . esc_attr( $post->post_excerpt ) . '" data-kb="' . esc_attr( $kb ? (string) $kb->term_id : '' ) . '" data-on="' . ( 'publish' === $post->post_status ? '1' : '0' ) . '">';
 			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $post->ID ) . '" aria-label="' . esc_attr( $post->post_title ) . '" /></td>';
-			echo '<td><strong class="dkt-title">' . esc_html( $post->post_title ) . '</strong><br /><span class="dkc-desc">' . ( '' !== $def ? esc_html( wp_trim_words( $def, 18 ) ) : '<em>' . esc_html__( 'No definition', 'docuknow' ) . '</em>' ) . '</span></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both branches escaped.
+			echo '<td><strong class="dkt-title">' . esc_html( $post->post_title ) . '</strong>' . ( $kb ? ' <span class="dkx-tag dkx-tag--muted">' . esc_html( $kb->name ) . '</span>' : '' ) . '<br /><span class="dkc-desc">' . ( '' !== $def ? esc_html( wp_trim_words( $def, 18 ) ) : '<em>' . esc_html__( 'No definition', 'docuknow' ) . '</em>' ) . '</span></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both branches escaped.
 			/* translators: %d: number of docs. */
 			echo '<td><span class="dkx-tag dkx-tag--muted">' . esc_html( sprintf( _n( '%d doc', '%d documentations', $used, 'docuknow' ), $used ) ) . '</span></td>';
 			echo '<td><input type="checkbox" class="dk-switch" role="switch" data-dkg-toggle aria-label="' . esc_attr__( 'Enabled', 'docuknow' ) . '"' . ( 'publish' === $post->post_status ? ' checked' : '' ) . ' /></td>';
@@ -142,6 +143,7 @@ final class GlossaryPage {
 		echo '<p><label>' . esc_html__( 'Term', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
 		echo '<p><label>' . esc_html__( 'Definition', 'docuknow' ) . '<textarea name="definition" rows="6"></textarea></label></p>';
 		echo '<p class="dkc-desc">' . esc_html__( 'The definition shows in a tooltip the first time the term appears in a doc.', 'docuknow' ) . '</p>';
+		echo GlossaryKb::field( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in field().
 		echo '<label class="dkx-row"><span class="dkx-row__text"><span class="dkx-row__label">' . esc_html__( 'Enabled', 'docuknow' ) . '</span></span><input type="checkbox" class="dk-switch" role="switch" name="on" value="1" checked /></label>';
 		Ui::panel( (string) ob_get_clean() );
 		echo '</div>';
@@ -182,6 +184,7 @@ final class GlossaryPage {
 		if ( $prod ) {
 			wp_set_object_terms( (int) $result, array( $prod ), Product::TAX );
 		}
+		GlossaryKb::save( (int) $result, isset( $_POST['kb'] ) ? absint( wp_unslash( $_POST['kb'] ) ) : 0 );
 		wp_send_json_success();
 	}
 

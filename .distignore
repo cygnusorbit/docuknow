@@ -9,3 +9,8 @@ node_modules
 dev-reference
 .wordpress-org
 .distignore
+.pcpignore
+scripts
+Claude outputs
+.wp-env.json.bak-*
+*.bak

@@ -111,8 +111,8 @@ final class Stats {
 		}
 		global $wpdb;
 		$ref = function_exists( 'mb_substr' ) ? mb_substr( $ref, 0, 80 ) : substr( $ref, 0, 80 );
-		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table, name from $wpdb->prefix.
-			$wpdb->prepare( 'INSERT INTO ' . self::table() . ' (day, doc_id, kind, ref, n) VALUES (%s, %d, %s, %s, 1) ON DUPLICATE KEY UPDATE n = n + 1', gmdate( 'Y-m-d' ), $doc_id, $kind, $ref ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, name from $wpdb->prefix.
+			$wpdb->prepare( 'INSERT INTO %i (day, doc_id, kind, ref, n) VALUES (%s, %d, %s, %s, 1) ON DUPLICATE KEY UPDATE n = n + 1', self::table(), gmdate( 'Y-m-d' ), $doc_id, $kind, $ref )
 		);
 	}
 
@@ -231,7 +231,7 @@ final class Stats {
 	 */
 	public static function prune(): void {
 		global $wpdb;
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE day < %s', gmdate( 'Y-m-d', time() - self::PRUNE_DAYS * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE day < %s', self::table(), gmdate( 'Y-m-d', time() - self::PRUNE_DAYS * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table, name passed with %i.
 	}
 
 	/**
@@ -242,7 +242,7 @@ final class Stats {
 	 */
 	public static function totals( int $days = 30 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT kind, SUM(n) AS n FROM ' . self::table() . ' WHERE day >= %s GROUP BY kind', self::since( $days ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT kind, SUM(n) AS n FROM %i WHERE day >= %s GROUP BY kind', self::table(), self::since( $days ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table, name passed with %i.
 		$out  = array();
 		foreach ( (array) $rows as $r ) {
 			$out[ (string) $r['kind'] ] = (int) $r['n'];
@@ -259,7 +259,7 @@ final class Stats {
 	 */
 	public static function series( string $kind, int $days = 30 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT day, SUM(n) AS n FROM ' . self::table() . ' WHERE kind = %s AND day >= %s GROUP BY day', $kind, self::since( $days ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT day, SUM(n) AS n FROM %i WHERE kind = %s AND day >= %s GROUP BY day', self::table(), $kind, self::since( $days ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table, name passed with %i.
 		$map  = array();
 		foreach ( (array) $rows as $r ) {
 			$map[ (string) $r['day'] ] = (int) $r['n'];
@@ -282,7 +282,7 @@ final class Stats {
 	 */
 	public static function top_docs( string $kind, int $days = 30, int $limit = 10 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT doc_id, SUM(n) AS n FROM ' . self::table() . ' WHERE kind = %s AND day >= %s AND doc_id > 0 GROUP BY doc_id ORDER BY n DESC LIMIT %d', $kind, self::since( $days ), $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT doc_id, SUM(n) AS n FROM %i WHERE kind = %s AND day >= %s AND doc_id > 0 GROUP BY doc_id ORDER BY n DESC LIMIT %d', self::table(), $kind, self::since( $days ), $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table, name passed with %i.
 		$out  = array();
 		foreach ( (array) $rows as $r ) {
 			$out[] = array( 'doc_id' => (int) $r['doc_id'], 'n' => (int) $r['n'] );
@@ -300,7 +300,7 @@ final class Stats {
 	 */
 	public static function top_refs( string $kind, int $days = 30, int $limit = 10 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT ref, SUM(n) AS n FROM ' . self::table() . ' WHERE kind = %s AND day >= %s AND ref <> %s GROUP BY ref ORDER BY n DESC LIMIT %d', $kind, self::since( $days ), '', $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT ref, SUM(n) AS n FROM %i WHERE kind = %s AND day >= %s AND ref <> %s GROUP BY ref ORDER BY n DESC LIMIT %d', self::table(), $kind, self::since( $days ), '', $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table, name passed with %i.
 		$out  = array();
 		foreach ( (array) $rows as $r ) {
 			$out[] = array( 'ref' => (string) $r['ref'], 'n' => (int) $r['n'] );

@@ -160,7 +160,8 @@ final class McpPage {
 		}
 
 		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'MCP server', 'docuknow' ) . '</h2><p class="dkc-desc">' . esc_html__( 'Lets AI apps such as Claude and ChatGPT read your public docs through a private connection. Internal, private and password-protected docs are never shared.', 'docuknow' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="save" />' . wp_nonce_field( self::NONCE, '_wpnonce', true, false );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="save" />';
+		wp_nonce_field( self::NONCE );
 		echo Ui::switch_row( 'on', (bool) $st['on'], __( 'Enable MCP server', 'docuknow' ), __( 'Off by default. Nothing is reachable until you switch this on and make a connection.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'write', (bool) $st['write'], __( 'Allow write access', 'docuknow' ), __( 'Lets connected apps create draft docs and edit existing ones. Leave off for read-only.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="dkx-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'docuknow' ) . '</button></div></form>';
@@ -179,8 +180,9 @@ final class McpPage {
 				. self::btn( 'revoke', __( 'Revoke', 'docuknow' ), (string) $id, 'button-link-delete', __( 'Remove this connection?', 'docuknow' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				. '</span></div>';
 		}
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="dkf-field"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="create" />' . wp_nonce_field( self::NONCE, '_wpnonce', true, false )
-			. '<span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'New connection', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Give it a name, for example "Claude".', 'docuknow' ) . '</span></span><span class="dkm-actions"><input class="dkf-input" type="text" name="name" maxlength="60" placeholder="' . esc_attr__( 'Claude', 'docuknow' ) . '" /><button type="submit" class="button button-primary">' . esc_html__( 'Create', 'docuknow' ) . '</button></span></form>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="dkf-field"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="create" />';
+		wp_nonce_field( self::NONCE );
+		echo '<span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'New connection', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Give it a name, for example "Claude".', 'docuknow' ) . '</span></span><span class="dkm-actions"><input class="dkf-input" type="text" name="name" maxlength="60" placeholder="' . esc_attr__( 'Claude', 'docuknow' ) . '" /><button type="submit" class="button button-primary">' . esc_html__( 'Create', 'docuknow' ) . '</button></span></form>';
 		echo '</section>';
 
 		$ep = Mcp::endpoint();

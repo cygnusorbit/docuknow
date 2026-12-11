@@ -46,17 +46,27 @@ final class Glossary {
 	 * @param array|string $atts Attributes.
 	 */
 	public static function shortcode( $atts = array() ): string {
-		$atts    = shortcode_atts( array( 'product' => '' ), Product::short_form( $atts ), 'docuknow_glossary' );
+		$atts    = shortcode_atts( array( 'product' => '', 'kb' => '' ), Product::short_form( $atts ), 'docuknow_glossary' );
 		$product = Product::slug_id( (string) $atts['product'] );
 		$posts   = get_posts(
-			array(
-				'post_type'      => self::POST_TYPE,
-				'post_status'    => 'publish',
-				'posts_per_page' => self::MAX_TERMS,
-				'no_found_rows'  => true,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'tax_query'      => Product::scope_tax( $product ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 200 rows.
+			/**
+			 * Query for the [docuknow_glossary] list.
+			 *
+			 * @param array $args get_posts() arguments.
+			 * @param array $atts Shortcode attributes (product, kb).
+			 */
+			(array) apply_filters(
+				'docuknow_glossary_list_args',
+				array(
+					'post_type'      => self::POST_TYPE,
+					'post_status'    => 'publish',
+					'posts_per_page' => self::MAX_TERMS,
+					'no_found_rows'  => true,
+					'orderby'        => 'title',
+					'order'          => 'ASC',
+					'tax_query'      => Product::scope_tax( $product ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 200 rows.
+				),
+				$atts
 			)
 		);
 		\DocuKnow\Core\Assets::enqueue();
@@ -76,18 +86,29 @@ final class Glossary {
 	/**
 	 * Published terms as term => definition.
 	 *
+	 * @param int $doc_id Doc being shown (0 = none); lets terms be limited to the doc's knowledge base.
 	 * @return array<string,string>
 	 */
-	public static function terms(): array {
+	public static function terms( int $doc_id = 0 ): array {
 		$posts = get_posts(
-			array(
-				'post_type'      => self::POST_TYPE,
-				'post_status'    => 'publish',
-				'posts_per_page' => self::MAX_TERMS,
-				'no_found_rows'  => true,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'tax_query'      => Product::scope_tax( Product::context() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 200 rows.
+			/**
+			 * Query for the terms used as tooltips in a doc.
+			 *
+			 * @param array $args   get_posts() arguments.
+			 * @param int   $doc_id Doc id (0 = none).
+			 */
+			(array) apply_filters(
+				'docuknow_glossary_terms_args',
+				array(
+					'post_type'      => self::POST_TYPE,
+					'post_status'    => 'publish',
+					'posts_per_page' => self::MAX_TERMS,
+					'no_found_rows'  => true,
+					'orderby'        => 'title',
+					'order'          => 'ASC',
+					'tax_query'      => Product::scope_tax( Product::context() ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 200 rows.
+				),
+				$doc_id
 			)
 		);
 		$out   = array();

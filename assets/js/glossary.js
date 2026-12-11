@@ -40,6 +40,9 @@
 			form.elements.definition.value = row.getAttribute( 'data-def' );
 			form.elements.on.checked = row.getAttribute( 'data-on' ) === '1';
 		}
+		if ( form.elements.kb ) {
+			form.elements.kb.value = row ? ( row.getAttribute( 'data-kb' ) || '' ) : '';
+		}
 		panel.hidden = false;
 		overlay.hidden = false;
 		form.elements.name.focus();
@@ -124,6 +127,7 @@
 			name: form.elements.name.value,
 			definition: form.elements.definition.value,
 			product: form.elements.product ? form.elements.product.value : '',
+			kb: form.elements.kb ? form.elements.kb.value : '',
 			on: form.elements.on.checked ? '1' : ''
 		} ).then( function ( res ) {
 			if ( res && res.success ) {

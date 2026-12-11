@@ -48,7 +48,7 @@ final class Single {
 
 		$parsed = self::add_heading_ids( $content );
 		$body   = $parsed['html'];
-		$terms  = Glossary::terms();
+		$terms  = Glossary::terms( (int) $post->ID );
 		if ( $terms ) {
 			$body = Glossary::apply( $body, $terms );
 		}

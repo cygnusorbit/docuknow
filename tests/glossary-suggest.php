@@ -6,6 +6,14 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+	// Same behaviour as WordPress: drop script/style contents, then tags.
+	function wp_strip_all_tags( $text, $remove_breaks = false ) { // phpcs:ignore
+		$text = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $text );
+		$text = strip_tags( $text ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+		return $remove_breaks ? trim( preg_replace( '/[\r\n\t ]+/', ' ', $text ) ) : trim( $text );
+	}
+}
 require dirname( __DIR__ ) . '/modules/docs/GlossarySuggest.php';
 
 use DocuKnow\Modules\Docs\GlossarySuggest;

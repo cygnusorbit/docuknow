@@ -129,13 +129,14 @@ final class TemplatesPage {
 			$on     = $current === $id || ( '' === $current && Library::default_id( $module ) === $id );
 			echo '<article class="dkt-card' . ( $on ? ' is-active' : '' ) . ( $usable ? '' : ' is-locked' ) . '">';
 			echo '<div class="dkt-prev" aria-hidden="true" inert><div class="dkt-prev__in">';
-			echo Library::with_preview( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes and filters its own output.
+			$preview = Library::with_preview(
 				$module,
 				$id,
 				static function () use ( $module ): string {
 					return Renderer::module( $module, array(), true );
 				}
 			);
+			echo $preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes and filters its own output.
 			echo '</div></div>';
 			echo '<div class="dkt-meta"><div class="dkt-name"><strong>' . esc_html( $tpl['name'] ) . '</strong>';
 			if ( 'pro' === $tpl['tier'] ) {

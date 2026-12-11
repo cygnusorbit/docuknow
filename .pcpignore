@@ -1,5 +1,8 @@
-dev-reference
 .patch-backups
-.wordpress-org
 bin
 tests
+node_modules
+dev-reference
+.wordpress-org
+.wp-env.json
+scripts

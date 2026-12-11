@@ -34,6 +34,7 @@ final class Module {
 	 * Start the module on 'init'.
 	 */
 	public static function init(): void {
+		add_action( 'template_redirect', array( self::class, 'old_base_redirect' ), 1 );
 		self::register_types();
 		self::register_meta();
 		Components::register();
@@ -43,6 +44,8 @@ final class Module {
 		Faq::init();
 		Single::init();
 		Review::init();
+		StaleRule::init();
+		GlossaryKb::init();
 		Kb::init();
 		CategoryPage::init();
 		Archive::init();
@@ -106,11 +109,38 @@ final class Module {
 				$slug = 'documentation';
 			}
 		}
-		if ( get_option( 'docuknow_slug_used' ) !== $slug ) {
+		$used = (string) get_option( 'docuknow_slug_used' );
+		if ( $used !== $slug ) {
+			if ( '' !== $used ) {
+				update_option( 'docuknow_slug_prev', $used );
+			}
 			update_option( 'docuknow_slug_used', $slug );
 			update_option( 'docuknow_flush', 1 );
 		}
 		return $slug;
+	}
+
+	/**
+	 * After the docs base changed, send 404s under the old base to the same address under the new base.
+	 */
+	public static function old_base_redirect(): void {
+		if ( ! is_404() ) {
+			return;
+		}
+		$old = sanitize_title( (string) get_option( 'docuknow_slug_prev' ) );
+		$new = sanitize_title( (string) get_option( 'docuknow_slug_used' ) );
+		if ( '' === $old || '' === $new || $old === $new ) {
+			return;
+		}
+		$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+		$rest = '' !== $home && 0 === strpos( $path, $home ) ? substr( $path, strlen( $home ) ) : ltrim( $path, '/' );
+		if ( $rest !== $old && 0 !== strpos( $rest, $old . '/' ) ) {
+			return;
+		}
+		$query = isset( $_SERVER['QUERY_STRING'] ) && '' !== $_SERVER['QUERY_STRING'] ? '?' . sanitize_text_field( wp_unslash( $_SERVER['QUERY_STRING'] ) ) : '';
+		wp_safe_redirect( home_url( '/' . $new . substr( $rest, strlen( $old ) ) ) . $query, 301 );
+		exit;
 	}
 
 	/**

@@ -50,8 +50,12 @@ delete_option( 'docuknow_features' );
 delete_option( 'docuknow_mcp' );
 delete_option( 'docuknow_stats_v' );
 wp_clear_scheduled_hook( 'docuknow_stats_prune' );
+delete_option( 'docuknow_stale' );
+delete_option( 'docuknow_slug_prev' );
+delete_option( 'docuknow_slug_used' );
+wp_clear_scheduled_hook( 'docuknow_stale_remind' );
 if ( is_array( $docuknow_settings ) && ! empty( $docuknow_settings['delete_data'] ) ) {
 	global $wpdb;
-	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'dk_stats' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- own table, uninstall.
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'dk_stats' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange -- own table, uninstall.
 }
 delete_transient( 'docuknow_incompat' );

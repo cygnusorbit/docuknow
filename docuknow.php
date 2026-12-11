@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DocuKnow
  * Description:       Documentation, knowledge base, changelog and pricing tables in one plugin with one consistent look.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            DocuKnow
@@ -20,7 +20,7 @@ if ( defined( 'DOCUKNOW_VERSION' ) ) {
 	return;
 }
 
-define( 'DOCUKNOW_VERSION', '1.0.3' );
+define( 'DOCUKNOW_VERSION', '1.0.4' );
 define( 'DOCUKNOW_API_VERSION', 1 );
 define( 'DOCUKNOW_FILE', __FILE__ );
 define( 'DOCUKNOW_DIR', plugin_dir_path( __FILE__ ) );

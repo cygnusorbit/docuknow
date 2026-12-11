@@ -48,7 +48,7 @@ final class Loader {
 		require_once __DIR__ . '/Widget.php';
 		require_once __DIR__ . '/widgets/Base.php';
 		$manager->register( new Widget() );
-		foreach ( array( 'SearchForm', 'CategoryGrid', 'RecentDocs', 'KnowledgeBases', 'ChangelogList', 'PricingTable' ) as $name ) {
+		foreach ( array( 'SearchForm', 'CategoryGrid', 'RecentDocs', 'KnowledgeBases', 'ChangelogList', 'PricingTable', 'FaqGroup' ) as $name ) {
 			require_once __DIR__ . '/widgets/' . $name . '.php';
 			$class = '\\DocuKnow\\Modules\\Elementor\\Widgets\\' . $name;
 			$manager->register( new $class() );

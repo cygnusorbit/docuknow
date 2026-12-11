@@ -123,6 +123,12 @@ final class Review {
 				$counts['no']
 			)
 		) . '</p>';
+		/**
+		 * More rows in the "Owner and review" box.
+		 *
+		 * @param \WP_Post $post Doc.
+		 */
+		do_action( 'docuknow_review_box', $post );
 	}
 
 	/**
@@ -161,64 +167,9 @@ final class Review {
 	}
 
 	/**
-	 * Stale docs list: review date passed.
+	 * Stale docs screen (rule, list and "Mark as reviewed" live in StaleRule).
 	 */
 	public static function render_stale(): void {
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			return;
-		}
-		$today = wp_date( 'Y-m-d' );
-		$docs  = get_posts(
-			array(
-				'post_type'      => Components::POST_TYPE,
-				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-				'posts_per_page' => 200,
-				'no_found_rows'  => true,
-				'meta_key'       => self::DATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin only, 200 rows.
-				'orderby'        => 'meta_value',
-				'order'          => 'ASC',
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin only.
-					array(
-						'key'     => self::DATE,
-						'value'   => $today,
-						'compare' => '<',
-						'type'    => 'DATE',
-					),
-					array(
-						'key'     => self::DATE,
-						'value'   => '',
-						'compare' => '!=',
-					),
-				),
-			)
-		);
-		\DocuKnow\Core\Admin\Ui::open( __( 'Settings', 'docuknow' ) );
-		echo '<div class="dkx-settings">' . \DocuKnow\Core\Admin\Ui::nav( 'stale' ) . '<div class="dkx-main dk-admin"><div class="dkx-card dkt">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
-		if ( ! $docs ) {
-			echo '<p style="padding:20px;margin:0">' . esc_html__( 'Nothing is overdue for review.', 'docuknow' ) . '</p></div></div></div>';
-			\DocuKnow\Core\Admin\Ui::close();
-			return;
-		}
-		echo '<div class="dkt-wrap"><table class="dkt-table dkc-table"><thead><tr><th>' . esc_html__( 'Doc', 'docuknow' ) . '</th><th>' . esc_html__( 'Owner', 'docuknow' ) . '</th><th>' . esc_html__( 'Review by', 'docuknow' ) . '</th><th>' . esc_html__( 'Overdue', 'docuknow' ) . '</th><th class="dkt-act">' . esc_html__( 'Actions', 'docuknow' ) . '</th></tr></thead><tbody>';
-		foreach ( $docs as $doc ) {
-			$user = get_userdata( (int) get_post_meta( $doc->ID, self::OWNER, true ) );
-			$edit = get_edit_post_link( $doc->ID );
-			$due  = (string) get_post_meta( $doc->ID, self::DATE, true );
-			if ( '' === $due ) {
-				continue;
-			}
-			$days = max( 1, (int) floor( ( strtotime( $today ) - strtotime( $due ) ) / DAY_IN_SECONDS ) );
-			echo '<tr><td><strong class="dkt-title">' . esc_html( get_the_title( $doc ) ) . '</strong></td>';
-			echo '<td>' . esc_html( $user ? $user->display_name : '-' ) . '</td><td>' . esc_html( $due ) . '</td>';
-			/* translators: %s: number of days. */
-			echo '<td><span class="dkx-tag dkx-tag--muted">' . esc_html( sprintf( _n( '%s day', '%s days', $days, 'docuknow' ), number_format_i18n( $days ) ) ) . '</span></td>';
-			echo '<td class="dkt-act">';
-			if ( $edit ) {
-				echo '<span class="dkc-actions"><a class="dkc-icon" href="' . esc_url( $edit ) . '" title="' . esc_attr__( 'Edit', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Edit', 'docuknow' ) . '">' . \DocuKnow\Core\Icons::get( 'edit' ) . '</a></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
-			}
-			echo '</td></tr>';
-		}
-		echo '</tbody></table></div></div></div></div>';
-		\DocuKnow\Core\Admin\Ui::close();
+		StaleRule::render_page();
 	}
 }

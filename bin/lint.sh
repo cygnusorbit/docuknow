@@ -16,5 +16,8 @@ fi
 if [ -f tests/ai-ready.php ]; then
 	php tests/ai-ready.php || fail=1
 fi
+if [ -f tests/glossary-suggest.php ]; then
+	php tests/glossary-suggest.php || fail=1
+fi
 [ "$fail" -eq 0 ] && echo "lint: OK" || echo "lint: FAILED"
 exit "$fail"

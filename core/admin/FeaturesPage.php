@@ -86,7 +86,7 @@ final class FeaturesPage {
 		settings_fields( Features::GROUP );
 
 		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'AI-ready docs', 'docuknow' ) . '</h2><p class="dkc-desc">' . esc_html__( 'Let readers and AI tools get a clean copy of any public doc. Internal, private and password-protected docs are never included.', 'docuknow' ) . '</p>';
-		echo self::sw( 'md_on', __( 'Serve docs as Markdown', 'docuknow' ), __( 'Every public doc is also available at its address plus .md, for example /docs/getting-started.md.' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in sw().
+		echo self::sw( 'md_on', __( 'Serve docs as Markdown', 'docuknow' ), __( 'Every public doc is also available at its address plus .md, for example /docs/getting-started.md.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in sw().
 		echo self::sw( 'llms_on', __( 'Publish /llms.txt', 'docuknow' ), __( 'A short index of your docs for AI tools, in the common llms.txt format.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo self::sw( 'act_on', __( 'Show AI actions on doc pages', 'docuknow' ), __( 'A button row under the breadcrumb. The links open the reader\'s own AI app; DocuKnow sends nothing.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo self::sw( 'act_copy', __( 'Copy page button', 'docuknow' ), __( 'Copies the doc as Markdown. Needs Markdown on.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

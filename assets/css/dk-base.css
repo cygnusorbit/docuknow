@@ -1260,3 +1260,22 @@ body:not(.wp-admin) .dk {
 .dk .dk-pager { display: flex; justify-content: center; gap: 6px; margin: 24px auto 0; }
 .dk .dk-pager .page-numbers { display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0 10px; border: 1px solid var(--dk-color-border); border-radius: var(--dk-radius, 6px); color: var(--dk-color-foreground); text-decoration: none; font-size: var(--dk-fs-sm); }
 .dk .dk-pager .page-numbers.current { background: var(--dk-color-primary); border-color: var(--dk-color-primary); color: var(--dk-color-primary-foreground); }
+
+/* P202 doc content headings (theme guard) */
+.dk .dk-doc__content h1 { font-size: 28px; line-height: 1.25; margin: 1.6em 0 .6em; }
+.dk .dk-doc__content h2 { font-size: var(--dk-fs-3xl, 24px); line-height: 1.3; margin: 1.6em 0 .6em; }
+.dk .dk-doc__content h3 { font-size: var(--dk-fs-2xl, 20px); line-height: 1.35; margin: 1.4em 0 .5em; }
+.dk .dk-doc__content h4 { font-size: 18px; line-height: 1.4; margin: 1.3em 0 .5em; }
+.dk .dk-doc__content h5 { font-size: var(--dk-fs-lg, 16px); line-height: 1.4; margin: 1.2em 0 .4em; }
+.dk .dk-doc__content h6 { font-size: var(--dk-fs-base, 14px); line-height: 1.4; margin: 1.2em 0 .4em; text-transform: none; }
+.dk .dk-doc__content :is(h1, h2, h3, h4, h5, h6) { color: var(--dk-color-foreground); letter-spacing: -0.005em; font-weight: var(--dk-fw-heading, var(--dk-fw-semibold, 600)); }
+.dk .dk-doc__content > :is(h1, h2, h3, h4, h5, h6):first-child { margin-top: 0; }
+.dk .dk-doc__content h1.fusion-responsive-typography-calculated { font-size: 28px !important; }
+.dk .dk-doc__content h2.fusion-responsive-typography-calculated { font-size: var(--dk-fs-3xl, 24px) !important; }
+.dk .dk-doc__content h3.fusion-responsive-typography-calculated { font-size: var(--dk-fs-2xl, 20px) !important; }
+.dk .dk-doc__content h4.fusion-responsive-typography-calculated { font-size: 18px !important; }
+@media (max-width: 640px) {
+	.dk .dk-doc__content h1 { font-size: 24px; }
+	.dk .dk-doc__content h2 { font-size: 21px; }
+	.dk .dk-doc__content h3 { font-size: 18px; }
+}
