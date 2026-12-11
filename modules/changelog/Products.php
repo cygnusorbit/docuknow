@@ -18,6 +18,44 @@ final class Products {
 
 	public const SHORTCODE = 'docuknow_changelog';
 	public const TAX = 'dk_product';
+	public const IMAGE_META = 'dk_image';
+
+	/**
+	 * Feature image (attachment ID) of a product, or 0.
+	 *
+	 * @param int $term_id Product ID.
+	 */
+	public static function image_id( int $term_id ): int {
+		$id = (int) get_term_meta( $term_id, self::IMAGE_META, true );
+		return ( $id > 0 && wp_attachment_is_image( $id ) ) ? $id : 0;
+	}
+
+	/**
+	 * Thumbnail URL of the feature image, or an empty string.
+	 *
+	 * @param int $term_id Product ID.
+	 */
+	public static function image_url( int $term_id ): string {
+		$id = self::image_id( $term_id );
+		return $id ? (string) wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
+	}
+
+	/**
+	 * Markup of the feature image picker inside the add and edit panel.
+	 */
+	public static function image_field(): string {
+		return '<div class="dkc-image" data-dkc-image><span class="dkc-image__label">' . esc_html__( 'Feature image', 'docuknow' ) . '</span><input type="hidden" name="image" value="" /><span class="dkc-image__prev" data-dkc-image-prev></span><span class="dkc-image__btns"><button type="button" class="dk-btn dk-btn--outline" data-dkc-image-pick>' . esc_html__( 'Choose image', 'docuknow' ) . '</button><button type="button" class="dk-btn dk-btn--outline" data-dkc-image-remove hidden>' . esc_html__( 'Remove', 'docuknow' ) . '</button></span></div>';
+	}
+
+	/**
+	 * Small image in the product column, or an empty string.
+	 *
+	 * @param int $term_id Product ID.
+	 */
+	public static function image_thumb( int $term_id ): string {
+		$url = self::image_url( $term_id );
+		return '' !== $url ? '<img class="dkc-thumb" src="' . esc_url( $url ) . '" alt="" width="40" height="40" /> ' : '';
+	}
 
 	/**
 	 * Register the taxonomy. Called on 'init' by the module.
@@ -96,6 +134,16 @@ final class Products {
 	 */
 	public static function enqueue(): void {
 		wp_enqueue_script( 'docuknow-list', DOCUKNOW_URL . 'assets/js/list.js', array(), Assets::ver( 'assets/js/list.js' ), true );
+		wp_enqueue_media();
+		wp_enqueue_script( 'docuknow-product-image', DOCUKNOW_URL . 'assets/js/product-image.js', array( 'docuknow-list' ), Assets::ver( 'assets/js/product-image.js' ), true );
+		wp_localize_script(
+			'docuknow-product-image',
+			'dkProductImage',
+			array(
+				'title'  => __( 'Feature image', 'docuknow' ),
+				'button' => __( 'Use this image', 'docuknow' ),
+			)
+		);
 		wp_localize_script(
 			'docuknow-list',
 			'dkList',
@@ -107,7 +155,7 @@ final class Products {
 					'del'    => 'docuknow_prod_delete',
 					'toggle' => 'docuknow_prod_save',
 				),
-				'fields'    => array( 'name', 'desc' ),
+				'fields'    => array( 'name', 'desc', 'image' ),
 				'switches'  => array(),
 				'copied'    => __( 'Copied', 'docuknow' ),
 				'confirm'   => __( 'Delete the selected products and everything inside them: releases, docs, categories, knowledge bases and glossary terms?', 'docuknow' ),
@@ -142,9 +190,9 @@ final class Products {
 		}
 		foreach ( $terms as $term ) {
 			$stats = self::stats( (int) $term->term_id );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $term->term_id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '">';
+			echo '<tr data-dkc-row="' . esc_attr( (string) $term->term_id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-image="' . esc_attr( (string) self::image_id( (int) $term->term_id ) ) . '" data-image-url="' . esc_url( self::image_url( (int) $term->term_id ) ) . '">';
 			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $term->term_id ) . '" aria-label="' . esc_attr( $term->name ) . '" /></td>';
-			echo '<td><a class="dkt-title" href="' . esc_url( self::url( (int) $term->term_id ) ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span></td>';
+			echo '<td>' . self::image_thumb( (int) $term->term_id ) . '<a class="dkt-title" href="' . esc_url( self::url( (int) $term->term_id ) ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span></td>';
 			$code = '[' . self::SHORTCODE . '="' . $term->slug . '"]';
 			echo '<td><span class="dkc-sc"><code>' . esc_html( $code ) . '</code><button type="button" class="dk-btn dk-btn--outline dkc-sc__copy" data-dkc-copy="' . esc_attr( $code ) . '">' . esc_html__( 'Copy', 'docuknow' ) . '</button></span></td>';
 			echo '<td class="dkc-num">' . esc_html( (string) $stats['count'] ) . '</td>';
@@ -155,6 +203,7 @@ final class Products {
 		ob_start();
 		echo '<p><label>' . esc_html__( 'Product name', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
 		echo '<p><label>' . esc_html__( 'Description', 'docuknow' ) . '<textarea name="desc" rows="4"></textarea></label></p>';
+		echo self::image_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in image_field().
 		Ui::panel( (string) ob_get_clean() );
 		echo '</div>';
 		Ui::cards();
@@ -216,6 +265,15 @@ final class Products {
 		}
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
+		}
+		$term_id = (int) ( is_array( $result ) && isset( $result['term_id'] ) ? $result['term_id'] : 0 );
+		$image   = isset( $_POST['image'] ) ? absint( wp_unslash( $_POST['image'] ) ) : 0;
+		if ( $term_id ) {
+			if ( $image > 0 && wp_attachment_is_image( $image ) && current_user_can( 'edit_post', $image ) ) {
+				update_term_meta( $term_id, self::IMAGE_META, $image );
+			} else {
+				delete_term_meta( $term_id, self::IMAGE_META );
+			}
 		}
 		wp_send_json_success();
 	}

@@ -63,14 +63,17 @@ final class CategoryPage {
 		if ( '' !== $nav ) {
 			$html .= '<aside class="dk-doc__nav" aria-label="' . esc_attr__( 'Documentation', 'docuknow' ) . '">' . $nav . '</aside>';
 		}
-		$html .= '<div class="dk-doc__main"><header class="dk-cathead"><span class="dk-cathead__icon">' . Icons::get( 'folder' ) . '</span><h1 class="dk-cathead__title">' . esc_html( $term->name ) . '</h1>';
+		$html .= '<div class="dk-doc__main">' . self::crumbs( $term ) . '<header class="dk-cathead"><span class="dk-cathead__icon">' . Icons::get( 'folder' ) . '</span><h1 class="dk-cathead__title">' . esc_html( $term->name ) . '</h1>';
 		/* translators: %s: number of docs. */
 		$html .= '<p class="dk-cathead__count">' . esc_html( sprintf( _n( '%s Doc', '%s Documentations', $count, 'docuknow' ), number_format_i18n( $count ) ) ) . '</p>';
 		if ( '' !== trim( (string) $term->description ) ) {
 			$html .= '<p class="dk-cathead__desc">' . esc_html( $term->description ) . '</p>';
 		}
-		$html .= '</header>';
+		$html .= '</header>' . self::subcats( $term );
 		if ( ! $docs ) {
+			if ( false !== strpos( $html, 'dk-subcats' ) ) {
+				return $html . '</div></div></div>';
+			}
 			return $html . '<p class="dk-live__none">' . esc_html__( 'No documentations in this category yet.', 'docuknow' ) . '</p></div></div></div>';
 		}
 		$html .= '<ul class="dk-entries">';
@@ -81,5 +84,55 @@ final class CategoryPage {
 				. ( '' !== $excerpt ? '<p class="dk-entry__excerpt">' . esc_html( wp_trim_words( $excerpt, 30 ) ) . '</p>' : '' ) . '</li>';
 		}
 		return $html . '</ul></div></div></div>';
+	}
+
+	/**
+	 * Breadcrumb: docs home, the parent categories, then this one.
+	 *
+	 * @param \WP_Term $term Category.
+	 */
+	private static function crumbs( \WP_Term $term ): string {
+		$sep   = '<span class="dk-crumbs__sep">' . Icons::get( 'chevron-right' ) . '</span>';
+		$items = array();
+		$root  = get_post_type_archive_link( Components::POST_TYPE );
+		if ( $root ) {
+			$items[] = '<a href="' . esc_url( $root ) . '">' . esc_html( \DocuKnow\Core\Features::crumb_home() ) . '</a>';
+		}
+		foreach ( array_reverse( get_ancestors( (int) $term->term_id, Components::TAX_CAT, 'taxonomy' ) ) as $id ) {
+			$parent = get_term( (int) $id, Components::TAX_CAT );
+			$url    = $parent && ! is_wp_error( $parent ) ? get_term_link( $parent ) : '';
+			if ( $parent && ! is_wp_error( $parent ) && ! is_wp_error( $url ) ) {
+				$items[] = '<a href="' . esc_url( $url ) . '">' . esc_html( $parent->name ) . '</a>';
+			}
+		}
+		$items[] = '<span aria-current="page">' . esc_html( $term->name ) . '</span>';
+		return '<nav class="dk-crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'docuknow' ) . '">' . implode( $sep, $items ) . '</nav>';
+	}
+
+	/**
+	 * Subcategories of the viewed category as a row of links with their doc counts.
+	 *
+	 * @param \WP_Term $term Category.
+	 */
+	private static function subcats( \WP_Term $term ): string {
+		$kids = get_terms(
+			array(
+				'taxonomy'   => Components::TAX_CAT,
+				'parent'     => (int) $term->term_id,
+				'hide_empty' => true,
+			)
+		);
+		if ( is_wp_error( $kids ) || ! $kids ) {
+			return '';
+		}
+		$out = '<ul class="dk-subcats">';
+		foreach ( $kids as $kid ) {
+			$url = get_term_link( $kid );
+			if ( is_wp_error( $url ) ) {
+				continue;
+			}
+			$out .= '<li><a class="dk-subcats__link" href="' . esc_url( $url ) . '"><span class="dk-subcats__icon">' . Icons::get( 'folder' ) . '</span><span class="dk-subcats__name">' . esc_html( $kid->name ) . '</span><span class="dk-tree__count">' . (int) $kid->count . '</span></a></li>';
+		}
+		return $out . '</ul>';
 	}
 }

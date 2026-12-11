@@ -45,10 +45,12 @@ final class Module {
 		Review::init();
 		Kb::init();
 		CategoryPage::init();
+		Archive::init();
 		Board::init();
 		FindReplace::init();
 		CategoriesPage::init();
 		GlossaryPage::init();
+		FaqPage::init();
 		GlossarySuggest::init();
 		Product::init();
 		Glossary::init();

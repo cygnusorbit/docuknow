@@ -67,6 +67,7 @@ final class Board {
 			CategoriesPage::SLUG,
 			CategoriesPage::KB_SLUG,
 			GlossaryPage::SLUG,
+			FaqPage::SLUG,
 			'docuknow-changelog',
 			'docuknow-pricing',
 			Menu::THEME,
@@ -141,6 +142,7 @@ final class Board {
 		}
 		$screens = array(
 			'dk_term'    => GlossaryPage::SLUG,
+			'dk_faq'     => FaqPage::SLUG,
 			'dk_release' => 'docuknow-changelog',
 			'dk_plan'    => 'docuknow-pricing',
 		);

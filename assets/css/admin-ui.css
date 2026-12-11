@@ -621,3 +621,14 @@ table.dkx-fonts.form-table td p.description { font-size: 13px; line-height: 1.6;
 	.dkx-aside .dk .dk-catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.dkx-aside .dk .dk-catgrid.dk-catgrid--list { grid-template-columns: minmax(0, 1fr); }
 }
+
+.dkc-logo--img img { display: block; width: auto; height: 34px; }
+.dkx-brandline .dkc-logo--img img { height: 32px; }
+.dkx[data-dk-scheme="dark"] .dkc-logo--img img { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
+
+/* P187 product image */
+.dkc-image { margin: 0 0 16px; display: grid; gap: 8px; }
+.dkc-image__label { font-weight: 600; }
+.dkc-image__prev img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--dk-color-border); }
+.dkc-image__btns { display: flex; gap: 8px; }
+.dkc-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 8px; }

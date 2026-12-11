@@ -22,7 +22,7 @@ final class Features {
 		'toc', 'toc_sticky', 'toc_numbers', 'toc_collapse',
 		'crumbs', 'crumb_cat', 'crumb_title',
 		'read_time', 'print', 'updated', 'share', 'related',
-		'faq_schema', 'stats_on', 'stats_unique', 'stats_bots',
+		'faq_schema', 'stats_on', 'stats_unique', 'stats_bots', 'archive_styled', 'archive_products', 'single_styled',
 	);
 
 	/**
@@ -83,6 +83,9 @@ final class Features {
 			'updated'        => 1,
 			'share'          => 1,
 			'related'        => 1,
+			'archive_styled' => 1,
+			'single_styled'  => 1,
+			'archive_products' => 1,
 			'slug_docs'      => '',
 			'slug_cat'       => '',
 			'slug_kb'        => '',

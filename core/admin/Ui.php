@@ -1,4 +1,5 @@
 <?php
+// @dk-brand-assets: header logo is assets/images/logo.png
 /**
  * Admin UI kit: small helpers that print the shared DocuKnow admin look (cards, stat cards, tags, switches).
  * Every admin screen is wrapped in `.dk.dkx` so it uses the same design tokens as the front end.
@@ -138,7 +139,7 @@ final class Ui {
 	 */
 	public static function open( string $title, array $actions = array() ): void {
 		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
-		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 		foreach ( $actions as $action ) {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
 		}
@@ -153,7 +154,7 @@ final class Ui {
 	 */
 	public static function brand( string $add_label, string $title = '' ): void {
 		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
-		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo">' . Icons::get( 'book' ) . '<strong>DocuKnow</strong></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions"><button type="button" class="dkc-icon dkc-icon--lg" data-dkc-scheme aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button><a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions"><button type="button" class="dkc-icon dkc-icon--lg" data-dkc-scheme aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button><a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 	}
 
 	/**
@@ -241,7 +242,9 @@ final class Ui {
 		if ( has_action( 'docuknow_page_docuknow-pro' ) ) {
 			$tabs['pro'] = array( __( 'Pro tools', 'docuknow' ), admin_url( 'admin.php?page=docuknow-pro' ), false );
 		}
-		$out = '<nav class="dkx-tabs" aria-label="' . esc_attr__( 'Settings sections', 'docuknow' ) . '">';
+		// @dk-settings-tabs: add-ons can add tabs as key => array( label, url, false ).
+		$tabs = (array) apply_filters( 'docuknow_settings_tabs', $tabs );
+		$out  = '<nav class="dkx-tabs" aria-label="' . esc_attr__( 'Settings sections', 'docuknow' ) . '">';
 		foreach ( $tabs as $key => $tab ) {
 			$on   = $key === $current || ( 'general' === $current && false );
 			$out .= '<a class="dkx-tab' . ( $on ? ' is-active' : '' ) . '" href="' . esc_url( $tab[1] ) . '"' . ( $tab[2] ? ' data-dkx-tab="' . esc_attr( $key ) . '"' : '' ) . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $tab[0] ) . '</a>';

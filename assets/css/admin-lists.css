@@ -1,5 +1,5 @@
 /* DocuKnow content screens (All Docs, Add New, Categories, Releases, Plans): same mint look as the DocuKnow pages. */
-body[class*="post-type-dk_"], body[class*="taxonomy-dk_"] { --dkl: var(--dk-color-primary, #047857); --dkl-h: var(--dk-color-primary-hover, #065f46); --dkl-border: var(--dk-color-border, #f2f4f7); }
+body[class*="post-type-dk_"], body[class*="taxonomy-dk_"] { --dkl: var(--dk-color-primary, #7f3f98); --dkl-h: var(--dk-color-primary-hover, #6a3380); --dkl-border: var(--dk-color-border, #f2f4f7); }
 body[class*="post-type-dk_"] .wrap > h1.wp-heading-inline, body[class*="taxonomy-dk_"] .wrap > h1 { font-size: 22px; font-weight: 600; color: var(--dk-color-foreground, #344054); }
 body[class*="post-type-dk_"] .page-title-action, body[class*="taxonomy-dk_"] .page-title-action { height: 38px; padding: 0 14px; border: 0; border-radius: var(--dk-radius-md, 8px); background: var(--dkl); color: var(--dk-color-primary-foreground, #fff); font-size: 14px; font-weight: 600; line-height: 38px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
 body[class*="post-type-dk_"] .page-title-action:hover, body[class*="taxonomy-dk_"] .page-title-action:hover { background: var(--dkl-h); color: var(--dk-color-primary-foreground, #fff); }

@@ -21,6 +21,7 @@ final class ClassicBridge {
 	private const SCREENS = array(
 		'dk_doc'     => 'docuknow-docs',
 		'dk_term'    => 'docuknow-glossary',
+		'dk_faq'     => 'docuknow-faqs',
 		'dk_release' => 'docuknow-changelog',
 		'dk_plan'    => 'docuknow-pricing',
 		'dk_doc_cat' => 'docuknow-categories',
@@ -41,7 +42,11 @@ final class ClassicBridge {
 	 */
 	public static function enqueue(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! in_array( (string) $screen->base, array( 'edit', 'edit-tags' ), true ) ) {
+		if ( ! $screen ) {
+			return;
+		}
+		$faq_form = 'post' === (string) $screen->base && 'dk_faq' === (string) $screen->post_type; // @dk-bridge-faq
+		if ( ! $faq_form && ! in_array( (string) $screen->base, array( 'edit', 'edit-tags' ), true ) ) {
 			return;
 		}
 		$key = (string) ( 'edit-tags' === $screen->base ? $screen->taxonomy : $screen->post_type );
@@ -55,12 +60,17 @@ final class ClassicBridge {
 		 * @param string $key  Post type or taxonomy.
 		 */
 		$slug = (string) apply_filters( 'docuknow_classic_bridge_slug', self::SCREENS[ $key ], $key );
+		$url = admin_url( 'admin.php?page=' . $slug );
+		if ( $faq_form ) {
+			$post_id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+			$url     = add_query_arg( 'dkfaq', $post_id ? (string) $post_id : 'new', $url );
+		}
 		wp_enqueue_script( 'docuknow-classic-bridge', DOCUKNOW_URL . 'assets/js/classic-bridge.js', array(), Assets::ver( 'assets/js/classic-bridge.js' ), true );
 		wp_localize_script(
 			'docuknow-classic-bridge',
 			'dkBridge',
 			array(
-				'url'   => admin_url( 'admin.php?page=' . $slug ),
+				'url'   => $url,
 				'label' => __( 'DocuKnow UI', 'docuknow' ),
 			)
 		);

@@ -117,6 +117,9 @@ final class FeaturesPage {
 		echo self::sw( 'print', __( 'Print button', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo self::sw( 'share', __( 'Share links', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo self::sw( 'related', __( 'Related docs', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo self::sw( 'archive_styled', __( 'DocuKnow layout on archive pages', 'docuknow' ), __( 'The docs archive, doc categories and knowledge bases use the DocuKnow layout inside your theme header and footer. Turn off to keep your theme list.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo self::sw( 'single_styled', __( 'DocuKnow layout on doc pages', 'docuknow' ), __( 'A single doc is printed by DocuKnow, with its title, sidebar and table of contents, inside your theme header and footer. Turn off to keep your theme single template.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo self::sw( 'archive_products', __( 'Product picker on the docs archive', 'docuknow' ), __( 'With two or more products that have docs, the docs archive first shows a card for each product.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</section>';
 
 		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'Search', 'docuknow' ) . '</h2>';

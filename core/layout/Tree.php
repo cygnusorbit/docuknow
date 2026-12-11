@@ -294,7 +294,13 @@ final class Tree {
 	 * @param string $module Module id.
 	 */
 	public static function fallback( string $module ): array {
-		$main = 'docs' === $module || 'kb' === $module ? 'docs.categories' : $module . '.list';
+		$map  = array(
+			'docs'      => 'docs.categories',
+			'kb'        => 'kb.grid',
+			'changelog' => 'changelog.list',
+			'pricing'   => 'pricing.plans',
+		);
+		$main = isset( $map[ $module ] ) ? $map[ $module ] : 'docs.categories';
 		return array(
 			'id'       => 'page',
 			'type'     => 'page',

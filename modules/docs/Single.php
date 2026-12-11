@@ -16,6 +16,13 @@ defined( 'ABSPATH' ) || exit;
 final class Single {
 
 	/**
+	 * True while Archive prints the whole doc page, so the doc title is part of the layout.
+	 *
+	 * @var bool
+	 */
+	public static $page = false;
+
+	/**
 	 * Hook registration.
 	 */
 	public static function init(): void {
@@ -55,6 +62,9 @@ final class Single {
 			$html .= '<aside class="dk-doc__nav" aria-label="' . esc_attr__( 'Documentation', 'docuknow' ) . '">' . $nav . '</aside>';
 		}
 		$html .= '<div class="dk-doc__main">' . ( \DocuKnow\Core\Features::on( 'crumbs' ) ? self::crumbs( $post ) : '' );
+		if ( self::$page ) {
+			$html .= '<h1 class="dk-doc__title">' . esc_html( get_the_title( $post ) ) . '</h1>';
+		}
 		$html .= '<div class="dk-doc__bar">' . self::meta_line( $post, $words ) . '</div>';
 		$html .= AiReady::actions( $post );
 		$html .= '<div class="dk-doc__content" data-dk-copy data-dk-copy-label="' . esc_attr__( 'Copy', 'docuknow' ) . '" data-dk-copied-label="' . esc_attr__( 'Copied', 'docuknow' ) . '">' . $body . '</div>';
@@ -99,12 +109,14 @@ final class Single {
 		foreach ( $docs as $doc ) {
 			$terms = get_the_terms( $doc, Components::TAX_CAT );
 			$root  = 0;
+			$tid   = 0;
 			if ( is_array( $terms ) && $terms ) {
 				$term = reset( $terms );
+				$tid  = (int) $term->term_id;
 				$anc  = get_ancestors( $term->term_id, Components::TAX_CAT, 'taxonomy' );
 				$root = $anc ? (int) end( $anc ) : (int) $term->term_id;
 			}
-			$groups[ $root ][] = $doc;
+			$groups[ $root ][ $tid ][] = $doc;
 		}
 		if ( ! $groups ) {
 			return '';
@@ -118,14 +130,38 @@ final class Single {
 		}
 		$html  = '<form class="dk-doc__search" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '"><span class="dk-doc__search-icon">' . Icons::get( 'search' ) . '</span><input class="dk-input" type="search" name="s" placeholder="' . esc_attr__( 'Search', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Search documentations', 'docuknow' ) . '" /><input type="hidden" name="post_type" value="' . esc_attr( Components::POST_TYPE ) . '" /></form>';
 		$html .= '<div class="dk-tree">';
-		foreach ( $groups as $root => $list ) {
+		$link = static function ( \WP_Post $doc ) use ( $post ): string {
+			$on = $post && (int) $doc->ID === (int) $post->ID;
+			return '<li><a class="dk-tree__link' . ( $on ? ' is-current' : '' ) . '" href="' . esc_url( (string) get_permalink( $doc ) ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $doc ) ) . '</a></li>';
+		};
+		foreach ( $groups as $root => $by_term ) {
 			$term  = $root ? get_term( $root, Components::TAX_CAT ) : null;
 			$name  = $term && ! is_wp_error( $term ) ? $term->name : __( 'Documentations', 'docuknow' );
 			$open  = ( (int) $root === (int) $current ) ? ' open' : '';
-			$html .= '<details class="dk-tree__group"' . $open . '><summary class="dk-tree__head"><span class="dk-tree__icon">' . Icons::get( 'folder' ) . '</span><span class="dk-tree__name">' . esc_html( $name ) . '</span><span class="dk-tree__count">' . (int) count( $list ) . '</span></summary><ul class="dk-tree__list">';
-			foreach ( $list as $doc ) {
-				$on    = $post && (int) $doc->ID === (int) $post->ID;
-				$html .= '<li><a class="dk-tree__link' . ( $on ? ' is-current' : '' ) . '" href="' . esc_url( (string) get_permalink( $doc ) ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $doc ) ) . '</a></li>';
+			$total = 0;
+			foreach ( $by_term as $items ) {
+				$total += count( $items );
+			}
+			$html .= '<details class="dk-tree__group' . ( $open ? ' is-current' : '' ) . '"' . $open . '><summary class="dk-tree__head"><span class="dk-tree__icon">' . Icons::get( 'folder' ) . '</span><span class="dk-tree__name">' . esc_html( $name ) . '</span><span class="dk-tree__count">' . (int) $total . '</span></summary><ul class="dk-tree__list">';
+			foreach ( $by_term as $tid => $items ) {
+				if ( (int) $tid === (int) $root ) {
+					foreach ( $items as $doc ) {
+						$html .= $link( $doc );
+					}
+				}
+			}
+			foreach ( $by_term as $tid => $items ) {
+				if ( (int) $tid === (int) $root ) {
+					continue;
+				}
+				$sub   = get_term( (int) $tid, Components::TAX_CAT );
+				$label = $sub && ! is_wp_error( $sub ) ? $sub->name : __( 'More', 'docuknow' );
+				$sopen = (int) $tid === (int) $term_id ? ' open' : '';
+				$html .= '<li class="dk-tree__sub-item"><details class="dk-tree__sub"' . $sopen . '><summary class="dk-tree__subhead"><span class="dk-tree__name">' . esc_html( $label ) . '</span><span class="dk-tree__count">' . (int) count( $items ) . '</span></summary><ul class="dk-tree__list dk-tree__list--sub">';
+				foreach ( $items as $doc ) {
+					$html .= $link( $doc );
+				}
+				$html .= '</ul></details></li>';
 			}
 			$html .= '</ul></details>';
 		}

@@ -77,7 +77,7 @@ final class Tokens {
 	}
 
 	/**
-	 * Light palette. Primary #EB247A chosen by the author; link uses a darker pink for contrast.
+	 * Light palette. Primary purple #7f3f98 (the DocuKnow logo color); link uses a darker purple for contrast.
 	 */
 	public static function light_defaults(): array {
 		return array(
@@ -85,31 +85,31 @@ final class Tokens {
 			'color-foreground'           => '#344054',
 			'color-card'                 => '#ffffff',
 			'color-card-foreground'      => '#344054',
-			'color-muted'                => '#f9fafb',
+			'color-muted'                => '#faf7fc',
 			'color-muted-foreground'     => '#667085',
 			'color-secondary'            => '#ffffff',
 			'color-secondary-foreground' => '#344054',
-			'color-accent'               => '#f2fbf8',
-			'color-accent-foreground'    => '#027a48',
-			'color-primary'              => '#047857',
+			'color-accent'               => '#f6f0f9',
+			'color-accent-foreground'    => '#5e2d73',
+			'color-primary'              => '#7f3f98',
 			'color-primary-foreground'   => '#ffffff',
-			'color-primary-hover'        => '#065f46',
-			'color-link'                 => '#027a48',
-			'color-border'               => '#f2f4f7',
-			'color-input'                => '#d0d5dd',
-			'color-ring'                 => '#047857',
+			'color-primary-hover'        => '#6a3380',
+			'color-link'                 => '#6b3483',
+			'color-border'               => '#efe9f4',
+			'color-input'                => '#d5cddc',
+			'color-ring'                 => '#7f3f98',
 			'color-destructive'          => '#dc2626',
 			'color-badge-new'            => '#15803d',
 			'color-badge-fixed'          => '#b45309',
 			'color-badge-improved'       => '#027a48',
 			'color-badge-removed'        => '#dc2626',
-			'color-badge-primary-bg'     => '#f5fff5',
-			'color-badge-primary-border' => '#d1fadf',
-			'color-badge-primary-fg'     => '#027a48',
-			'color-tag-bg'               => '#e7f6f0',
-			'color-tag-border'           => '#9fdcc5',
-			'color-tag-fg'               => '#05603a',
-			'color-pricing-highlight'    => '#047857',
+			'color-badge-primary-bg'     => '#f7f1fa',
+			'color-badge-primary-border' => '#e3cfec',
+			'color-badge-primary-fg'     => '#5e2d73',
+			'color-tag-bg'               => '#f1e6f6',
+			'color-tag-border'           => '#d8bde6',
+			'color-tag-fg'               => '#5a2b6e',
+			'color-pricing-highlight'    => '#7f3f98',
 		);
 	}
 
@@ -128,25 +128,25 @@ final class Tokens {
 			'color-secondary-foreground' => '#fafafa',
 			'color-accent'               => '#27272a',
 			'color-accent-foreground'    => '#fafafa',
-			'color-primary'              => '#047857',
+			'color-primary'              => '#9b57b4',
 			'color-primary-foreground'   => '#ffffff',
-			'color-primary-hover'        => '#065f46',
-			'color-link'                 => '#32d583',
+			'color-primary-hover'        => '#8a49a2',
+			'color-link'                 => '#d2aee1',
 			'color-border'               => '#27272a',
 			'color-input'                => '#27272a',
-			'color-ring'                 => '#047857',
+			'color-ring'                 => '#b57fcb',
 			'color-destructive'          => '#dc2626',
-			'color-badge-new'            => '#15803d',
-			'color-badge-fixed'          => '#b45309',
+			'color-badge-new'            => '#4ade80',
+			'color-badge-fixed'          => '#fbbf24',
 			'color-badge-improved'       => '#32d583',
-			'color-badge-removed'        => '#dc2626',
-			'color-badge-primary-bg'     => 'rgba(0,184,132,.15)',
-			'color-badge-primary-border' => 'rgba(0,184,132,.3)',
-			'color-badge-primary-fg'     => '#6ce9a6',
-			'color-tag-bg'               => 'rgba(0,184,132,.18)',
-			'color-tag-border'           => 'rgba(0,184,132,.4)',
-			'color-tag-fg'               => '#6ce9a6',
-			'color-pricing-highlight'    => '#047857',
+			'color-badge-removed'        => '#f87171',
+			'color-badge-primary-bg'     => 'rgba(155,87,180,.18)',
+			'color-badge-primary-border' => 'rgba(155,87,180,.35)',
+			'color-badge-primary-fg'     => '#d2aee1',
+			'color-tag-bg'               => 'rgba(155,87,180,.2)',
+			'color-tag-border'           => 'rgba(155,87,180,.45)',
+			'color-tag-fg'               => '#d2aee1',
+			'color-pricing-highlight'    => '#9b57b4',
 		);
 	}
 
@@ -445,11 +445,11 @@ final class Tokens {
 		$base_dark = array_diff_assoc( $dark, $light );
 		if ( $base_dark ) {
 			$out .= '.dk[data-dk-scheme="dark"]{' . self::decl( $base_dark ) . '}';
-			$out .= '@media (prefers-color-scheme:dark){.dk[data-dk-scheme="auto"]{' . self::decl( $base_dark ) . '}}';
+			$out .= '@media (prefers-color-scheme:dark){.dk[data-dk-scheme="auto"][data-dk-scheme-fixed]{' . self::decl( $base_dark ) . '}}';
 		}
 		foreach ( $module_dark as $module => $vars ) {
 			$out .= '.dk[data-dk-scheme="dark"][data-dk-module="' . $module . '"]{' . self::decl( $vars ) . '}';
-			$out .= '@media (prefers-color-scheme:dark){.dk[data-dk-scheme="auto"][data-dk-module="' . $module . '"]{' . self::decl( $vars ) . '}}';
+			$out .= '@media (prefers-color-scheme:dark){.dk[data-dk-scheme="auto"][data-dk-scheme-fixed][data-dk-module="' . $module . '"]{' . self::decl( $vars ) . '}}';
 		}
 		return $out;
 	}

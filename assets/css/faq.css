@@ -7,7 +7,7 @@
 .dk-faq__q::-webkit-details-marker{display:none}
 details.dk-faq__item>.dk-faq__q::after{content:"+";font-size:1.25rem;line-height:1;transition:transform .15s}
 details.dk-faq__item[open]>.dk-faq__q::after{content:"\2212"}
-.dk-faq__q:focus-visible{outline:2px solid var(--dk-color-primary,#047857);outline-offset:2px;border-radius:4px}
+.dk-faq__q:focus-visible{outline:2px solid var(--dk-color-primary,#7f3f98);outline-offset:2px;border-radius:4px}
 .dk-faq__a{padding:0 0 14px;line-height:1.65}
 .dk-faq--list .dk-faq__a,.dk-faq--columns .dk-faq__a{padding:0}
 .dk-faq__a>:first-child{margin-top:0}

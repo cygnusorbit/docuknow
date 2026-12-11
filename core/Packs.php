@@ -311,6 +311,10 @@ final class Packs {
 		if ( null !== $pack && isset( $pack['layouts'][ $module ] ) ) {
 			return $pack['layouts'][ $module ];
 		}
+		$base = self::get( 'default' );
+		if ( null !== $base && isset( $base['layouts'][ $module ] ) ) {
+			return $base['layouts'][ $module ];
+		}
 		return Tree::fallback( $module );
 	}
 

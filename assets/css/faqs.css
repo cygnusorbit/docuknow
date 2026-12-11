@@ -1,0 +1,8 @@
+/* FAQs screen: wider slide-over and the question and answer rows. */
+[data-dkc] .dkc-panel { width: min(640px, 100vw); }
+.dkfq-item { margin: 0 0 12px; padding: 12px; border: 1px solid var(--dk-color-border, #efe9f4); border-radius: var(--dk-radius-md, 8px); background: var(--dk-color-muted, #faf7fc); }
+.dkfq-item input[type="text"], .dkfq-item textarea { display: block; width: 100%; max-width: none; margin: 0 0 8px; box-sizing: border-box; }
+.dkfq-item__bar { display: flex; gap: 14px; }
+.dkfq-link { padding: 0; border: 0; background: none; color: var(--dk-color-link, #6b3483); font-size: 12px; cursor: pointer; text-decoration: underline; }
+.dkfq-link--danger { margin-left: auto; color: var(--dk-color-destructive, #dc2626); }
+.dkfq-link:focus-visible { outline: 2px solid var(--dk-color-ring, #7f3f98); outline-offset: 2px; }

@@ -33,6 +33,7 @@ final class Plugin {
 		\DocuKnow\Modules\Docs\AiReady::capture();
 		Stats::init();
 		Caps::init();
+		Layout\Demo::init();
 		// @dk-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		do_action( 'docuknow_loaded' );

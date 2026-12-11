@@ -38,7 +38,9 @@ final class Menu {
 	 * @return string[]
 	 */
 	public static function tab_slugs(): array {
-		return array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG );
+		$slugs = array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG );
+		// @dk-settings-tabs: add-ons add their own Settings tab pages here.
+		return array_values( array_unique( array_merge( $slugs, (array) apply_filters( 'docuknow_settings_tab_slugs', array() ) ) ) );
 	}
 
 	/**
@@ -61,6 +63,20 @@ final class Menu {
 	}
 
 	/**
+	 * Menu icon: the bundled SVG as a data URI, or a dashicon if the file is missing.
+	 *
+	 * @return string
+	 */
+	private static function icon(): string {
+		$file = DOCUKNOW_DIR . 'assets/images/menu-icon.svg';
+		if ( ! is_readable( $file ) ) {
+			return 'dashicons-book-alt';
+		}
+		$svg = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		return $svg ? 'data:image/svg+xml;base64,' . base64_encode( $svg ) : 'dashicons-book-alt'; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- inline menu icon.
+	}
+
+	/**
 	 * Add the menu entries.
 	 */
 	public static function register(): void {
@@ -70,7 +86,7 @@ final class Menu {
 			'manage_options',
 			self::SLUG,
 			array( Dashboard::class, 'render' ),
-			'dashicons-book-alt',
+			self::icon(), // @dk-brand-assets
 			58
 		);
 		add_submenu_page(

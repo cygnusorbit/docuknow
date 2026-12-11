@@ -87,7 +87,7 @@ final class Wizard {
 		$settings['pack']   = isset( $_POST['pack'] ) ? sanitize_key( wp_unslash( $_POST['pack'] ) ) : $settings['pack'];
 		$settings['scheme'] = isset( $_POST['scheme'] ) ? sanitize_key( wp_unslash( $_POST['scheme'] ) ) : $settings['scheme'];
 		$color              = isset( $_POST['primary'] ) ? Tokens::sanitize_color( sanitize_text_field( wp_unslash( $_POST['primary'] ) ) ) : '';
-		$color = in_array( strtolower( $color ), array( '#00b884', '#047857' ), true ) ? '' : $color;
+		$color = in_array( strtolower( $color ), array( '#00b884', '#047857', '#7f3f98' ), true ) ? '' : $color;
 		$settings['tokens']['light']['color-primary'] = $color;
 		$settings['tokens']['dark']['color-primary']  = $color;
 		update_option( Settings::OPTION, Settings::sanitize( $settings ) );
