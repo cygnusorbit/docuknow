@@ -244,7 +244,7 @@ final class DataSets {
 				$args['parent'] = (int) ( is_array( $found ) ? $found['term_id'] : $found );
 			}
 		}
-		return ! is_wp_error( wp_insert_term( $name, $tax, $args ) );
+		return ! is_wp_error( wp_insert_term( wp_slash( $name ), $tax, wp_slash( $args ) ) );
 	}
 
 	/**
@@ -267,7 +267,7 @@ final class DataSets {
 			'menu_order'   => absint( $row['menu_order'] ?? 0 ),
 			'post_excerpt' => sanitize_textarea_field( (string) ( 'glossary' === $key ? ( $row['definition'] ?? '' ) : ( $row['excerpt'] ?? '' ) ) ),
 		);
-		$id    = wp_insert_post( $data, true );
+		$id    = wp_insert_post( wp_slash( $data ), true );
 		if ( is_wp_error( $id ) || ! $id ) {
 			return false;
 		}
@@ -280,7 +280,7 @@ final class DataSets {
 			$date = Review::clean_date( sanitize_text_field( (string) ( $row['date'] ?? '' ) ) );
 			update_post_meta( $id, Changelog::VERSION, Parser::clean_version( sanitize_text_field( (string) ( $row['version'] ?? '' ) ) ) );
 			update_post_meta( $id, Changelog::DATE, '' !== $date ? $date : (string) wp_date( 'Y-m-d' ) );
-			update_post_meta( $id, Changelog::CHANGES, sanitize_textarea_field( (string) ( $row['changes'] ?? '' ) ) );
+			update_post_meta( $id, Changelog::CHANGES, wp_slash( sanitize_textarea_field( (string) ( $row['changes'] ?? '' ) ) ) );
 		} elseif ( 'pricing' === $key ) {
 			if ( '' !== $product ) {
 				wp_set_object_terms( $id, array( $product ), PlanProducts::TAX );
@@ -288,7 +288,7 @@ final class DataSets {
 			update_post_meta( $id, 'dk_currency', Plans::clean_currency( sanitize_text_field( (string) ( $row['currency'] ?? '' ) ) ) );
 			update_post_meta( $id, 'dk_price_monthly', Plans::clean_price( sanitize_text_field( (string) ( $row['monthly'] ?? '' ) ) ) );
 			update_post_meta( $id, 'dk_price_yearly', Plans::clean_price( sanitize_text_field( (string) ( $row['yearly'] ?? '' ) ) ) );
-			update_post_meta( $id, 'dk_features', sanitize_textarea_field( (string) ( $row['features'] ?? '' ) ) );
+			update_post_meta( $id, 'dk_features', wp_slash( sanitize_textarea_field( (string) ( $row['features'] ?? '' ) ) ) );
 			update_post_meta( $id, 'dk_cta_label', sanitize_text_field( (string) ( $row['cta_label'] ?? '' ) ) );
 			update_post_meta( $id, 'dk_cta_url', esc_url_raw( (string) ( $row['cta_url'] ?? '' ) ) );
 			update_post_meta( $id, 'dk_featured', ! empty( $row['featured'] ) && '0' !== $row['featured'] ? 1 : 0 );

@@ -2,7 +2,8 @@
 /**
  * Template library: ready-made layouts per module. Each template is one JSON file
  * (templates/layouts/<module>/<id>.json) holding a name, a short description, a tier and a layout tree.
- * The owner picks one per module on the Templates page; the choice is stored in its own option.
+ * Which template a module shows comes from its Series (see Series::template_id): every series names
+ * one template per module, plus optional variants behind its slide-toggle options.
  * A folder of templates may also ship a style.css, loaded only while one of its templates is shown.
  *
  * @package DocuKnow
@@ -75,7 +76,7 @@ final class Library {
 			return;
 		}
 		self::$loaded = true;
-		self::register_tree( DOCUKNOW_DIR . 'templates/layouts', DOCUKNOW_URL . 'templates/layouts', 'free' );
+		self::register_tree( DOCUKNOW_DIR . 'templates/layouts', ( defined( 'DOCUKNOW_URL' ) ? DOCUKNOW_URL : '' ) . 'templates/layouts', 'free' );
 		do_action( 'docuknow_register_templates' );
 	}
 
@@ -142,9 +143,8 @@ final class Library {
 		if ( isset( self::$preview[ $module ] ) ) {
 			return self::$preview[ $module ];
 		}
-		$saved = (array) get_option( self::OPTION, array() );
-		$id    = isset( $saved[ $module ] ) ? sanitize_key( (string) $saved[ $module ] ) : '';
-		$tpl   = '' === $id ? null : self::get( $module, $id );
+		$id  = \DocuKnow\Core\Series::template_id( $module );
+		$tpl = '' === $id ? null : self::get( $module, $id );
 		return null !== $tpl && self::usable( $tpl ) ? $id : '';
 	}
 
@@ -155,8 +155,8 @@ final class Library {
 	 */
 	public static function layout( string $module ): ?array {
 		$id  = self::selected( $module );
-		$tpl = '' === $id ? null : self::get( $module, $id );
-		return null === $tpl ? null : $tpl['layout'];
+		$tpl = '' === $id || self::default_id( $module ) === $id ? null : self::get( $module, $id );
+		return null === $tpl ? null : \DocuKnow\Core\Series::adjust( $module, $tpl['layout'] );
 	}
 
 	/**
@@ -189,8 +189,9 @@ final class Library {
 	 * @param string $module Module id.
 	 */
 	public static function css_class( string $module ): string {
-		$id = self::selected( $module );
-		return '' === $id ? '' : 'dk-tpl--' . $module . '-' . $id;
+		$id     = self::selected( $module );
+		$series = 'dk-series--' . sanitize_html_class( \DocuKnow\Core\Series::for_module( $module ) );
+		return '' === $id || self::default_id( $module ) === $id ? $series : 'dk-tpl--' . $module . '-' . $id . ' ' . $series;
 	}
 
 	/**

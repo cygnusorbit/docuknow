@@ -19,6 +19,7 @@ final class Plugin {
 		License::init();
 		Settings::init();
 		Theme::init();
+		Series::init();
 		Modules::init();
 		Admin\Menu::init();
 		Admin\TemplatesPage::init();
@@ -34,6 +35,9 @@ final class Plugin {
 		Stats::init();
 		Caps::init();
 		Layout\Demo::init();
+		BetterDocsRedirect::init();
+		ThemeCompat::init();
+		PageCache::init();
 		// @dk-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		do_action( 'docuknow_loaded' );

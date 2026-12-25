@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,9 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 
 **Pricing** - plans side by side with a monthly and yearly switch. The free version publishes up to three plans and keeps one knowledge base; DocuKnow Pro lifts both limits.
 
-**Theme** - a design system you can edit: template packs, light or dark, density, font, colors with a contrast check, a live preview and a simple layout editor.
+**Series** - the free Mint series gives every module (docs, knowledge base, changelog, pricing) its own layout, icons and colours, with slide toggles such as Show Recently updated and one brand colour you can change.
+
+**Theme** - a design system you can edit: density, font, colors with a contrast check, a live preview and a simple layout editor.
 
 **Everything else** - blocks and shortcodes for every module, block patterns and Site Editor templates (block themes), a "What's new" widget, light or dark that follows your theme (with an optional switch for visitors), a choice of icon source, Elementor widgets (including a FAQ widget), and CSV and XML import and export.
 
@@ -40,8 +42,9 @@ Shortcodes: `[docuknow_docs kb=""]`, `[docuknow_kb]`, `[docuknow_glossary kb=""]
 
 1. Upload the plugin to `/wp-content/plugins/docuknow` or install it from the Plugins screen.
 2. Activate it.
-3. Open DocuKnow, then Theme, to choose a template pack and colors.
-4. Add docs under DocuKnow, then add the Docs block or `[docuknow_docs]` to a page.
+3. Open DocuKnow, then Templates, to pick a series per module and its colour.
+4. Optional: open DocuKnow, Import / Export, and press Load demo content to see every series with a complete sample product.
+5. Add docs under DocuKnow, then add the Docs block or `[docuknow_docs]` to a page.
 
 == Frequently Asked Questions ==
 
@@ -74,6 +77,46 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.13 =
+* New setting: open sub-categories by default (Settings > General), off by default.
+
+= 1.0.12 =
+* Docs index: sub-categories start closed. Top categories stay open.
+
+= 1.0.11 =
+* Docs index: every category starts open. Click a title to close it.
+
+= 1.0.10 =
+* Docs index: category titles open and close; only the first starts open.
+* Docs pages: added space above the footer.
+* New setting, on by default: use the theme's fonts, heading styles and text colour.
+* Doc pages: related documentations shown as cards.
+* Doc pages: sidebars stay in place on scroll with the Kallyas theme.
+
+= 1.0.9 =
+* Fix: page caches are cleared when a series, colour, setting or category order changes.
+
+= 1.0.8 =
+* Docs pages follow the Kallyas page layout.
+* Categories show in their saved order.
+
+= 1.0.7 =
+* Old BetterDocs addresses redirect to the imported DocuKnow docs once BetterDocs is off.
+
+= 1.0.6 =
+* New: Import from BetterDocs (Import / Export). Copies docs, nested categories, knowledge bases, featured images and their order. Running it again adds only new docs.
+* Fixed: imports keep backslashes in code samples.
+
+= 1.0.5 =
+* New: Series. Every module (docs, knowledge base, changelog, pricing) gets its own layout, category icon and colour from the series you pick on the Templates screen. Mint is free.
+* New: one brand colour per series; hover, soft tints and readable text shades are made from it.
+* New: slide-toggle options per series: Show Recently updated, Show releases as cards, Outlined plans.
+* New: Demo content (Import / Export): a complete Orbit CRM sample with 18 docs, releases, plans, FAQ and glossary, plus a demo page for every series. Load, update or remove it in one click.
+* New: `series` and `recent` attributes on the docs, knowledge base, changelog and pricing shortcodes.
+* Improved: every template has its own look, inspired by popular help centres, changelogs and pricing pages.
+* Improved: phones and tablets: icon search button on small screens, side lists below the content, aligned changelog badges, scrollable doc tables, Copy button clear of code.
+* Changed: the Mono look moved to DocuKnow Pro. "Template pack" in Settings is now "Default series".
 
 = 1.0.4 =
 * New: configurable stale rule (review date, or not updated or reviewed for a number of days), "Mark as reviewed" per doc, in bulk and from the editor, and an optional weekly reminder email to doc owners.

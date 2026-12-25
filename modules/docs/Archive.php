@@ -250,7 +250,9 @@ final class Archive {
 			return;
 		}
 		get_header();
+		\DocuKnow\Core\ThemeCompat::open();
 		echo '<main id="dk-archive-main" class="dk-archive site-main">' . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes its own output.
+		\DocuKnow\Core\ThemeCompat::close();
 		get_footer();
 	}
 }

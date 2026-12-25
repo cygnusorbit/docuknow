@@ -91,10 +91,13 @@ final class Theme {
 			}
 		}
 
+		list( $series_before, $series_after ) = Series::token_layers();
+		$layers[] = $series_before;
 		$layers[] = Tokens::density_set( (string) Settings::get( 'density' ) );
 		if ( $with_user ) {
 			$layers[] = array_merge( Tokens::empty_set(), (array) Settings::get( 'tokens' ) );
 		}
+		$layers[] = $series_after;
 		return $layers;
 	}
 

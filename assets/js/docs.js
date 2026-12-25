@@ -255,7 +255,42 @@
 		} );
 	}
 
+	// Category titles open and close their section. Without this script everything stays visible.
+	function initCollapse( grid ) {
+		if ( grid.closest( '[inert]' ) ) {
+			return;
+		}
+		Array.prototype.forEach.call( grid.querySelectorAll( '.dk-cat' ), function ( cat ) {
+			var head = cat.querySelector( '.dk-cat__head' );
+			var title = head ? head.querySelector( '.dk-cat__title' ) : null;
+			var btn;
+			if ( ! title ) {
+				return;
+			}
+			btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'dk-cat__toggle';
+			btn.setAttribute( 'aria-label', title.textContent );
+			head.appendChild( btn );
+			head.classList.add( 'has-toggle' );
+			function set( open ) {
+				cat.classList.toggle( 'is-closed', ! open );
+				btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			}
+			set( grid.hasAttribute( 'data-dk-subs-open' ) || ! cat.parentElement.closest( '.dk-cat' ) );
+			head.addEventListener( 'click', function ( e ) {
+				// Ctrl, Cmd and Shift clicks still open the category page.
+				if ( e.ctrlKey || e.metaKey || e.shiftKey ) {
+					return;
+				}
+				e.preventDefault();
+				set( cat.classList.contains( 'is-closed' ) );
+			} );
+		} );
+	}
+
 	ready( function () {
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-view]' ), initCollapse );
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-view-toggle]' ), initView );
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-print]' ), function ( b ) {
 			b.addEventListener( 'click', function () {

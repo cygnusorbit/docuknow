@@ -8,6 +8,7 @@
 namespace DocuKnow\Core\Admin;
 
 use DocuKnow\Core\Assets;
+use DocuKnow\Core\DemoContent;
 use DocuKnow\Core\Icons;
 use DocuKnow\Core\Settings;
 use DocuKnow\Modules\Docs\Components;
@@ -30,9 +31,12 @@ final class ToolsPage {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
 		add_action( 'admin_post_docuknow_export', array( self::class, 'export' ) );
 		add_action( 'admin_post_docuknow_import', array( self::class, 'import' ) );
+		BetterDocsImport::init();
 		add_action( 'admin_post_docuknow_sample_csv', array( self::class, 'sample_csv' ) );
 		add_action( 'admin_post_docuknow_export_settings', array( self::class, 'export_settings' ) );
 		add_action( 'admin_post_docuknow_import_settings', array( self::class, 'import_settings' ) );
+		add_action( 'admin_post_docuknow_demo_load', array( self::class, 'demo_load' ) );
+		add_action( 'admin_post_docuknow_demo_remove', array( self::class, 'demo_remove' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
 	}
 
@@ -254,14 +258,14 @@ final class ToolsPage {
 	 */
 	public static function insert( array $row, bool $publish ): bool {
 		$id = wp_insert_post(
-			array(
+			wp_slash( array(
 				'post_type'    => Components::POST_TYPE,
 				'post_title'   => sanitize_text_field( (string) ( $row['title'] ?? '' ) ),
 				'post_content' => wp_kses_post( (string) ( $row['content'] ?? '' ) ),
 				'post_excerpt' => sanitize_textarea_field( (string) ( $row['excerpt'] ?? '' ) ),
 				'post_status'  => $publish && 'publish' === ( $row['status'] ?? '' ) ? 'publish' : 'draft',
 				'menu_order'   => (int) ( $row['menu_order'] ?? 0 ),
-			),
+			) ),
 			true
 		);
 		if ( is_wp_error( $id ) || ! $id ) {
@@ -395,7 +399,86 @@ final class ToolsPage {
 		echo self::row( __( 'Export Settings', 'docuknow' ), __( 'Download your DocuKnow settings (pack, colors, layout, help cards) as a .json file.', 'docuknow' ), '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Download settings', 'docuknow' ) . '</button>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in row().
 		echo '</form></div></div>';
 
-		echo '</div></div></div>';
+		echo '</div>';
+		BetterDocsImport::card( $msg, $n );
+		self::demo_card( $msg, $n );
+		echo '</div></div>';
 		Ui::close();
+	}
+
+	/**
+	 * Demo content card: load, update or remove the Orbit CRM sample.
+	 *
+	 * @param string $msg Result key.
+	 * @param int    $n   Count for the result.
+	 */
+	private static function demo_card( string $msg, int $n ): void {
+		$post   = admin_url( 'admin-post.php' );
+		$loaded = DemoContent::loaded();
+		echo '<div class="dkx-card dkx-demo" id="dk-demo"><h2>' . esc_html__( 'Demo content', 'docuknow' ) . '</h2>';
+		if ( 'demo_loaded' === $msg ) {
+			/* translators: %d: number of docs. */
+			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( 'Demo loaded: %d docs, with a demo page for every series.', 'docuknow' ), $n ) ) . '</p></div>';
+		} elseif ( 'demo_removed' === $msg ) {
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Demo removed. Its posts and pages are in the trash.', 'docuknow' ) . '</p></div>';
+		} elseif ( 'demo_fail' === $msg ) {
+			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'The demo could not be loaded.', 'docuknow' ) . '</p></div>';
+		} elseif ( 'demo_confirm' === $msg ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Switch on "Yes, remove the demo" first.', 'docuknow' ) . '</p></div>';
+		}
+		echo '<p class="dkc-desc">' . esc_html__( 'Orbit CRM is a complete sample product: 3 knowledge bases, 8 categories, 18 docs, 6 releases, 3 pricing plans with an FAQ, and a glossary. A demo page is made for every series you can use, so you can compare them with real content.', 'docuknow' ) . '</p>';
+		if ( $loaded ) {
+			$index = (int) ( DemoContent::state()['pages']['page:docuknow-demo'] ?? 0 );
+			if ( $index && get_post( $index ) ) {
+				echo '<p><a class="dk-btn" href="' . esc_url( (string) get_permalink( $index ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the demo pages', 'docuknow' ) . '</a></p>';
+			}
+		}
+		echo '<form method="post" action="' . esc_url( $post ) . '"><input type="hidden" name="action" value="docuknow_demo_load" />';
+		wp_nonce_field( 'docuknow_demo_load' );
+		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html( $loaded ? __( 'Update demo content', 'docuknow' ) : __( 'Load demo content', 'docuknow' ) ) . '</button></p></form>';
+		if ( $loaded ) {
+			echo '<form method="post" action="' . esc_url( $post ) . '" class="dkx-demo__remove"><input type="hidden" name="action" value="docuknow_demo_remove" />';
+			wp_nonce_field( 'docuknow_demo_remove' );
+			echo Ui::switch_row( 'dk_demo_confirm', false, __( 'Yes, remove the demo', 'docuknow' ), __( 'Its posts and pages go to the trash; its knowledge bases, categories and product are deleted.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
+			echo '<p><button type="submit" class="dk-btn">' . esc_html__( 'Remove demo content', 'docuknow' ) . '</button></p></form>';
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Load or update the demo.
+	 */
+	public static function demo_load(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_demo_load' );
+		$result = DemoContent::load();
+		self::demo_back( $result['ok'] ? 'demo_loaded' : 'demo_fail', $result['docs'] );
+	}
+
+	/**
+	 * Remove the demo (needs the confirm switch).
+	 */
+	public static function demo_remove(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_demo_remove' );
+		if ( empty( $_POST['dk_demo_confirm'] ) ) {
+			self::demo_back( 'demo_confirm', 0 );
+		}
+		self::demo_back( 'demo_removed', DemoContent::remove() );
+	}
+
+	/**
+	 * Back to the demo card.
+	 *
+	 * @param string $msg Result key.
+	 * @param int    $n   Count.
+	 */
+	private static function demo_back( string $msg, int $n ): void {
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'dk_msg' => $msg, 'dk_n' => $n ), admin_url( 'admin.php' ) ) . '#dk-demo' );
+		exit;
 	}
 }

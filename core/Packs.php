@@ -124,6 +124,7 @@ final class Packs {
 				'modules'     => array_values( $modules ),
 				'tokens'      => $tokens,
 				'layouts'     => $layouts,
+				'series'      => Series::sanitize_meta( $manifest['series'] ?? null ),
 				'dir'         => $dir,
 			),
 		);
@@ -305,6 +306,9 @@ final class Packs {
 		}
 		$override = apply_filters( 'docuknow_layout_pack_id', '', $module );
 		$pack     = '' !== $override ? self::get( sanitize_key( (string) $override ) ) : null;
+		if ( null === $pack || ! self::is_selectable( $pack ) ) {
+			$pack = self::get( Series::for_module( $module ) );
+		}
 		if ( null === $pack || ! self::is_selectable( $pack ) ) {
 			$pack = self::active();
 		}

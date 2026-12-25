@@ -1,7 +1,8 @@
 <?php
 /**
- * Template gallery for the front end: [docuknow_template_demo] shows every layout template of every
- * module, one after another, so a site owner can compare them on a real page with the real theme.
+ * Template gallery for the front end: [docuknow_template_demo] shows every series (Mint, Hero, Mono,
+ * Ocean, Slate...) of every module, one after another, each in its own colours, so a site owner can
+ * compare them on a real page with the real theme.
  * Only people who can manage options see it, unless the docuknow_demo_public filter says otherwise.
  *
  * @package DocuKnow
@@ -11,6 +12,8 @@ namespace DocuKnow\Core\Layout;
 
 defined( 'ABSPATH' ) || exit;
 
+use DocuKnow\Core\Series;
+
 final class Demo {
 
 	/**
@@ -18,43 +21,6 @@ final class Demo {
 	 */
 	public static function init(): void {
 		add_shortcode( 'docuknow_template_demo', array( self::class, 'shortcode' ) );
-		add_filter(
-			'docuknow_active_pack',
-			static function ( $id ) {
-				$pick = self::preview_pack();
-				return '' !== $pick ? $pick : $id;
-			},
-			99
-		);
-	}
-
-	/**
-	 * Pack picked in the gallery switcher (admins only, view only, nothing is saved).
-	 */
-	private static function preview_pack(): string {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return '';
-		}
-		$id = isset( $_GET['dk_pack'] ) ? sanitize_key( wp_unslash( $_GET['dk_pack'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preview.
-		return ( '' !== $id && null !== \DocuKnow\Core\Packs::get( $id ) && \DocuKnow\Core\Packs::is_selectable( \DocuKnow\Core\Packs::get( $id ) ) ) ? $id : '';
-	}
-
-	/**
-	 * Row of buttons that shows the gallery in each look pack.
-	 */
-	private static function pack_switcher(): string {
-		$packs = \DocuKnow\Core\Packs::all( true );
-		if ( count( $packs ) < 2 ) {
-			return '';
-		}
-		$current = '' !== self::preview_pack() ? self::preview_pack() : \DocuKnow\Core\Packs::active_id();
-		$base    = remove_query_arg( 'dk_pack' );
-		$out     = '<nav class="dk-demo__nav dk-demo__packs" aria-label="' . esc_attr__( 'Look packs', 'docuknow' ) . '"><strong>' . esc_html__( 'Look:', 'docuknow' ) . '</strong> ';
-		foreach ( $packs as $id => $pack ) {
-			$name = isset( $pack['name'] ) ? (string) $pack['name'] : (string) $id;
-			$out .= '<a class="dk-btn dk-btn--sm' . ( (string) $id === $current ? ' dk-btn--primary' : '' ) . '" href="' . esc_url( add_query_arg( 'dk_pack', $id, $base ) ) . '"' . ( (string) $id === $current ? ' aria-current="true"' : '' ) . '>' . esc_html( $name ) . '</a> ';
-		}
-		return $out . '</nav>';
 	}
 
 	/**
@@ -72,7 +38,7 @@ final class Demo {
 	}
 
 	/**
-	 * Render the gallery.
+	 * Render the gallery: every series of every module, each in its own colours.
 	 *
 	 * @param array|string $atts Attributes: module (one module id) to show only that part.
 	 */
@@ -86,22 +52,30 @@ final class Demo {
 		if ( '' !== $a['module'] && isset( $labels[ $a['module'] ] ) ) {
 			$labels = array( $a['module'] => $labels[ $a['module'] ] );
 		}
-		$out  = '<div class="dk dk-demo" data-dk-scheme="auto"><nav class="dk-demo__nav" aria-label="' . esc_attr__( 'Templates', 'docuknow' ) . '">';
+		$series = Series::all();
+		$out    = '<div class="dk dk-demo" data-dk-scheme="auto"><nav class="dk-demo__nav" aria-label="' . esc_attr__( 'Modules', 'docuknow' ) . '">';
 		foreach ( $labels as $module => $label ) {
 			$out .= '<a class="dk-btn dk-btn--sm" href="#dk-demo-' . esc_attr( $module ) . '">' . esc_html( $label ) . '</a> ';
 		}
+		$out .= '</nav><nav class="dk-demo__nav dk-demo__packs" aria-label="' . esc_attr__( 'Series', 'docuknow' ) . '"><strong>' . esc_html__( 'Series:', 'docuknow' ) . '</strong> ';
+		foreach ( $series as $id => $one ) {
+			$out .= '<span class="dk-btn dk-btn--sm"><span class="dk-demo__swatch" style="background:' . esc_attr( Series::color( (string) $id ) ) . '"></span>' . esc_html( (string) $one['name'] ) . '</span> ';
+		}
 		$out .= '</nav>';
-		$out .= self::pack_switcher();
 		foreach ( $labels as $module => $label ) {
 			$out .= '<section class="dk-demo__module" id="dk-demo-' . esc_attr( $module ) . '"><h2 class="dk-demo__module-title">' . esc_html( $label ) . '</h2>';
-			foreach ( Library::for_module( $module ) as $id => $tpl ) {
-				$out .= '<div class="dk-demo__item" id="dk-demo-' . esc_attr( $module . '-' . $id ) . '"><p class="dk-demo__meta"><strong>' . esc_html( $tpl['name'] ) . '</strong>';
-				if ( 'pro' === $tpl['tier'] ) {
+			foreach ( $series as $id => $one ) {
+				$id   = (string) $id;
+				$box  = 'dk-demo-' . $module . '-' . $id;
+				$out .= '<div class="dk-demo__item" id="' . esc_attr( $box ) . '"><p class="dk-demo__meta"><strong>' . esc_html( (string) $one['name'] ) . '</strong>';
+				if ( 'pro' === $one['tier'] ) {
 					$out .= ' <span class="dk-badge dk-badge--sm dk-badge--primary">Pro</span>';
 				}
-				$out .= ' <code>' . esc_html( $module . '/' . $id ) . '</code> <span class="dk-muted">' . esc_html( (string) $tpl['description'] ) . '</span></p>';
-				if ( Library::usable( $tpl ) ) {
-					$out .= Library::with_preview(
+				$tpl  = (string) ( $one['series']['layouts'][ $module ] ?? '' );
+				$out .= ' <code>' . esc_html( $module . '/' . sanitize_title( (string) $one['name'] ) ) . '</code> <span class="dk-muted">' . esc_html( '' !== $one['series']['tagline'] ? $one['series']['tagline'] : (string) $one['description'] ) . '</span></p>';
+				if ( Series::usable( $one ) && '' !== $tpl ) {
+					$out .= '<style>' . Series::preview_css( $id, '#' . $box ) . '</style>';
+					$out .= Series::with_preview(
 						$module,
 						$id,
 						static function () use ( $module ): string {
@@ -109,7 +83,7 @@ final class Demo {
 						}
 					);
 				} else {
-					$out .= '<p class="dk-muted">' . esc_html__( 'This template needs DocuKnow Pro.', 'docuknow' ) . '</p>';
+					$out .= '<p class="dk-muted">' . esc_html__( 'This series needs DocuKnow Pro.', 'docuknow' ) . '</p>';
 				}
 				$out .= '</div>';
 			}

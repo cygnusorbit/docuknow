@@ -27,8 +27,10 @@ final class Icons {
 		'moon'       => '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
 		'printer'    => '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/>',
 		'folder'     => '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+		'layers'     => '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 		'file'       => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
 		'arrow-right' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'clock'      => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 		'chevron-right' => '<path d="m9 6 6 6-6 6"/>',
 		'plus'       => '<path d="M12 5v14M5 12h14"/>',
 		'grid'       => '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
@@ -52,6 +54,7 @@ final class Icons {
 	 */
 	private const FA = array(
 		'check'      => 'fa-check',
+		'clock'      => 'fa-clock',
 		'x'          => 'fa-xmark',
 		'search'     => 'fa-magnifying-glass',
 		'thumb-up'   => 'fa-thumbs-up',
@@ -60,6 +63,7 @@ final class Icons {
 		'moon'       => 'fa-moon',
 		'printer'    => 'fa-print',
 		'folder'     => 'fa-folder',
+		'layers'     => 'fa-layer-group',
 		'file'       => 'fa-file-lines',
 		'arrow-right' => 'fa-arrow-right',
 		'chevron-right' => 'fa-chevron-right',

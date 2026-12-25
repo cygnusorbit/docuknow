@@ -70,7 +70,7 @@ final class Kb {
 			}
 			/* translators: %d: number of docs. */
 			$count = sprintf( _n( '%d doc', '%d documentations', (int) $term->count, 'docuknow' ), (int) $term->count );
-			$html .= '<div class="dk-kbcard dk-card"><div class="dk-card__body"><div class="dk-cat__head"><span class="dk-cat__icon">' . Icons::get( 'folder' ) . '</span><div class="dk-cat__text"><h3 class="dk-cat__title">' . $title . '</h3><span class="dk-cat__count">' . esc_html( $count ) . '</span></div></div>';
+			$html .= '<div class="dk-kbcard dk-card"><div class="dk-card__body"><div class="dk-cat__head"><span class="dk-cat__icon">' . Icons::get( \DocuKnow\Core\Series::icon( 'kb' ) ) . '</span><div class="dk-cat__text"><h3 class="dk-cat__title">' . $title . '</h3><span class="dk-cat__count">' . esc_html( $count ) . '</span></div></div>';
 			if ( '' !== trim( (string) $term->description ) ) {
 				$html .= '<p class="dk-muted">' . esc_html( wp_trim_words( wp_strip_all_tags( $term->description ), 24 ) ) . '</p>';
 			}

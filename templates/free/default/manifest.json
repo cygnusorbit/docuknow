@@ -1,9 +1,39 @@
 {
 	"id": "default",
-	"name": "DocuKnow Mint",
+	"name": "Mint",
 	"version": "1.0.0",
 	"api": 1,
 	"tier": "free",
-	"modules": ["docs", "kb", "changelog", "pricing"],
-	"description": "Mint green with soft borders and 8px controls. One layout per module."
+	"modules": [
+		"docs",
+		"kb",
+		"changelog",
+		"pricing"
+	],
+	"description": "Clean BetterDocs-style help centre: soft gradient search, category boxes with a header band.",
+	"series": {
+		"order": 1,
+		"icon": "folder",
+		"tagline": "Soft and friendly. The free series.",
+		"layouts": {
+			"docs": "classic",
+			"kb": "grid",
+			"changelog": "timeline",
+			"pricing": "cards"
+		},
+		"variants": {
+			"docs": {
+				"recent": "with-recent"
+			},
+			"kb": {
+				"recent": "grid-recent"
+			},
+			"changelog": {
+				"cards": "cards"
+			},
+			"pricing": {
+				"outlined": "outlined"
+			}
+		}
+	}
 }

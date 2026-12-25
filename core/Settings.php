@@ -48,6 +48,8 @@ final class Settings {
 			'icon_source'  => 'builtin',
 			'scheme_toggle' => 0,
 			'admin_dark'   => 0,
+			'theme_type'   => 1,
+			'open_subcats' => 0,
 			'delete_data'  => 0,
 			'tokens'       => Tokens::empty_set(),
 			'module_theme' => array(),
@@ -133,6 +135,8 @@ final class Settings {
 		$out['icon_source'] = in_array( $icons, array( 'builtin', 'fa-free', 'kit' ), true ) ? $icons : 'builtin';
 		$out['scheme_toggle'] = empty( $raw['scheme_toggle'] ) ? 0 : 1;
 		$out['delete_data'] = empty( $raw['delete_data'] ) ? 0 : 1;
+		$out['theme_type']  = isset( $raw['theme_type'] ) ? ( empty( $raw['theme_type'] ) ? 0 : 1 ) : (int) $old['theme_type'];
+		$out['open_subcats'] = isset( $raw['open_subcats'] ) ? ( empty( $raw['open_subcats'] ) ? 0 : 1 ) : (int) $old['open_subcats'];
 		$out['admin_dark']  = isset( $raw['admin_dark'] ) ? ( empty( $raw['admin_dark'] ) ? 0 : 1 ) : (int) $old['admin_dark'];
 
 		$result        = Tokens::sanitize_set( $raw['tokens'] ?? array(), true );

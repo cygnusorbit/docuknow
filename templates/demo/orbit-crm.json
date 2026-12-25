@@ -1,0 +1,436 @@
+{
+	"id": "orbit-crm",
+	"version": "1.0.0",
+	"product": {
+		"name": "Orbit CRM",
+		"slug": "orbit-crm",
+		"description": "The friendly CRM for small sales teams: contacts, deals, pipelines and reports in one place."
+	},
+	"kbs": [
+		{
+			"slug": "getting-started",
+			"name": "Getting Started",
+			"description": "Set up Orbit CRM, invite your team and import your first contacts.",
+			"order": 1
+		},
+		{
+			"slug": "using-orbit",
+			"name": "Using Orbit",
+			"description": "Day-to-day guides for contacts, deals, pipelines and reports.",
+			"order": 2
+		},
+		{
+			"slug": "developers",
+			"name": "Developers",
+			"description": "API, webhooks and integrations for building on Orbit.",
+			"order": 3
+		}
+	],
+	"categories": [
+		{
+			"slug": "quick-start",
+			"name": "Quick start",
+			"kb": "getting-started",
+			"description": "Everything you need for your first day.",
+			"order": 1
+		},
+		{
+			"slug": "account-billing",
+			"name": "Account & billing",
+			"kb": "getting-started",
+			"description": "Plans, invoices, users and security.",
+			"order": 2
+		},
+		{
+			"slug": "contacts",
+			"name": "Contacts",
+			"kb": "using-orbit",
+			"description": "People and companies, fields and tags.",
+			"order": 3
+		},
+		{
+			"slug": "importing-contacts",
+			"name": "Importing contacts",
+			"kb": "using-orbit",
+			"parent": "contacts",
+			"description": "Bring contacts from spreadsheets and other CRMs.",
+			"order": 4
+		},
+		{
+			"slug": "deals-pipeline",
+			"name": "Deals & pipeline",
+			"kb": "using-orbit",
+			"description": "Track every deal from lead to won.",
+			"order": 5
+		},
+		{
+			"slug": "reports",
+			"name": "Reports",
+			"kb": "using-orbit",
+			"description": "Dashboards and forecasts for your team.",
+			"order": 6
+		},
+		{
+			"slug": "api",
+			"name": "API",
+			"kb": "developers",
+			"description": "REST API reference and authentication.",
+			"order": 7
+		},
+		{
+			"slug": "webhooks",
+			"name": "Webhooks",
+			"kb": "developers",
+			"description": "Get notified when records change.",
+			"order": 8
+		}
+	],
+	"docs": [
+		{
+			"slug": "welcome-to-orbit-crm",
+			"title": "Welcome to Orbit CRM",
+			"kb": "getting-started",
+			"category": "quick-start",
+			"excerpt": "A two-minute tour of Orbit and where to find everything.",
+			"order": 1,
+			"content": "<p>Orbit is a CRM for small sales teams. It keeps your contacts, deals and follow-ups in one place, so nobody has to ask \"where are we with this client?\".</p>\n<h2>What you will find</h2>\n<ul><li><strong>Contacts</strong> - people and companies, with every email and call on one timeline.</li><li><strong>Deals</strong> - possible sales moving through the stages of your pipeline.</li><li><strong>Reports</strong> - won revenue, forecasts and activity per person.</li></ul>\n<h2>Your first ten minutes</h2>\n<ol><li>Create your workspace and pick your currency.</li><li>Import your contacts from a spreadsheet.</li><li>Set up the stages of your pipeline.</li><li>Invite the people you sell with.</li></ol>\n<p><strong>Tip:</strong> press <kbd>/</kbd> anywhere in Orbit to open search.</p>"
+		},
+		{
+			"slug": "create-your-workspace",
+			"title": "Create your workspace",
+			"kb": "getting-started",
+			"category": "quick-start",
+			"excerpt": "Name your workspace, choose a currency and a time zone.",
+			"order": 2,
+			"content": "<p>A workspace is your company's account in Orbit. Everyone you invite works in the same workspace and sees the same contacts and deals.</p>\n<h2>Steps</h2>\n<ol><li>Go to <em>orbitcrm.test/signup</em> and enter your work email.</li><li>Type your company name. This becomes the workspace name; you can change it later.</li><li>Choose your <strong>currency</strong> and <strong>time zone</strong>. Deal values and due dates use them.</li><li>Press <strong>Create workspace</strong>.</li></ol>\n<h2>Good to know</h2>\n<p>The currency of a workspace cannot change once a deal has a value. If you sell in several currencies, add a <em>Currency</em> field to deals instead.</p>"
+		},
+		{
+			"slug": "invite-your-team",
+			"title": "Invite your team",
+			"kb": "getting-started",
+			"category": "quick-start",
+			"excerpt": "Add teammates and give each person the right role.",
+			"order": 3,
+			"content": "<p>Orbit works best when the whole team logs calls and updates deals in one place.</p>\n<h2>Roles</h2>\n<table><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody><tr><td>Admin</td><td>Everything, including billing and deleting data</td></tr><tr><td>Manager</td><td>Edit pipelines, see every deal and report</td></tr><tr><td>Member</td><td>Work on their own deals and shared contacts</td></tr></tbody></table>\n<h2>Send invites</h2>\n<ol><li>Open <strong>Settings &rarr; Team</strong>.</li><li>Paste one or more email addresses, one per line.</li><li>Pick a role and press <strong>Send invites</strong>.</li></ol>\n<p><strong>Tip:</strong> invites expire after 7 days. Resend them from the same screen.</p>"
+		},
+		{
+			"slug": "plans-and-billing",
+			"title": "Plans and billing",
+			"kb": "getting-started",
+			"category": "account-billing",
+			"excerpt": "Change your plan, update your card and download invoices.",
+			"order": 4,
+			"content": "<p>You can change your plan at any time. Upgrades apply right away; downgrades apply at the end of the billing period.</p>\n<h2>Change plan</h2>\n<ol><li>Open <strong>Settings &rarr; Billing</strong>.</li><li>Choose <strong>Change plan</strong> and pick Starter, Growth or Scale.</li><li>Confirm. The difference is charged or credited on your next invoice.</li></ol>\n<h2>Invoices</h2>\n<p>Every invoice is listed under <strong>Billing &rarr; History</strong> as a PDF. Add your VAT number before the next invoice so it shows on it.</p>"
+		},
+		{
+			"slug": "two-factor-authentication",
+			"title": "Two-factor authentication",
+			"kb": "getting-started",
+			"category": "account-billing",
+			"excerpt": "Protect your account with a code from an app.",
+			"order": 5,
+			"content": "<p>Two-factor authentication asks for a six-digit code from an app on your phone each time you sign in on a new device.</p>\n<h2>Turn it on</h2>\n<ol><li>Open your avatar menu and choose <strong>Security</strong>.</li><li>Scan the QR code with an authenticator app.</li><li>Type the code the app shows and save the backup codes somewhere safe.</li></ol>\n<h2>Require it for everyone</h2>\n<p>Admins on the Scale plan can require two-factor sign-in for the whole workspace under <strong>Settings &rarr; Security</strong>.</p>"
+		},
+		{
+			"slug": "add-a-contact",
+			"title": "Add a contact",
+			"kb": "using-orbit",
+			"category": "contacts",
+			"excerpt": "Create people and companies and link them together.",
+			"order": 6,
+			"content": "<p>A contact is a person. A company groups several people who work in the same place.</p>\n<h2>Add one by hand</h2>\n<ol><li>Press <strong>New &rarr; Contact</strong> or the <kbd>C</kbd> key.</li><li>Fill in the name and email. Everything else is optional.</li><li>Type a company name to link it, or create the company on the spot.</li></ol>\n<h2>Duplicates</h2>\n<p>Orbit warns you when the email already exists and offers to open the existing contact instead.</p>"
+		},
+		{
+			"slug": "custom-fields-and-tags",
+			"title": "Custom fields and tags",
+			"kb": "using-orbit",
+			"category": "contacts",
+			"excerpt": "Track what matters to your business with your own fields.",
+			"order": 7,
+			"content": "<p>Custom fields hold structured data, such as <em>Industry</em> or <em>Contract end</em>. Tags are quick labels, such as <em>VIP</em> or <em>Newsletter</em>.</p>\n<h2>Field types</h2>\n<ul><li>Text, number and date</li><li>Single choice and multiple choice</li><li>Link to another contact or company</li></ul>\n<h2>Add a field</h2>\n<ol><li>Open <strong>Settings &rarr; Fields</strong>.</li><li>Choose where it appears: contacts, companies or deals.</li><li>Pick a type and a name, then save. The field shows on every record at once.</li></ol>"
+		},
+		{
+			"slug": "import-contacts-from-csv",
+			"title": "Import contacts from CSV",
+			"kb": "using-orbit",
+			"category": "importing-contacts",
+			"excerpt": "Bring in a spreadsheet of contacts in a few clicks.",
+			"order": 8,
+			"content": "<p>Export your spreadsheet as CSV (UTF-8) with one contact per row and a header row.</p>\n<h2>Import</h2>\n<ol><li>Open <strong>Contacts &rarr; Import</strong> and drop the file.</li><li>Match each column to an Orbit field. Unmatched columns can become new custom fields.</li><li>Choose what to do with duplicates: skip, update or create anyway.</li><li>Press <strong>Import</strong>. Large files run in the background; you get an email when they finish.</li></ol>\n<h2>Limits</h2>\n<p>Files up to 50 MB and 200,000 rows. Split bigger files into parts.</p>"
+		},
+		{
+			"slug": "move-from-another-crm",
+			"title": "Move from another CRM",
+			"kb": "using-orbit",
+			"category": "importing-contacts",
+			"excerpt": "Switch from HubSpot, Pipedrive or Salesforce without losing history.",
+			"order": 9,
+			"content": "<p>Orbit can copy contacts, companies, deals and notes straight from another CRM.</p>\n<h2>Supported tools</h2>\n<ul><li>HubSpot</li><li>Pipedrive</li><li>Salesforce (Professional and above)</li></ul>\n<h2>Steps</h2>\n<ol><li>Open <strong>Settings &rarr; Import from another CRM</strong>.</li><li>Sign in to the old tool and allow read access.</li><li>Pick what to bring over and map the deal stages.</li><li>Start the move. Your old CRM is not changed.</li></ol>\n<p><strong>Tip:</strong> run the move on a quiet day, then use the old tool as read-only for a week.</p>"
+		},
+		{
+			"slug": "set-up-your-pipeline",
+			"title": "Set up your pipeline",
+			"kb": "using-orbit",
+			"category": "deals-pipeline",
+			"excerpt": "Shape the stages your deals move through.",
+			"order": 10,
+			"content": "<p>A pipeline is the list of stages a deal goes through, from first contact to won or lost.</p>\n<h2>A good starting point</h2>\n<ol><li>Lead</li><li>Qualified</li><li>Demo booked</li><li>Proposal sent</li><li>Negotiation</li></ol>\n<h2>Edit stages</h2>\n<p>Open <strong>Deals</strong>, then the pipeline menu and <strong>Edit stages</strong>. Drag stages to reorder them and set a <em>win probability</em> for each one; forecasts use it.</p>\n<h2>More than one pipeline</h2>\n<p>Growth and Scale plans can have several pipelines, for example one for new business and one for renewals.</p>"
+		},
+		{
+			"slug": "track-a-deal",
+			"title": "Track a deal",
+			"kb": "using-orbit",
+			"category": "deals-pipeline",
+			"excerpt": "Move deals forward and never miss a follow-up.",
+			"order": 11,
+			"content": "<p>Every deal has a value, an owner, a stage and a next step.</p>\n<h2>Move a deal</h2>\n<p>Drag the deal card to the next column on the board, or change the stage on the deal page.</p>\n<h2>Next steps</h2>\n<ul><li>Add a task with a due date from the deal page.</li><li>Overdue tasks turn red on the board and in your daily email.</li><li>Mark the deal <strong>Won</strong> or <strong>Lost</strong> with a reason; reports use the reasons.</li></ul>"
+		},
+		{
+			"slug": "automations",
+			"title": "Automations",
+			"kb": "using-orbit",
+			"category": "deals-pipeline",
+			"excerpt": "Let Orbit do the busywork when deals change.",
+			"order": 12,
+			"content": "<p>An automation runs when something happens, such as a deal reaching a stage, and does one or more actions.</p>\n<h2>Examples</h2>\n<ul><li>When a deal reaches <em>Proposal sent</em>, create a follow-up task for 3 days later.</li><li>When a deal is won, tag the company <em>Customer</em>.</li><li>When a deal has no activity for 14 days, notify its owner.</li></ul>\n<h2>Create one</h2>\n<p>Open <strong>Settings &rarr; Automations</strong>, choose a trigger, add actions and switch it on. Automations need the Growth plan or higher.</p>"
+		},
+		{
+			"slug": "sales-dashboard",
+			"title": "Sales dashboard",
+			"kb": "using-orbit",
+			"category": "reports",
+			"excerpt": "See revenue, win rate and pipeline value at a glance.",
+			"order": 13,
+			"content": "<p>The dashboard is the first screen managers see. It updates every few minutes.</p>\n<h2>What it shows</h2>\n<ul><li>Won revenue this month against target</li><li>Win rate per person</li><li>Open pipeline value by stage</li><li>Activities logged this week</li></ul>\n<h2>Share it</h2>\n<p>Press <strong>Share</strong> to create a read-only link, for example for a wall screen. You can switch the link off at any time.</p>"
+		},
+		{
+			"slug": "forecasts",
+			"title": "Forecasts",
+			"kb": "using-orbit",
+			"category": "reports",
+			"excerpt": "Predict next month's revenue from open deals.",
+			"order": 14,
+			"content": "<p>A forecast adds up the value of open deals, weighted by the win probability of their stage.</p>\n<h2>Example</h2>\n<table><thead><tr><th>Deal</th><th>Value</th><th>Stage probability</th><th>Counts as</th></tr></thead><tbody><tr><td>Acme renewal</td><td>$10,000</td><td>80%</td><td>$8,000</td></tr><tr><td>Globex pilot</td><td>$4,000</td><td>25%</td><td>$1,000</td></tr></tbody></table>\n<p>Change the expected close date of a deal to move it to another month in the forecast.</p>"
+		},
+		{
+			"slug": "api-overview",
+			"title": "API overview",
+			"kb": "developers",
+			"category": "api",
+			"excerpt": "Base URL, versioning, rate limits and pagination.",
+			"order": 15,
+			"content": "<p>The Orbit REST API lets your code read and change contacts, companies, deals and tasks.</p>\n<h2>Basics</h2>\n<ul><li>Base URL: <code>https://api.orbitcrm.test/v2</code></li><li>JSON in, JSON out</li><li>120 requests per minute per workspace</li><li>Lists return 50 items; follow the <code>next</code> link for more</li></ul>\n<h2>Example</h2>\n<pre><code>curl https://api.orbitcrm.test/v2/contacts?limit=10 \\\n  -H \"Authorization: Bearer YOUR_API_KEY\"</code></pre>"
+		},
+		{
+			"slug": "authentication",
+			"title": "Authentication",
+			"kb": "developers",
+			"category": "api",
+			"excerpt": "Create an API key and send it with every request.",
+			"order": 16,
+			"content": "<p>Each request needs an API key in the <code>Authorization</code> header.</p>\n<h2>Create a key</h2>\n<ol><li>Open <strong>Settings &rarr; API</strong>.</li><li>Press <strong>New key</strong>, name it after the app that uses it, and copy it. It is shown once.</li></ol>\n<h2>Keep keys safe</h2>\n<ul><li>Never put a key in front-end code or a public repository.</li><li>Use one key per app, so you can revoke one without breaking the others.</li></ul>"
+		},
+		{
+			"slug": "webhooks",
+			"title": "Webhooks",
+			"kb": "developers",
+			"category": "webhooks",
+			"excerpt": "Receive a POST request when contacts or deals change.",
+			"order": 17,
+			"content": "<p>A webhook sends a POST request to your server when something changes in Orbit, so you do not have to poll the API.</p>\n<h2>Events</h2>\n<ul><li><code>contact.created</code>, <code>contact.updated</code></li><li><code>deal.stage_changed</code>, <code>deal.won</code>, <code>deal.lost</code></li></ul>\n<h2>Add an endpoint</h2>\n<p>Open <strong>Settings &rarr; Webhooks</strong>, enter your HTTPS URL and tick the events you want. Orbit retries failed deliveries for 24 hours.</p>"
+		},
+		{
+			"slug": "verify-webhook-signatures",
+			"title": "Verify webhook signatures",
+			"kb": "developers",
+			"category": "webhooks",
+			"excerpt": "Check the signature header to trust incoming events.",
+			"order": 18,
+			"content": "<p>Every webhook request carries an <code>Orbit-Signature</code> header: an HMAC SHA-256 of the body, made with your endpoint secret.</p>\n<h2>Check it (Node.js)</h2>\n<pre><code>const crypto = require('crypto');\nconst expected = crypto.createHmac('sha256', SECRET).update(rawBody).digest('hex');\nconst ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));</code></pre>\n<p>Reject the request when the signatures do not match or the <code>Orbit-Timestamp</code> header is older than five minutes.</p>"
+		}
+	],
+	"releases": [
+		{
+			"slug": "smarter-pipelines",
+			"title": "Smarter pipelines",
+			"version": "2.4.0",
+			"date": "2026-12-02",
+			"changes": [
+				"new: Pipeline templates for agencies and SaaS teams",
+				"new: Win probability per stage",
+				"improved: Dragging deals is twice as fast on large boards",
+				"fixed: Deal totals now round to the currency's decimals"
+			]
+		},
+		{
+			"slug": "reports-you-can-share",
+			"title": "Reports you can share",
+			"version": "2.3.0",
+			"date": "2026-11-12",
+			"changes": [
+				"new: Share a dashboard with a read-only link",
+				"improved: Forecast chart shows the last 12 months",
+				"fixed: CSV export kept old column names",
+				"security: Session cookies now use SameSite=Lax"
+			]
+		},
+		{
+			"slug": "faster-imports",
+			"title": "Faster imports",
+			"version": "2.2.1",
+			"date": "2026-10-21",
+			"changes": [
+				"improved: CSV import handles files up to 50 MB",
+				"fixed: Phone numbers with spaces were split into two fields"
+			]
+		},
+		{
+			"slug": "webhooks",
+			"title": "Webhooks",
+			"version": "2.2.0",
+			"date": "2026-09-30",
+			"changes": [
+				"new: Webhooks for contacts and deals",
+				"new: Signed requests with HMAC SHA-256",
+				"removed: The old Zapier v1 connector"
+			]
+		},
+		{
+			"slug": "automations",
+			"title": "Automations",
+			"version": "2.1.0",
+			"date": "2026-08-18",
+			"changes": [
+				"new: Automations with stage, date and inactivity triggers",
+				"new: Follow-up tasks created from an automation",
+				"improved: Task reminders arrive at 9 am in your time zone"
+			]
+		},
+		{
+			"slug": "orbit-2",
+			"title": "Orbit 2.0",
+			"version": "2.0.0",
+			"date": "2026-07-01",
+			"changes": [
+				"new: Faster board with keyboard shortcuts",
+				"new: Two-factor authentication",
+				"improved: Contact timeline loads emails in under a second",
+				"removed: Internet Explorer support"
+			]
+		}
+	],
+	"plans": [
+		{
+			"slug": "starter",
+			"title": "Starter",
+			"excerpt": "For a founder and a few early customers.",
+			"monthly": "12",
+			"yearly": "120",
+			"currency": "$",
+			"features": [
+				"2,000 contacts",
+				"1 pipeline",
+				"Email support",
+				"-Automations",
+				"-Forecasts"
+			],
+			"cta": "Start free trial",
+			"featured": 0,
+			"order": 1
+		},
+		{
+			"slug": "growth",
+			"title": "Growth",
+			"excerpt": "For growing sales teams that need automation.",
+			"monthly": "29",
+			"yearly": "290",
+			"currency": "$",
+			"features": [
+				"25,000 contacts",
+				"5 pipelines",
+				"Automations",
+				"Forecasts",
+				"Priority support"
+			],
+			"cta": "Start free trial",
+			"featured": 1,
+			"order": 2
+		},
+		{
+			"slug": "scale",
+			"title": "Scale",
+			"excerpt": "For larger teams with advanced needs.",
+			"monthly": "59",
+			"yearly": "590",
+			"currency": "$",
+			"features": [
+				"Unlimited contacts",
+				"Unlimited pipelines",
+				"Automations",
+				"Forecasts",
+				"SSO and audit log"
+			],
+			"cta": "Talk to sales",
+			"featured": 0,
+			"order": 3
+		}
+	],
+	"glossary": [
+		{
+			"slug": "pipeline",
+			"title": "Pipeline",
+			"definition": "The stages a deal moves through, from first contact to won or lost."
+		},
+		{
+			"slug": "deal",
+			"title": "Deal",
+			"definition": "A possible sale, with a value, a stage and an owner."
+		},
+		{
+			"slug": "workspace",
+			"title": "Workspace",
+			"definition": "Your company's account in Orbit, shared by your whole team."
+		},
+		{
+			"slug": "webhook",
+			"title": "Webhook",
+			"definition": "A message Orbit sends to your server when something changes."
+		},
+		{
+			"slug": "api-key",
+			"title": "API key",
+			"definition": "A secret that lets your code use the Orbit API."
+		},
+		{
+			"slug": "win-probability",
+			"title": "Win probability",
+			"definition": "The chance a deal in a stage is won, used to weight forecasts."
+		},
+		{
+			"slug": "forecast",
+			"title": "Forecast",
+			"definition": "Expected revenue from open deals, weighted by their win probability."
+		}
+	],
+	"faq": {
+		"title": "Orbit CRM pricing questions",
+		"items": [
+			{
+				"q": "Is there a free trial?",
+				"a": "Yes. Every plan starts with a 14-day trial, no card needed."
+			},
+			{
+				"q": "Can I change plans later?",
+				"a": "Any time. Upgrades apply at once; downgrades at the end of the billing period."
+			},
+			{
+				"q": "Where is my data stored?",
+				"a": "In the EU, encrypted at rest, with daily backups kept for 30 days."
+			},
+			{
+				"q": "Do you offer discounts for non-profits?",
+				"a": "Yes, 50% off any plan. Write to us from the help button with proof of status."
+			}
+		]
+	}
+}

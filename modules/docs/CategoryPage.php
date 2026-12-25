@@ -125,6 +125,7 @@ final class CategoryPage {
 		if ( is_wp_error( $kids ) || ! $kids ) {
 			return '';
 		}
+		usort( $kids, static fn( $a, $b ) => Hierarchy::compare( (int) $a->term_id, (int) $b->term_id ) );
 		$out = '<ul class="dk-subcats">';
 		foreach ( $kids as $kid ) {
 			$url = get_term_link( $kid );

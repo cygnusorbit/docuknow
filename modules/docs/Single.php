@@ -134,7 +134,9 @@ final class Single {
 			$on = $post && (int) $doc->ID === (int) $post->ID;
 			return '<li><a class="dk-tree__link' . ( $on ? ' is-current' : '' ) . '" href="' . esc_url( (string) get_permalink( $doc ) ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $doc ) ) . '</a></li>';
 		};
+		uksort( $groups, array( Hierarchy::class, 'compare' ) );
 		foreach ( $groups as $root => $by_term ) {
+			uksort( $by_term, array( Hierarchy::class, 'compare' ) );
 			$term  = $root ? get_term( $root, Components::TAX_CAT ) : null;
 			$name  = $term && ! is_wp_error( $term ) ? $term->name : __( 'Documentations', 'docuknow' );
 			$open  = ( (int) $root === (int) $current ) ? ' open' : '';
@@ -377,7 +379,7 @@ final class Single {
 		}
 		$html = '<aside class="dk-related"><h3 class="dk-related__title">' . esc_html__( 'Related documentations', 'docuknow' ) . '</h3><ul class="dk-list">';
 		foreach ( $posts as $p ) {
-			$html .= '<li><a href="' . esc_url( (string) get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></li>';
+			$html .= '<li><a href="' . esc_url( (string) get_permalink( $p ) ) . '">' . Icons::get( 'file' ) . '<span>' . esc_html( get_the_title( $p ) ) . '</span>' . Icons::get( 'arrow-right' ) . '</a></li>';
 		}
 		return $html . '</ul></aside>';
 	}

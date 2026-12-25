@@ -217,10 +217,26 @@ check( 'too-deep tree rejected', ! Tree::validate( $page( array( array( 'id' => 
 /* ---- Packs ---- */
 $loaded = Packs::load_dir( DOCUKNOW_DIR . 'templates/free/default' );
 check( 'default pack loads', $loaded['ok'], implode( '; ', $loaded['errors'] ) );
-$loaded = Packs::load_dir( DOCUKNOW_DIR . 'templates/free/mono' );
-check( 'mono pack loads', $loaded['ok'], implode( '; ', $loaded['errors'] ) );
-check( 'mono pack changes primary', '#18181b' === ( $loaded['pack']['tokens']['light']['color-primary'] ?? '' ) );
-check( 'mono pack has docs layout with two columns', 2 === count( $loaded['pack']['layouts']['docs']['children'][1]['children'][0]['children'] ) );
+$pro_packs = '';
+foreach ( array( DOCUKNOW_DIR . 'pro/templates/pro', dirname( DOCUKNOW_DIR ) . '/docuknow-pro/templates/pro' ) as $dir ) {
+	if ( is_dir( $dir . '/mono' ) ) {
+		$pro_packs = $dir;
+		break;
+	}
+}
+check( 'mono is a Pro series now, not in the free plugin', ! is_dir( DOCUKNOW_DIR . 'templates/free/mono' ) );
+check( 'default pack is the Mint series', 'Mint' === $loaded['pack']['name'] && 'classic' === $loaded['pack']['series']['layouts']['docs'] && 'with-recent' === $loaded['pack']['series']['variants']['docs']['recent'] );
+if ( '' !== $pro_packs ) {
+	$loaded = Packs::load_dir( $pro_packs . '/mono' );
+	check( 'mono pack loads', $loaded['ok'], implode( '; ', $loaded['errors'] ) );
+	check( 'mono pack is pro', 'pro' === $loaded['pack']['tier'] );
+	check( 'mono pack changes primary', '#18181b' === ( $loaded['pack']['tokens']['light']['color-primary'] ?? '' ) );
+	check( 'mono pack has docs layout with two columns', 2 === count( $loaded['pack']['layouts']['docs']['children'][1]['children'][0]['children'] ) );
+	foreach ( array( 'hero', 'mono', 'ocean', 'slate' ) as $sid ) {
+		$one = Packs::load_dir( $pro_packs . '/' . $sid );
+		check( $sid . ' series loads with a layout per module', $one['ok'] && 4 === count( (array) ( $one['pack']['series']['layouts'] ?? array() ) ), implode( '; ', $one['errors'] ) );
+	}
+}
 foreach ( array( DOCUKNOW_DIR . 'pro/templates/pro/ocean', dirname( DOCUKNOW_DIR ) . '/docuknow-pro/templates/pro/ocean' ) as $ocean ) {
 	if ( is_dir( $ocean ) ) {
 		$loaded = Packs::load_dir( $ocean );
@@ -247,7 +263,7 @@ rmdir( $tmp );
 check( 'missing manifest rejected', ! Packs::load_dir( sys_get_temp_dir() . '/does-not-exist-dk' )['ok'] );
 
 Packs::reset();
-check( 'register_tree loads both free packs', 2 === Packs::register_tree( DOCUKNOW_DIR . 'templates/free', 'core' ) );
+check( 'register_tree loads the free pack', 1 === Packs::register_tree( DOCUKNOW_DIR . 'templates/free', 'core' ) );
 check( 'layout_for falls back for modules without a layout', 'page' === Packs::layout_for( 'pricing' )['id'] );
 check( 'layout_for returns pack layout for docs', 'cats' === Packs::layout_for( 'docs' )['children'][1]['children'][0]['children'][0]['children'][0]['id'] );
 
@@ -311,7 +327,7 @@ check( 'canvas without mobile frames stacks on phones', false !== strpos( Render
 
 $grid  = Packs::layout_for( 'docs' );
 $rules = array();
-$html  = Renderer::render( json_decode( file_get_contents( DOCUKNOW_DIR . 'templates/free/mono/layouts/docs.json' ), true ), array( 'module' => 'docs' ), $rules );
+$html  = Renderer::render( json_decode( file_get_contents( ( '' !== $pro_packs ? $pro_packs . '/mono' : DOCUKNOW_DIR . 'templates/free/default' ) . '/layouts/docs.json' ), true ), array( 'module' => 'docs' ), $rules );
 check( 'grid columns emit span rules', false !== strpos( implode( '', $rules ), '.dk-n-col-main{--dk-span-d:8;--dk-span-t:12;--dk-span-m:12;}' ) );
 check( 'header region uses header tag', false !== strpos( $html, '<header class="dk-region dk-region--header' ) );
 check( 'unknown component renders nothing', '' === Components::render( 'nope.nothing', array(), array() ) );
@@ -336,6 +352,9 @@ check( 'incompatible module does not stop others', Modules::register( array_merg
 /* ---- Theme layer wired through filters: Settings -> Theme -> Tokens ---- */
 Packs::reset();
 Packs::register_tree( DOCUKNOW_DIR . 'templates/free', 'core' );
+if ( '' !== $pro_packs ) {
+	Packs::register_tree( $pro_packs, 'pro' );
+}
 Theme::init();
 
 $css = Theme::css();
@@ -343,6 +362,7 @@ check( 'theme default css has purple primary', false !== strpos( $css, '--dk-col
 check( 'theme default is compact', false !== strpos( $css, '--dk-control-h:38px;' ) );
 check( 'theme default scheme is light', 'light' === apply_filters( 'docuknow_scheme', 'auto' ) );
 
+add_filter( 'docuknow_is_pro', static function () { return true; } ); // phpcs:ignore
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'mono' );
 check( 'active pack comes from settings', 'mono' === Packs::active()['id'] );
 check( 'mono pack colors reach the css', false !== strpos( Theme::css(), '--dk-color-primary:#18181b;' ) );
@@ -359,6 +379,9 @@ check( 'your color beats the pack color', false !== strpos( $css, '--dk-color-pr
 check( 'density setting reaches the css', false !== strpos( $css, '--dk-control-h:44px;' ) );
 check( 'frontend is light only, whatever the old scheme setting says', 'light' === apply_filters( 'docuknow_scheme', 'auto' ) );
 check( 'dark colors of the pack still apply when only light is overridden', false !== strpos( $css, '--dk-color-primary:#fafafa;' ) );
+remove_all_filters( 'docuknow_is_pro' );
+$GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'mono' );
+check( 'a pro series falls back to Mint without Pro', 'default' === \DocuKnow\Core\Series::for_module( 'docs' ) );
 
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'default', 'module_theme' => array( 'docs' => 'mono' ), 'module_layout' => array( 'docs' => 'mono' ) );
 check( 'per-module theme is ignored without Pro', false === strpos( Theme::css(), 'data-dk-module="docs"' ) );
@@ -472,6 +495,68 @@ check( 'docs templates get a wider column', false !== strpos( Templates::wrap( '
 $ah = Renderer::allowed_html();
 check( 'kses allows the icon svg', isset( $ah['svg']['viewbox'], $ah['path']['d'], $ah['i']['class'] ) );
 
+
+/* ---- Series (P221) ---- */
+use DocuKnow\Core\Series;
+use DocuKnow\Core\Color;
+$GLOBALS['dk_options'] = array();
+Series::reset();
+check( 'colour: #abc expands', '#aabbcc' === Color::hex( '#ABC' ) && '' === Color::hex( 'red' ) && '' === Color::hex( '#12345' ) );
+check( 'colour: mix halfway', '#808080' === Color::mix( '#000000', '#ffffff', 0.5 ) || '#7f7f7f' === Color::mix( '#000000', '#ffffff', 0.5 ) );
+$pal = Color::palette( '#fde047' );
+check( 'colour: light brand gets dark text on buttons', '#111827' === $pal['color-primary-foreground'] );
+check( 'colour: link text stays readable on white', Color::contrast( $pal['color-link'], '#ffffff' ) >= 4.5 );
+check( 'colour: palette has soft tints', isset( $pal['color-accent'], $pal['color-badge-primary-bg'], $pal['color-muted'] ) );
+check( 'series: mint is the default for every module', 'default' === Series::for_module( 'docs' ) && 'default' === Series::for_module( 'pricing' ) );
+check( 'series: mint docs use the classic layout', 'classic' === Series::template_id( 'docs' ) );
+check( 'series: docs offer the recent switch, changelog the cards switch', isset( Series::flags( 'docs', 'default' )['recent'] ) && isset( Series::flags( 'changelog', 'default' )['cards'] ) && ! isset( Series::flags( 'changelog', 'default' )['recent'] ) );
+check( 'series: recent is off for mint by default', false === Series::flag( 'docs', 'recent' ) );
+$GLOBALS['dk_options'][ Series::OPTIONS ] = array( 'docs' => array( 'default' => array( 'recent' => true ) ), 'changelog' => array( 'default' => array( 'cards' => true ) ) );
+check( 'series: recent switch swaps in the mint variant', 'with-recent' === Series::template_id( 'docs' ) );
+check( 'series: cards switch swaps in release cards', 'cards' === Series::template_id( 'changelog' ) );
+check( 'series: switches are kept per series', true === Series::with_preview( 'docs', 'ocean', static function () { return 'with-recent' !== Series::template_id( 'docs' ); } ) );
+$GLOBALS['dk_options'] = array();
+$side = array( 'id' => 'page', 'type' => 'page', 'children' => array( array( 'id' => 'main', 'type' => 'region', 'region' => 'main', 'children' => array( array( 'id' => 'r', 'type' => 'row', 'children' => array( array( 'id' => 'c0', 'type' => 'column', 'span' => 3, 'children' => array( array( 'id' => 'l', 'type' => 'component', 'component' => 'docs.list' ) ) ), array( 'id' => 'c1', 'type' => 'column', 'span' => 9, 'children' => array( array( 'id' => 'cats', 'type' => 'component', 'component' => 'docs.categories' ) ) ) ) ) ) ) ) ); // phpcs:ignore
+$gone = Series::remove_component( $side, 'docs.list' );
+check( 'series: removing recent unwraps the row', ! Series::has_component( $gone, 'docs.list' ) && 'cats' === $gone['children'][0]['children'][0]['id'] && Tree::validate( $gone )['ok'] );
+if ( '' !== $pro_packs ) {
+	add_filter( 'docuknow_is_pro', static function () { return true; } ); // phpcs:ignore
+	$GLOBALS['dk_options'][ Series::CHOICE ] = array( 'docs' => 'ocean', 'kb' => 'hero' );
+	check( 'series: chosen per module', 'ocean' === Series::for_module( 'docs' ) && 'hero' === Series::for_module( 'kb' ) && 'default' === Series::for_module( 'pricing' ) );
+	check( 'series: ocean docs use the sidebar index', 'sidebar-index' === Series::template_id( 'docs' ) );
+	check( 'series: each series has its own icon', 'layers' === Series::icon( 'docs' ) && 'book' === Series::icon( 'kb' ) && 'folder' === Series::icon( 'pricing' ) );
+	$GLOBALS['dk_options'][ Series::COLORS ] = array( 'ocean' => '#0ea5e9' );
+	$GLOBALS['dk_options']['docuknow_settings'] = array( 'tokens' => array( 'light' => array( 'color-primary' => '#112233' ) ) );
+	$css = Theme::css();
+	check( 'series: chosen colour reaches its modules', false !== strpos( $css, '.dk[data-dk-module="docs"]{' ) && false !== strpos( $css, '--dk-color-primary:#0ea5e9;' ) );
+	preg_match( '/\.dk\[data-dk-module="kb"\]\{[^}]*\}/', $css, $kb_rule );
+	check( 'series: chosen colour stays on its own series', false === strpos( substr( $css, 0, (int) strpos( $css, '}' ) ), '#0ea5e9' ) && false === strpos( $kb_rule[0] ?? '', '#0ea5e9' ) );
+	check( 'series: preview css is scoped', 0 === strpos( Series::preview_css( 'hero', '#box' ), '#box .dk{' ) && false !== strpos( Series::preview_css( 'hero', '#box' ), '--dk-color-primary:#e11d48;' ) );
+	remove_all_filters( 'docuknow_is_pro' );
+	check( 'series: pro series cannot be chosen without Pro', ! Series::choose( 'docs', 'hero' ) );
+	$GLOBALS['dk_options'] = array();
+}
+
+/* ---- Series shortcode attribute (P225) ---- */
+Series::reset();
+Series::shortcode_open( false, 'docuknow_docs', array( 'series' => 'mint', 'recent' => 'yes' ) );
+check( 'shortcode series: mint alias and recent flag apply inside the shortcode', 'default' === Series::for_module( 'docs' ) && 'with-recent' === Series::template_id( 'docs' ) );
+$wrapped = Series::shortcode_close( '<div>x</div>', 'docuknow_docs', array() );
+check( 'shortcode series: output is scoped with its own colours', 0 === strpos( $wrapped, '<div class="dk-series-scope" id="dk-ss-' ) && false !== strpos( $wrapped, ' .dk{--dk-' ) );
+check( 'shortcode series: the site series comes back after the shortcode', 'classic' === Series::template_id( 'docs' ) );
+Series::shortcode_open( false, 'gallery', array( 'series' => 'mint' ) );
+check( 'shortcode series: other shortcodes are left alone', '<p>g</p>' === Series::shortcode_close( '<p>g</p>', 'gallery', array() ) );
+check( 'shortcode series: a short-circuited shortcode opens nothing', 'done' === Series::shortcode_open( 'done', 'docuknow_docs', array( 'series' => 'mint' ) ) && 'classic' === Series::template_id( 'docs' ) );
+
+/* ---- Demo content data (P225) ---- */
+$demo = json_decode( file_get_contents( DOCUKNOW_DIR . 'templates/demo/orbit-crm.json' ), true );
+check( 'demo data: product, 3 kbs, 8 categories, 18 docs', 'orbit-crm' === $demo['product']['slug'] && 3 === count( $demo['kbs'] ) && 8 === count( $demo['categories'] ) && 18 === count( $demo['docs'] ) );
+$kb_slugs  = array_column( $demo['kbs'], 'slug' );
+$cat_slugs = array_column( $demo['categories'], 'slug' );
+$bad_links = array_filter( $demo['docs'], static function ( $d ) use ( $kb_slugs, $cat_slugs ) { return ! in_array( $d['kb'], $kb_slugs, true ) || ! in_array( $d['category'], $cat_slugs, true ); } ); // phpcs:ignore
+check( 'demo data: every doc points to a real kb and category', ! $bad_links );
+check( 'demo data: every doc has its own content', count( array_unique( array_column( $demo['docs'], 'content' ) ) ) === count( $demo['docs'] ) );
+check( 'demo data: releases, plans, glossary and faq', 6 === count( $demo['releases'] ) && 3 === count( $demo['plans'] ) && count( $demo['glossary'] ) >= 5 && count( $demo['faq']['items'] ) >= 3 );
 
 /* ---- Stale rule (P207) ---- */
 $now = 1800000000;

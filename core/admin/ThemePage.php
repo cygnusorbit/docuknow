@@ -133,14 +133,14 @@ final class ThemePage {
 				<h2><?php echo esc_html__( 'General', 'docuknow' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="dk-pack"><?php echo esc_html__( 'Template pack', 'docuknow' ); ?></label></th>
+						<th scope="row"><label for="dk-pack"><?php echo esc_html__( 'Default series', 'docuknow' ); ?></label></th>
 						<td>
 							<select id="dk-pack" name="<?php echo esc_attr( $name ); ?>[pack]">
 								<?php foreach ( $packs as $pack ) : ?>
 									<option value="<?php echo esc_attr( $pack['id'] ); ?>" <?php selected( $settings['pack'], $pack['id'] ); ?>><?php echo esc_html( $pack['name'] ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php echo esc_html__( 'A pack sets the theme and layout of every module. Your color choices below always win.', 'docuknow' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'Used by every module that has no series of its own. Pick a series per module, its options and its colour on the Templates screen.', 'docuknow' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -150,6 +150,28 @@ final class ThemePage {
 								<option value="compact" <?php selected( $settings['density'], 'compact' ); ?>><?php echo esc_html__( 'Compact', 'docuknow' ); ?></option>
 								<option value="comfortable" <?php selected( $settings['density'], 'comfortable' ); ?>><?php echo esc_html__( 'Comfortable', 'docuknow' ); ?></option>
 							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php echo esc_html__( 'Theme typography', 'docuknow' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[theme_type]" value="0" />
+							<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
+								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[theme_type]" value="1" <?php checked( ! empty( $settings['theme_type'] ) ); ?> />
+								<span class="dk-switch-row__label"><?php echo esc_html__( 'Use the theme\'s fonts, heading styles and text colour', 'docuknow' ); ?></span>
+							</label>
+							<p class="description"><?php echo esc_html__( 'Turn off to style headings from Frontend Design.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php echo esc_html__( 'Sub-categories', 'docuknow' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[open_subcats]" value="0" />
+							<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
+								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[open_subcats]" value="1" <?php checked( ! empty( $settings['open_subcats'] ) ); ?> />
+								<span class="dk-switch-row__label"><?php echo esc_html__( 'Open sub-categories by default', 'docuknow' ); ?></span>
+							</label>
+							<p class="description"><?php echo esc_html__( 'Off: visitors open a sub-category by clicking its title. Top categories always start open.', 'docuknow' ); ?></p>
 						</td>
 					</tr>
 					<tr>
