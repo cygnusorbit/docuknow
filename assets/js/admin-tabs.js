@@ -39,6 +39,11 @@
 				tabs[ i ].removeAttribute( 'aria-current' );
 			}
 		}
+		// P272b: only the section holding the open tab stays expanded.
+		var groups = document.querySelectorAll( '.dkx-group' );
+		for ( i = 0; i < groups.length; i++ ) {
+			groups[ i ].querySelector( 'details' ).open = !! groups[ i ].querySelector( '.dkx-tab.is-active' );
+		}
 	}
 
 	function fromHash() {

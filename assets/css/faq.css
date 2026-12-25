@@ -13,3 +13,5 @@ details.dk-faq__item[open]>.dk-faq__q::after{content:"\2212"}
 .dk-faq__a>:first-child{margin-top:0}
 .dk-faq__a>:last-child{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){details.dk-faq__item>.dk-faq__q::after{transition:none}}
+
+.dk-faq-group { margin: 24px 0 10px; }

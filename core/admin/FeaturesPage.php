@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings > Features: AI-ready docs, single doc options, permalinks, search and analytics options.
+ * Settings > Module Settings: AI-ready docs, single doc options, permalinks, search and analytics options.
  * Every switch is a toggle-slide switch. Saves through the Settings API (option docuknow_features).
  *
  * @package DocuKnow
@@ -31,7 +31,7 @@ final class FeaturesPage {
 	 * Menu entry (hidden from the sidebar like the other Settings tabs).
 	 */
 	public static function menu(): void {
-		add_submenu_page( Menu::SLUG, __( 'Features', 'docuknow' ), __( 'Features', 'docuknow' ), \DocuKnow\Core\Caps::get( 'settings' ), self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( Menu::SLUG, __( 'Module Settings', 'docuknow' ), __( 'Module Settings', 'docuknow' ), \DocuKnow\Core\Caps::get( 'settings' ), self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**

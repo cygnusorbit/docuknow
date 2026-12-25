@@ -38,7 +38,7 @@ final class PricingPage {
 	 */
 	public static function menu(): void {
 		remove_submenu_page( Menu::SLUG, 'edit.php?post_type=' . Module::POST_TYPE );
-		add_submenu_page( Menu::SLUG, __( 'Pricing', 'docuknow' ), __( 'Pricing', 'docuknow' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( Menu::SLUG, __( 'Price Table', 'docuknow' ), __( 'Price Table', 'docuknow' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**
@@ -101,7 +101,7 @@ final class PricingPage {
 		if ( ! $product ) {
 			\DocuKnow\Modules\Docs\Product::render_step(
 				self::SLUG,
-				__( 'Pricing Plans', 'docuknow' ),
+				__( 'Price Table', 'docuknow' ),
 				__( 'Plans', 'docuknow' ),
 				static function ( int $id ): int {
 					return \DocuKnow\Modules\Docs\Product::count_posts( Module::POST_TYPE, $id );
@@ -126,7 +126,7 @@ final class PricingPage {
 				),
 			)
 		);
-		Ui::brand( __( 'Add New Plan', 'docuknow' ), __( 'Pricing Plans', 'docuknow' ) );
+		Ui::brand( __( 'Add New Plan', 'docuknow' ), __( 'Price Table', 'docuknow' ) );
 		echo '<div data-dkc>';
 		echo \DocuKnow\Modules\Docs\Product::crumb( (int) $product->term_id, self::SLUG, 'pricing' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
 		Ui::bar( count( $posts ), __( 'Search plans...', 'docuknow' ) );

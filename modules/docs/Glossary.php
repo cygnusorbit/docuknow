@@ -46,6 +46,21 @@ final class Glossary {
 	 * @param array|string $atts Attributes.
 	 */
 	public static function shortcode( $atts = array() ): string {
+		$picked = shortcode_atts( array( 'product' => '', 'kb' => '' ), Product::short_form( $atts ), 'docuknow_glossary' );
+		return \DocuKnow\Core\ProductTheme::apply(
+			Product::slug_id( (string) $picked['product'] ),
+			static function () use ( $atts ): string {
+				return self::term_list( $atts );
+			}
+		);
+	}
+
+	/**
+	 * The term list in whatever series is current.
+	 *
+	 * @param array|string $atts Attributes.
+	 */
+	private static function term_list( $atts ): string {
 		$atts    = shortcode_atts( array( 'product' => '', 'kb' => '' ), Product::short_form( $atts ), 'docuknow_glossary' );
 		$product = Product::slug_id( (string) $atts['product'] );
 		$posts   = get_posts(
@@ -72,7 +87,7 @@ final class Glossary {
 		\DocuKnow\Core\Assets::enqueue();
 		$scheme = (string) apply_filters( 'docuknow_scheme', 'auto' );
 		$scheme = in_array( $scheme, array( 'auto', 'light', 'dark' ), true ) ? $scheme : 'auto';
-		$html   = '<div class="dk dk-glossary" data-dk-scheme="' . esc_attr( $scheme ) . '">';
+		$html   = '<div class="dk dk-glossary' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="' . esc_attr( $scheme ) . '">';
 		if ( ! $posts ) {
 			return $html . '<p class="dk-muted">' . esc_html__( 'No terms yet.', 'docuknow' ) . '</p></div>';
 		}

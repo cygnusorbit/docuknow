@@ -39,6 +39,7 @@ if ( is_array( $docuknow_settings ) && ! empty( $docuknow_settings['delete_data'
 }
 
 delete_option( 'docuknow_settings' );
+delete_option( 'docuknow_texts' );
 delete_option( 'docuknow_version' );
 delete_option( 'docuknow_flush' );
 delete_option( 'docuknow_rewrite_v' );

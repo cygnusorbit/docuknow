@@ -29,7 +29,16 @@ final class Menu {
 		add_filter( 'submenu_file', array( self::class, 'highlight_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( ThemePage::class, 'enqueue' ) );
 		add_action( 'admin_enqueue_scripts', array( Ui::class, 'enqueue' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'flyout' ) );
 		add_filter( 'admin_body_class', array( Ui::class, 'body_class' ) );
+	}
+
+	/**
+	 * The menu shows on every admin screen, so the small flyout files load on all of them.
+	 */
+	public static function flyout(): void {
+		wp_enqueue_style( 'docuknow-admin-flyout', DOCUKNOW_URL . 'assets/css/admin-flyout.css', array(), \DocuKnow\Core\Assets::ver( 'assets/css/admin-flyout.css' ) );
+		wp_enqueue_script( 'docuknow-admin-flyout', DOCUKNOW_URL . 'assets/js/admin-flyout.js', array(), \DocuKnow\Core\Assets::ver( 'assets/js/admin-flyout.js' ), true );
 	}
 
 	/**
@@ -38,7 +47,11 @@ final class Menu {
 	 * @return string[]
 	 */
 	public static function tab_slugs(): array {
-		$slugs = array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG );
+		$slugs = array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG, TextPage::SLUG, \DocuKnow\Modules\Chatbot\Settings::SLUG );
+		// P268: these screens are Settings tabs too, for people who can open Settings.
+		if ( current_user_can( \DocuKnow\Core\Caps::get( 'settings' ) ) ) {
+			$slugs = array_merge( $slugs, array( TemplatesPage::SLUG, 'docuknow-insights', 'docuknow-analytics', 'docuknow-pro-integrations' ) );
+		}
 		// @dk-settings-tabs: add-ons add their own Settings tab pages here.
 		return array_values( array_unique( array_merge( $slugs, (array) apply_filters( 'docuknow_settings_tab_slugs', array() ) ) ) );
 	}

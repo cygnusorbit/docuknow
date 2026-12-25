@@ -144,7 +144,21 @@ final class Ui {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
 		}
 		echo '</div></header>';
+		// P268: draw the Settings tab list around the screens that moved out of the sidebar.
+		$page  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+		$moved = array(
+			TemplatesPage::SLUG  => 'templates',
+			'docuknow-insights'  => 'insights',
+			'docuknow-analytics' => 'analytics',
+		);
+		if ( isset( $moved[ $page ] ) && current_user_can( \DocuKnow\Core\Caps::get( 'settings' ) ) ) {
+			self::$in_settings = true;
+			echo '<div class="dkx-settings">' . self::nav( $moved[ $page ] ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in nav().
+		}
 	}
+
+	/** @var bool Whether open() started the Settings layout. */
+	private static $in_settings = false;
 
 	/**
 	 * Branded header used by the card-style list screens (Categories, Knowledge bases, Glossary).
@@ -187,6 +201,10 @@ final class Ui {
 	 * Close a screen.
 	 */
 	public static function close(): void {
+		if ( self::$in_settings ) {
+			self::$in_settings = false;
+			echo '</div></div>';
+		}
 		echo '</div></div>';
 	}
 
@@ -229,26 +247,78 @@ final class Ui {
 	public static function nav( string $current = 'general' ): string {
 		$base = admin_url( 'admin.php?page=' . Menu::THEME );
 		$tabs = array(
+			'setup'   => array( __( 'Quick Setup', 'docuknow' ), admin_url( 'admin.php?page=' . Wizard::SLUG ), false ),
 			'general' => array( __( 'General', 'docuknow' ), $base . '#general', true ),
 			'design'  => array( __( 'Frontend Design', 'docuknow' ), $base . '#design', true ),
 			'backend' => array( __( 'Backend Design', 'docuknow' ), $base . '#backend', true ),
+			'templates' => array( __( 'Theme', 'docuknow' ), admin_url( 'admin.php?page=' . TemplatesPage::SLUG ), false ),
 			'help'    => array( __( 'Help cards', 'docuknow' ), $base . '#help', true ),
-			'features' => array( __( 'Features', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::SLUG ), false ),
+			'text'    => array( __( 'Titles & Text', 'docuknow' ), admin_url( 'admin.php?page=' . TextPage::SLUG ), false ),
+			'features' => array( __( 'Module Settings', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::SLUG ), false ),
+			'chatbot' => array( __( 'Chatbot', 'docuknow' ), admin_url( 'admin.php?page=' . \DocuKnow\Modules\Chatbot\Settings::SLUG ), false ),
 			'mcp'     => array( __( 'MCP', 'docuknow' ), admin_url( 'admin.php?page=' . McpPage::SLUG ), false ),
 			'tools'   => array( __( 'Import / Export', 'docuknow' ), admin_url( 'admin.php?page=' . ToolsPage::SLUG ), false ),
 			'stale'   => array( __( 'Stale documentations', 'docuknow' ), admin_url( 'admin.php?page=docuknow-stale' ), false ),
-			'setup'   => array( __( 'Quick Setup', 'docuknow' ), admin_url( 'admin.php?page=' . Wizard::SLUG ), false ),
 		);
 		if ( has_action( 'docuknow_page_docuknow-pro' ) ) {
 			$tabs['pro'] = array( __( 'Pro tools', 'docuknow' ), admin_url( 'admin.php?page=docuknow-pro' ), false );
 		}
+		// P268: Insights and Analytics come from Pro; list them only when their screens exist.
+		foreach ( array( 'insights' => __( 'Insights', 'docuknow' ), 'analytics' => __( 'Analytics', 'docuknow' ) ) as $key => $label ) {
+			if ( has_action( 'docuknow_page_docuknow-' . $key ) && current_user_can( \DocuKnow\Core\Caps::get( 'analytics' ) ) ) {
+				$tabs[ $key ] = array( $label, admin_url( 'admin.php?page=docuknow-' . $key ), false );
+			}
+		}
 		// @dk-settings-tabs: add-ons can add tabs as key => array( label, url, false ).
 		$tabs = (array) apply_filters( 'docuknow_settings_tabs', $tabs );
 		$out  = '<nav class="dkx-tabs" aria-label="' . esc_attr__( 'Settings sections', 'docuknow' ) . '">';
+		// Sections listed under a parent tab, when the parent is there.
+		$groups = array(
+			'general' => array( 'help', 'text', 'features' ),
+			'ai'      => array( 'aipro', 'ailay', 'mcp' ),
+			'templates' => array( 'design', 'backend' ),
+		);
+		$nested = array();
+		foreach ( $groups as $parent => $keys ) {
+			if ( isset( $tabs[ $parent ] ) ) {
+				$groups[ $parent ] = array_keys( array_intersect_key( array_flip( $keys ), $tabs ) );
+				$nested            = array_merge( $nested, $groups[ $parent ] );
+			} else {
+				unset( $groups[ $parent ] );
+			}
+		}
 		foreach ( $tabs as $key => $tab ) {
-			$on   = $key === $current || ( 'general' === $current && false );
-			$out .= '<a class="dkx-tab' . ( $on ? ' is-active' : '' ) . '" href="' . esc_url( $tab[1] ) . '"' . ( $tab[2] ? ' data-dkx-tab="' . esc_attr( $key ) . '"' : '' ) . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $tab[0] ) . '</a>';
+			if ( in_array( $key, $nested, true ) ) {
+				continue;
+			}
+			if ( empty( $groups[ $key ] ) ) {
+				$out .= self::nav_link( (string) $key, $tab, $current );
+				continue;
+			}
+			$sub = '';
+			foreach ( $groups[ $key ] as $child ) {
+				$sub .= self::nav_link( $child, $tabs[ $child ], $current );
+			}
+			$open = $key === $current || in_array( $current, $groups[ $key ], true );
+			/* translators: %s: name of a settings section. */
+			$label = sprintf( __( 'Show %s sections', 'docuknow' ), $tab[0] );
+			$out  .= '<div class="dkx-group">' . self::nav_link( (string) $key, $tab, $current )
+				. '<details class="dkx-group__more"' . ( $open ? ' open' : '' ) . '><summary class="dkx-group__toggle" aria-label="' . esc_attr( $label ) . '"></summary><div class="dkx-group__list">' . $sub . '</div></details></div>';
 		}
 		return $out . '</nav>';
+	}
+
+	/**
+	 * One entry of the settings tab list.
+	 *
+	 * @param string $key     Tab key.
+	 * @param array  $tab     array( label, url, in-page panel ).
+	 * @param string $current Key of the active tab.
+	 */
+	private static function nav_link( string $key, array $tab, string $current ): string {
+		$on = $key === $current;
+		return '<a class="dkx-tab' . ( $on ? ' is-active' : '' ) . '" href="' . esc_url( $tab[1] ) . '"' . ( $tab[2] ? ' data-dkx-tab="' . esc_attr( $key ) . '"' : '' ) . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $tab[0] )
+			. ( in_array( $key, array( 'ai', 'aipro', 'ailay', 'recorder', 'pro', 'insights', 'analytics', 'integrations' ), true ) ? ' <span class="dkx-pro">' . esc_html__( 'Pro', 'docuknow' ) . '</span>' : '' ) // These tabs only exist when DocuKnow Pro adds them.
+			. '</a>';
 	}
 }

@@ -38,6 +38,7 @@ final class Product {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 19 );
 		add_action( 'save_post_' . Components::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
 		add_action( 'save_post_' . Glossary::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
+		add_action( 'save_post_' . Faq::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
 		add_action( 'docuknow_product_deleted', array( self::class, 'purge' ) );
 		add_filter( 'docuknow_doc_query_args', array( self::class, 'scope_query' ) );
 		add_filter( 'get_terms_args', array( self::class, 'scope_terms' ), 10, 2 );
@@ -56,7 +57,7 @@ final class Product {
 		if ( ! taxonomy_exists( self::TAX ) ) {
 			register_taxonomy(
 				self::TAX,
-				array( Components::POST_TYPE, Glossary::POST_TYPE ),
+				array( Components::POST_TYPE, Glossary::POST_TYPE, Faq::POST_TYPE ),
 				array(
 					'labels'            => array(
 						'name'          => __( 'Products', 'docuknow' ),
@@ -74,6 +75,7 @@ final class Product {
 		}
 		register_taxonomy_for_object_type( self::TAX, Components::POST_TYPE );
 		register_taxonomy_for_object_type( self::TAX, Glossary::POST_TYPE );
+		register_taxonomy_for_object_type( self::TAX, Faq::POST_TYPE );
 	}
 
 	/**
@@ -334,7 +336,7 @@ final class Product {
 	 */
 	public static function purge( $product ): void {
 		$product = (int) $product;
-		foreach ( array( Components::POST_TYPE, Glossary::POST_TYPE, \DocuKnow\Modules\Pricing\Module::POST_TYPE ) as $type ) {
+		foreach ( array( Components::POST_TYPE, Glossary::POST_TYPE, Faq::POST_TYPE, \DocuKnow\Modules\Pricing\Module::POST_TYPE ) as $type ) {
 			$ids = get_posts(
 				array(
 					'post_type'      => $type,
@@ -514,12 +516,16 @@ final class Product {
 				'label' => __( 'Glossary', 'docuknow' ),
 				'code'  => '[docuknow_glossary="' . $slug . '"]',
 			),
+			'faq'       => array(
+				'label' => __( 'FAQs', 'docuknow' ),
+				'code'  => '[docuknow_faq="' . $slug . '"]',
+			),
 			'changelog' => array(
 				'label' => __( 'Changelog', 'docuknow' ),
 				'code'  => '[docuknow_changelog="' . $slug . '"]',
 			),
 			'pricing'   => array(
-				'label' => __( 'Pricing', 'docuknow' ),
+				'label' => __( 'Price Table', 'docuknow' ),
 				'code'  => '[docuknow_pricing="' . $slug . '"]',
 			),
 		);
@@ -607,9 +613,9 @@ final class Product {
 		foreach ( $terms as $term ) {
 			$id   = (int) $term->term_id;
 			$open = admin_url( 'admin.php?page=' . $slug . '&product=' . $id );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-image="' . esc_attr( (string) Products::image_id( $id ) ) . '" data-image-url="' . esc_url( Products::image_url( $id ) ) . '">';
+			echo '<tr data-dkc-row="' . esc_attr( (string) $id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-theme="' . esc_attr( \DocuKnow\Core\ProductTheme::get( $id ) ) . '" data-f-image="' . esc_attr( (string) Products::image_id( $id ) ) . '" data-image-url="' . esc_url( Products::image_url( $id ) ) . '">';
 			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $id ) . '" aria-label="' . esc_attr( $term->name ) . '" /></td>';
-			echo '<td>' . wp_kses_post( Products::image_thumb( $id ) ) . '<a class="dkt-title" href="' . esc_url( $open ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span></td>';
+			echo '<td>' . wp_kses_post( Products::image_thumb( $id ) ) . '<a class="dkt-title" href="' . esc_url( $open ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span>' . wp_kses_post( \DocuKnow\Core\ProductTheme::note( $id ) ) . '</td>';
 			echo '<td><details class="dkc-scs"><summary>' . esc_html__( 'Shortcodes', 'docuknow' ) . '</summary><div class="dkc-scs__rows">';
 			foreach ( self::shortcodes( $term->slug ) as $row ) {
 				echo '<div class="dkc-scs__row"><b>' . esc_html( $row['label'] ) . '</b><span class="dkc-sc"><code>' . esc_html( $row['code'] ) . '</code><button type="button" class="dk-btn dk-btn--outline dkc-sc__copy" data-dkc-copy="' . esc_attr( $row['code'] ) . '">' . esc_html__( 'Copy', 'docuknow' ) . '</button></span></div>';
@@ -623,6 +629,7 @@ final class Product {
 		echo '<p><label>' . esc_html__( 'Product name', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
 		echo '<p><label>' . esc_html__( 'Description', 'docuknow' ) . '<textarea name="desc" rows="4"></textarea></label></p>';
 		echo Products::image_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in image_field().
+		echo \DocuKnow\Core\ProductTheme::field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in field().
 		Ui::panel( (string) ob_get_clean() );
 		echo '</div>';
 		Ui::cards();

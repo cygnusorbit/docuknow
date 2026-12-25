@@ -453,7 +453,7 @@ a.dkc-icon { text-decoration: none; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card code { padding: 4px 10px; border: 1px solid var(--dk-color-border); border-radius: var(--dk-radius-sm, 4px); background: #fafbfb; font-size: 13px; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card form p { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0 0 16px; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card form p:last-child { margin-bottom: 0; }
-.docuknow_page_docuknow-pro .dkx-main .dkx-card form label:not(.dk-switch-row) { display: flex; flex: 1 1 320px; flex-direction: column; gap: 6px; max-width: 720px; color: var(--dk-color-foreground); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.docuknow_page_docuknow-pro .dkx-main .dkx-card form label:not(.dk-switch-row):not(.dkf-field) { display: flex; flex: 1 1 320px; flex-direction: column; gap: 6px; max-width: 720px; color: var(--dk-color-foreground); font-size: 13px; font-weight: 500; line-height: 1.4; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card form label br { display: none; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card input[type="text"], .docuknow_page_docuknow-pro .dkx-main .dkx-card input[type="email"], .docuknow_page_docuknow-pro .dkx-main .dkx-card input[type="url"], .docuknow_page_docuknow-pro .dkx-main .dkx-card select { box-sizing: border-box; width: 100%; max-width: none; height: 38px; min-height: 38px; margin: 0; padding: 0 12px; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card select { width: auto; min-width: 280px; max-width: 100%; }
@@ -467,7 +467,7 @@ a.dkc-icon { text-decoration: none; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card table.widefat th, .docuknow_page_docuknow-pro .dkx-main .dkx-card table.widefat td { padding: 12px 14px; vertical-align: middle; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card table.widefat td form { margin: 0; }
 .docuknow_page_docuknow-pro .dkx-main .dkx-card .notice { margin: 0 0 16px; }
-@media (max-width: 600px) { .docuknow_page_docuknow-pro .dkx-main > .dkx-card { padding: 16px; } .docuknow_page_docuknow-pro .dkx-main .dkx-card form label:not(.dk-switch-row) { flex-basis: 100%; } }
+@media (max-width: 600px) { .docuknow_page_docuknow-pro .dkx-main > .dkx-card { padding: 16px; } .docuknow_page_docuknow-pro .dkx-main .dkx-card form label:not(.dk-switch-row):not(.dkf-field) { flex-basis: 100%; } }
 
 /* Pro tools page: spacing between stacked forms, even text area width */
 .docuknow_page_docuknow-pro .dkx-main .dkx-card > form + form { margin-top: 16px; }
@@ -619,7 +619,6 @@ table.dkx-fonts.form-table td p.description { font-size: 13px; line-height: 1.6;
 .dkx-aside .dk-preview__frame { container-type: inline-size; }
 @container (max-width: 460px) {
 	.dkx-aside .dk .dk-catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.dkx-aside .dk .dk-catgrid.dk-catgrid--list { grid-template-columns: minmax(0, 1fr); }
 }
 
 .dkc-logo--img img { display: block; width: auto; height: 34px; }
@@ -632,3 +631,20 @@ table.dkx-fonts.form-table td p.description { font-size: 13px; line-height: 1.6;
 .dkc-image__prev img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--dk-color-border); }
 .dkc-image__btns { display: flex; gap: 8px; }
 .dkc-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 8px; }
+
+/* P261: settings tab group (AI). The arrow sits on the parent tab; the children are indented. */
+.dkx-group { position: relative; }
+.dkx-group > .dkx-tab { padding-right: 44px; }
+.dkx-group__toggle { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; border-radius: var(--dk-radius-md, 8px); color: var(--dk-color-muted-foreground); cursor: pointer; list-style: none; }
+.dkx-group__toggle::-webkit-details-marker { display: none; }
+.dkx-group__toggle::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--dk-motion); }
+.dkx-group__more[open] > .dkx-group__toggle::before { transform: translateY(2px) rotate(225deg); }
+.dkx-group > .dkx-tab.is-active + .dkx-group__more > .dkx-group__toggle { color: var(--dk-color-primary-foreground); }
+.dkx-group__list { display: grid; gap: 6px; margin: 6px 0 0 12px; padding-left: 8px; border-left: 2px solid var(--dk-color-border); }
+/* P266: Access rows on Pro tools. */
+.docuknow_page_docuknow-pro .dkx-main .dkx-card label.dkf-field { margin: 0; cursor: default; }
+.docuknow_page_docuknow-pro .dkx-main .dkx-card label.dkf-field:first-of-type { border-top: 0; padding-top: 0; }
+.docuknow_page_docuknow-pro .dkx-main .dkx-card label.dkf-field .dkf-field__text { flex: 1 1 0; }
+.docuknow_page_docuknow-pro .dkx-main .dkx-card label.dkf-field select { flex: 0 0 auto; }
+/* P267: Pro badge on settings tabs. */
+.dkx-pro { display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }

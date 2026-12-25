@@ -31,7 +31,7 @@ final class Module {
 		Modules::register(
 			array(
 				'id'       => 'pricing',
-				'name'     => 'Pricing',
+				'name'     => 'Price Table',
 				'api'      => DOCUKNOW_API_VERSION,
 				'min_core' => '0.1.0',
 				'init'     => array( self::class, 'init' ),
@@ -52,7 +52,7 @@ final class Module {
 					'singular_name' => __( 'Plan', 'docuknow' ),
 					'add_new_item'  => __( 'Add plan', 'docuknow' ),
 					'edit_item'     => __( 'Edit plan', 'docuknow' ),
-					'all_items'     => __( 'Pricing', 'docuknow' ),
+					'all_items'     => __( 'Price Table', 'docuknow' ),
 				),
 				'public'       => false,
 				'show_ui'      => true,

@@ -29,7 +29,7 @@
 }
 
 .dk a:hover {
-	text-decoration: underline;
+	text-decoration: none;
 }
 
 .dk :focus-visible {
@@ -921,16 +921,7 @@
 	grid-column: 1 / -1;
 }
 
-/* View switch, print button */
-.dk-viewbar {
-	display: flex;
-	justify-content: flex-end;
-	margin-top: 20px;
-}
-
-.dk-catgrid--list {
-	grid-template-columns: minmax(0, 1fr);
-}
+/* Doc bar */
 
 .dk-doc__bar {
 	display: flex;
@@ -947,7 +938,6 @@
 
 @media print {
 	.dk-hero,
-	.dk-viewbar,
 	.dk-scheme,
 	.dk-print,
 	.dk-doc__side,
@@ -1130,9 +1120,6 @@ body:not(.wp-admin) .dk {
 	--dk-fs-3xl: 1.7em;
 }
 
-/* P151 list view wins over layout templates: templates set the category grid to 3 columns with a stronger
-   selector, which left the "List view" switch with no visible effect. */
-.dk .dk-catgrid.dk-catgrid--list { grid-template-columns: minmax(0, 1fr); }
 .dk-catgrid > .dk-cat { min-width: 0; }
 
 /* P181 theme heading guard */
@@ -1516,3 +1503,35 @@ body:not(.wp-admin) .dk {
 /* Theme typography (default): text colour from the theme; headings keep the theme's own style. */
 body.dk-theme-type:not(.wp-admin) .dk.dk-doc,
 body.dk-theme-type:not(.wp-admin) .dk .dk-doc__content { color: inherit; }
+
+/* P250 room for the open/close arrow: layout header padding is more specific and was removing it.
+   Hero cards put the arrow below the count, so they are left as they are. */
+.dk:not(.dk-tpl--docs-hero-cards) .dk-catgrid .dk-cat__head.has-toggle { padding-right: 46px !important; }
+
+/* P251 Columns layout headings: the header has padding and a rule below, so 50% put the arrow too low. */
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body { overflow: visible; }
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head.has-toggle { padding-right: 28px !important; }
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head > .dk-cat__toggle { top: 12px; right: -6px; }
+
+/* P253 counter badges: digits sit slightly high in the line box, so nudge them down 0.5px and centre them. */
+.dk .dk-catgrid .dk-cat__head .dk-badge { justify-content: center; min-width: 24px; padding-top: 1px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* P256: product chooser cards keep their own spacing, not the category card's. */
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product > .dk-card__body { padding: 18px 20px 20px; }
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product .dk-cat__head { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; border: 0; background: none; }
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product .dk-cat__text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; text-align: left; }
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product .dk-cat__title { margin: 0; }
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product .dk-cat__count { max-width: 100%; height: auto; margin: 0; padding: 0; border: 0; background: none; white-space: normal; text-align: left; line-height: 1.5; }
+.dk.dk-products .dk-catgrid > .dk-cat.dk-product .dk-card__body > .dk-muted { margin: 14px 0 0; text-align: left; }
+
+/* P273: Recently updated pagination. */
+.dk .dk-recent .dk-list li[hidden] { display: none; }
+.dk .dk-recent .dk-list li.dk-first { border-top: 0; }
+.dk .dk-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; }
+.dk .dk-pager__btn { min-width: 34px; height: 34px; margin: 0; padding: 0 10px; border: 1px solid var(--dk-color-border); border-radius: var(--dk-radius-md, 8px); background: var(--dk-color-card, #fff); color: var(--dk-color-foreground); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
+.dk .dk-pager__btn:hover { border-color: var(--dk-color-primary); color: var(--dk-color-primary); }
+.dk .dk-pager__btn[aria-current="page"] { border-color: var(--dk-color-primary); background: var(--dk-color-primary); color: var(--dk-color-primary-foreground, #fff); }
+.dk .dk-pager__btn:disabled { opacity: .4; cursor: default; }
+
+/* P274 headings without an arrow are not clickable rows. */
+.dk .dk-catgrid .dk-cat__head.has-toggle.is-static { cursor: auto; }

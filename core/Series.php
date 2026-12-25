@@ -558,6 +558,22 @@ final class Series {
 	}
 
 	/**
+	 * Whether a series is being forced right now (shortcode attribute, preview or product theme).
+	 */
+	public static function previewing(): bool {
+		return array() !== self::$preview;
+	}
+
+	/**
+	 * Extra classes for the wrapper of a built-in page, so it takes the module's series.
+	 *
+	 * @param string $module Module id.
+	 */
+	public static function root_class( string $module ): string {
+		return esc_attr( ' dk-module--' . $module . ' ' . \DocuKnow\Core\Layout\Library::css_class( $module ) );
+	}
+
+	/**
 	 * CSS that shows one series' colours inside $selector (previews and the demo page).
 	 *
 	 * @param string $id       Series id.

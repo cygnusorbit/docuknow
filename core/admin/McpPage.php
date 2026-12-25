@@ -116,6 +116,9 @@ final class McpPage {
 	 * Check the route answers and the tools list works. Returns a short code.
 	 */
 	private static function self_test(): string {
+		if ( ! Mcp::state()['on'] ) {
+			return 'off';
+		}
 		$tools = count( Mcp::tools( false ) );
 		$res   = wp_remote_post( Mcp::endpoint(), array( 'timeout' => 10, 'sslverify' => false, 'body' => '{}', 'headers' => array( 'Content-Type' => 'application/json' ) ) );
 		if ( is_wp_error( $res ) ) {
@@ -145,6 +148,8 @@ final class McpPage {
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Saved.', 'docuknow' ) . '</p></div>';
 		} elseif ( 'revoked' === $m ) {
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Connection removed. Its token no longer works.', 'docuknow' ) . '</p></div>';
+		} elseif ( 'test' === $m && isset( $_GET['t'] ) && 'off' === $_GET['t'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice only.
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The MCP server is switched off. Turn on "Enable MCP server", save, then run the test again.', 'docuknow' ) . '</p></div>';
 		} elseif ( 'test' === $m ) {
 			$t    = isset( $_GET['t'] ) ? sanitize_text_field( wp_unslash( $_GET['t'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice only.
 			$good = 0 === strpos( $t, 'ok-' );
@@ -159,17 +164,17 @@ final class McpPage {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This site is not on HTTPS. Tokens would travel in clear text. Use MCP only on an HTTPS address (a local test site is fine).', 'docuknow' ) . '</p></div>';
 		}
 
-		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'MCP server', 'docuknow' ) . '</h2><p class="dkc-desc">' . esc_html__( 'Lets AI apps such as Claude and ChatGPT read your public docs through a private connection. Internal, private and password-protected docs are never shared.', 'docuknow' ) . '</p>';
+		echo '<section class="dkx-card dkx-panel dkx-card--sec"><h2>' . esc_html__( 'MCP server', 'docuknow' ) . '</h2><p class="dkc-desc">' . esc_html__( 'Lets AI apps such as Claude and ChatGPT read your public docs through a private connection. Internal, private and password-protected docs are never shared.', 'docuknow' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="save" />';
 		wp_nonce_field( self::NONCE );
 		echo Ui::switch_row( 'on', (bool) $st['on'], __( 'Enable MCP server', 'docuknow' ), __( 'Off by default. Nothing is reachable until you switch this on and make a connection.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'write', (bool) $st['write'], __( 'Allow write access', 'docuknow' ), __( 'Lets connected apps create draft docs and edit existing ones. Leave off for read-only.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<div class="dkx-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'docuknow' ) . '</button></div></form>';
+		echo '<p class="dkx-card__actions dkm-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'docuknow' ) . '</button></p></form>';
 		echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Server address', 'docuknow' ) . '</span></span><input type="text" class="dkf-input dkm-code" readonly value="' . esc_attr( Mcp::endpoint() ) . '" onclick="this.select()" /></div>';
 		echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Connection test', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Checks the address answers and lists the tools.', 'docuknow' ) . '</span></span>' . self::btn( 'test', __( 'Run test', 'docuknow' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</section>';
 
-		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'Connected apps', 'docuknow' ) . '</h2>';
+		echo '<section class="dkx-card dkx-panel dkx-card--sec"><h2>' . esc_html__( 'Connected apps', 'docuknow' ) . '</h2>';
 		if ( ! $st['clients'] ) {
 			echo '<p class="dkc-desc">' . esc_html__( 'No connections yet.', 'docuknow' ) . '</p>';
 		}
@@ -186,7 +191,7 @@ final class McpPage {
 		echo '</section>';
 
 		$ep = Mcp::endpoint();
-		echo '<section class="dkx-card dkx-panel"><h2>' . esc_html__( 'How to connect', 'docuknow' ) . '</h2>';
+		echo '<section class="dkx-card dkx-panel dkx-card--sec"><h2>' . esc_html__( 'How to connect', 'docuknow' ) . '</h2>';
 		echo '<h3>' . esc_html__( 'Claude', 'docuknow' ) . '</h3><p class="dkc-desc">' . esc_html__( 'In Claude Code, run this in a terminal (replace TOKEN):', 'docuknow' ) . '</p><pre class="dkm-pre">' . esc_html( 'claude mcp add --transport http docuknow ' . $ep . ' --header "Authorization: Bearer TOKEN"' ) . '</pre>';
 		echo '<p class="dkc-desc">' . esc_html__( 'For Claude on the web or desktop, add a custom connector with the server address above. Apps that cannot send a custom header need a connector that accepts a bearer token.', 'docuknow' ) . '</p>';
 		echo '<h3>' . esc_html__( 'ChatGPT', 'docuknow' ) . '</h3><p class="dkc-desc">' . esc_html__( 'Turn on developer mode, add a new connector, and enter the server address. Send the token as a bearer token if the app asks for authentication.', 'docuknow' ) . '</p>';

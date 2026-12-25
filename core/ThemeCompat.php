@@ -41,6 +41,9 @@ final class ThemeCompat {
 	 * @param string $title Archive title.
 	 */
 	public static function title( $title ) {
+		if ( is_post_type_archive( 'dk_release' ) ) {
+			return __( 'Changelog', 'docuknow' );
+		}
 		return is_post_type_archive( Components::POST_TYPE ) ? __( 'Documentation', 'docuknow' ) : $title;
 	}
 
@@ -64,7 +67,7 @@ final class ThemeCompat {
 					/* translators: %s: search words. */
 					$title = sprintf( __( 'Search results for: %s', 'docuknow' ), get_search_query( false ) );
 				} else {
-					$title = is_tax() ? single_term_title( '', false ) : __( 'Documentation', 'docuknow' );
+					$title = is_tax() ? single_term_title( '', false ) : ( is_post_type_archive( 'dk_release' ) ? __( 'Changelog', 'docuknow' ) : __( 'Documentation', 'docuknow' ) );
 				}
 				\WpkPageHelper::zn_get_subheader( array( 'title' => esc_html( $title ), 'show_date' => false ) );
 			}

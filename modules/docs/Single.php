@@ -43,6 +43,21 @@ final class Single {
 		if ( ! $post ) {
 			return $content;
 		}
+		return \DocuKnow\Core\ProductTheme::apply(
+			\DocuKnow\Core\ProductTheme::of_post( (int) $post->ID ),
+			static function () use ( $post, $content ): string {
+				return self::layout( $post, $content );
+			}
+		);
+	}
+
+	/**
+	 * The doc page in whatever series is current.
+	 *
+	 * @param \WP_Post $post    Doc.
+	 * @param string   $content Filtered content.
+	 */
+	private static function layout( \WP_Post $post, string $content ): string {
 		Assets::enqueue();
 		Assets::script( 'docs' );
 
@@ -56,8 +71,8 @@ final class Single {
 
 		$toc   = \DocuKnow\Core\Features::on( 'toc' ) ? self::toc( $parsed['headings'] ) : '';
 		$nav   = (bool) apply_filters( 'docuknow_doc_sidebar', true ) ? self::sidebar( $post ) : '';
-		$class = 'dk dk-doc alignwide' . ( '' !== $toc ? ' dk-doc--has-toc' : '' ) . ( '' !== $nav ? ' dk-doc--has-nav' : '' ) . ( \DocuKnow\Core\Features::on( 'toc_sticky' ) ? '' : ' dk-doc--toc-static' );
-		$html  = '<div class="' . esc_attr( $class ) . '" data-dk-scheme="' . esc_attr( self::scheme() ) . '"><div class="dk-doc__grid">';
+		$class = 'dk dk-doc alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . ( '' !== $toc ? ' dk-doc--has-toc' : '' ) . ( '' !== $nav ? ' dk-doc--has-nav' : '' ) . ( \DocuKnow\Core\Features::on( 'toc_sticky' ) ? '' : ' dk-doc--toc-static' );
+		$html  = '<div class="' . esc_attr( $class ) . '" data-dk-module="docs" data-dk-scheme="' . esc_attr( self::scheme() ) . '"><div class="dk-doc__grid">';
 		if ( '' !== $nav ) {
 			$html .= '<aside class="dk-doc__nav" aria-label="' . esc_attr__( 'Documentation', 'docuknow' ) . '">' . $nav . '</aside>';
 		}

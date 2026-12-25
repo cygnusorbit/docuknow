@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,20 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.14 =
+* New: chatbot that answers from your docs, knowledge bases and FAQs without AI (shortcode [docuknow_chatbot], Settings > Chatbot).
+* New: pick a theme per product.
+* New: FAQs are grouped by product, with a [docuknow_faq="product"] shortcode.
+* New: reword visitor-facing text under Settings > Titles & Text.
+* New: pages for Recently updated (5 per page by default).
+* New setting: underline text links on hover (off by default).
+* Changed: the visitor "List view" switch was removed.
+* Changed: tidier admin menu and Settings tabs; "Pricing" is now "Price Table" in the admin.
+* Changed: top categories without sub-categories stay open.
+* Fix: the /changelog/ page uses the DocuKnow changelog layout and title.
+* Fix: built-in pages follow the chosen series.
+* Fix: category counters, arrows, product cards and template previews.
 
 = 1.0.13 =
 * New setting: open sub-categories by default (Settings > General), off by default.

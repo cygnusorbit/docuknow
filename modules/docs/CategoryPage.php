@@ -28,6 +28,23 @@ final class CategoryPage {
 	 * @param array|string $atts Shortcode attributes.
 	 */
 	public static function render( $atts = array() ): string {
+		$slug    = is_array( $atts ) && ! empty( $atts['slug'] ) ? sanitize_title( $atts['slug'] ) : '';
+		$term    = '' !== $slug ? get_term_by( 'slug', $slug, Components::TAX_CAT ) : get_queried_object();
+		$product = $term instanceof \WP_Term ? (int) get_term_meta( $term->term_id, Product::META, true ) : 0;
+		return \DocuKnow\Core\ProductTheme::apply(
+			$product,
+			static function () use ( $atts ): string {
+				return self::build( $atts );
+			}
+		);
+	}
+
+	/**
+	 * The category page in whatever series is current.
+	 *
+	 * @param array|string $atts Attributes.
+	 */
+	private static function build( $atts ): string {
 		$atts = shortcode_atts( array( 'slug' => '' ), (array) $atts, 'docuknow_category' );
 		$term = '' !== $atts['slug'] ? get_term_by( 'slug', sanitize_title( $atts['slug'] ), Components::TAX_CAT ) : get_queried_object();
 		if ( ! $term instanceof \WP_Term || Components::TAX_CAT !== $term->taxonomy ) {
@@ -59,7 +76,7 @@ final class CategoryPage {
 		$scheme = in_array( $scheme, array( 'light', 'dark', 'auto' ), true ) ? $scheme : 'auto';
 		$count  = count( $docs );
 
-		$html  = '<div class="dk dk-doc dk-catpage alignwide' . ( '' !== $nav ? ' dk-doc--has-nav' : '' ) . '" data-dk-scheme="' . esc_attr( $scheme ) . '"><div class="dk-doc__grid">';
+		$html  = '<div class="dk dk-doc dk-catpage alignwide' . ( '' !== $nav ? ' dk-doc--has-nav' : '' ) . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="' . esc_attr( $scheme ) . '"><div class="dk-doc__grid">';
 		if ( '' !== $nav ) {
 			$html .= '<aside class="dk-doc__nav" aria-label="' . esc_attr__( 'Documentation', 'docuknow' ) . '">' . $nav . '</aside>';
 		}

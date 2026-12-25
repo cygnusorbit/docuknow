@@ -54,7 +54,7 @@ final class Dashboard {
 		echo Ui::stat( __( 'Created Documentations', 'docuknow' ), $docs['all'], 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::stat( __( 'Published Documentations', 'docuknow' ), $docs['publish'], 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::stat( __( 'Releases', 'docuknow' ), $releases['all'], 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::stat( __( 'Pricing Plans', 'docuknow' ), $plans['all'], 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::stat( __( 'Price Table Plans', 'docuknow' ), $plans['all'], 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div><div class="dkx-cols"><div class="dkx-col">';
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( 'Welcome to DocuKnow', 'docuknow' ) . '</h2><p>' . esc_html__( 'Write documentation, build a knowledge base, publish a changelog and show pricing, all with one design. Pick a look in Settings, then add your first doc.', 'docuknow' ) . '</p>';

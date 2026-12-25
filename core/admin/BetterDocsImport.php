@@ -292,7 +292,7 @@ final class BetterDocsImport {
 			return;
 		}
 		$left = count( array_diff( $all, self::done_ids() ) );
-		echo '<div class="dkx-card" id="dk-betterdocs"><h2>' . esc_html__( 'Import from BetterDocs', 'docuknow' ) . '</h2>';
+		echo '<div class="dkx-card dkx-card--sec" id="dk-betterdocs"><h2>' . esc_html__( 'Import from BetterDocs', 'docuknow' ) . '</h2>';
 		if ( 'bd_done' === $msg ) {
 			$bad = isset( $_GET['dk_bad'] ) ? absint( wp_unslash( $_GET['dk_bad'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
 			/* translators: 1: docs imported, 2: categories or knowledge bases skipped. */

@@ -35,7 +35,7 @@ final class TemplatesPage {
 	 * Menu entry under DocuKnow, after Settings.
 	 */
 	public static function menu(): void {
-		add_submenu_page( Menu::SLUG, __( 'Templates', 'docuknow' ), __( 'Templates', 'docuknow' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( Menu::SLUG, __( 'Theme', 'docuknow' ), __( 'Theme', 'docuknow' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**
@@ -48,7 +48,7 @@ final class TemplatesPage {
 			'docs'      => __( 'Documentation', 'docuknow' ),
 			'kb'        => __( 'Knowledge base', 'docuknow' ),
 			'changelog' => __( 'Changelog', 'docuknow' ),
-			'pricing'   => __( 'Pricing', 'docuknow' ),
+			'pricing'   => __( 'Price Table', 'docuknow' ),
 		);
 	}
 
@@ -159,7 +159,7 @@ final class TemplatesPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		Ui::open( __( 'Templates', 'docuknow' ) );
+		Ui::open( __( 'Theme', 'docuknow' ) );
 		echo '<div class="dkt-page">';
 		$done     = isset( $_GET['dkt_done'] ) ? sanitize_key( wp_unslash( $_GET['dkt_done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 		$messages = array(

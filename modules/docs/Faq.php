@@ -200,8 +200,42 @@ final class Faq {
 	 * @param array|string $atts Attributes.
 	 */
 	public static function shortcode( $atts ): string {
-		$a = shortcode_atts( array( 'id' => 0, 'layout' => 'accordion', 'open' => '' ), is_array( $atts ) ? $atts : array(), 'docuknow_faq' );
+		$a = shortcode_atts( array( 'id' => 0, 'product' => '', 'layout' => 'accordion', 'open' => '' ), Product::short_form( $atts ), 'docuknow_faq' );
+		if ( (int) $a['id'] < 1 && '' !== (string) $a['product'] ) {
+			return self::render_product( Product::slug_id( (string) $a['product'] ), (string) $a['layout'], '' !== (string) $a['open'] );
+		}
 		return self::render( (int) $a['id'], (string) $a['layout'], '' !== (string) $a['open'] );
+	}
+
+	/**
+	 * Every enabled group of one product, each under its name.
+	 *
+	 * @param int    $product Product ID.
+	 * @param string $layout  accordion, list or columns.
+	 * @param bool   $open    Open the first answer.
+	 */
+	public static function render_product( int $product, string $layout = 'accordion', bool $open = false ): string {
+		if ( $product < 1 ) {
+			return '';
+		}
+		$groups = get_posts(
+			array(
+				'post_type'      => self::POST_TYPE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 100,
+				'orderby'        => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
+				'no_found_rows'  => true,
+				'tax_query'      => Product::scope_tax( $product ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product, max 100 rows.
+			)
+		);
+		$out    = '';
+		foreach ( $groups as $group ) {
+			$html = self::render( (int) $group->ID, $layout, $open && '' === $out );
+			if ( '' !== $html ) {
+				$out .= ( count( $groups ) > 1 ? '<h3 class="dk-faq-group">' . esc_html( $group->post_title ) . '</h3>' : '' ) . $html;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -212,6 +246,18 @@ final class Faq {
 	 * @param bool   $open   Open the first answer.
 	 */
 	public static function render( int $id, string $layout = 'accordion', bool $open = false ): string {
+		return \DocuKnow\Core\ProductTheme::apply(
+			$id > 0 ? \DocuKnow\Core\ProductTheme::of_post( $id ) : 0,
+			static function () use ( $id, $layout, $open ): string {
+				return self::build( $id, $layout, $open );
+			}
+		);
+	}
+
+	/**
+	 * The group markup in whatever series is current.
+	 */
+	private static function build( int $id, string $layout, bool $open ): string {
 		$post = $id > 0 ? get_post( $id ) : null;
 		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
 			return '';

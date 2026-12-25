@@ -1,0 +1,23 @@
+/* DocuKnow admin menu flyout (Documentation > Categories). */
+#adminmenu .dk-has-flyout { position: relative; }
+#adminmenu .dk-has-flyout > a { padding-right: 24px; }
+#adminmenu .dk-has-flyout > a::after { content: ""; position: absolute; right: 12px; top: 50%; margin-top: -4px; border: 4px solid transparent; border-left-color: currentColor; }
+#adminmenu .dk-flyout { display: none; position: absolute; left: 100%; top: -6px; z-index: 10000; min-width: 160px; margin: 0; padding: 6px 0; background: #2c3338; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+#adminmenu .dk-has-flyout:hover > .dk-flyout, #adminmenu .dk-has-flyout:focus-within > .dk-flyout { display: block; }
+#adminmenu .dk-flyout li { margin: 0; }
+#adminmenu .dk-flyout a { white-space: nowrap; padding: 5px 16px; }
+.rtl #adminmenu .dk-flyout { left: auto; right: 100%; }
+.rtl #adminmenu .dk-has-flyout > a { padding-right: 12px; padding-left: 24px; }
+.rtl #adminmenu .dk-has-flyout > a::after { right: auto; left: 12px; border-left-color: transparent; border-right-color: currentColor; }
+/* Small screens have no hover: list it under Documentation. */
+@media screen and (max-width: 782px) {
+	#adminmenu .dk-flyout { display: block; position: static; box-shadow: none; background: transparent; padding: 0 0 0 16px; }
+	#adminmenu .dk-has-flyout > a::after { display: none; }
+}
+/* P271: lighter band behind the content modules. Translucent, so it follows the admin colour scheme. */
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-docs"]),
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-kbs"]),
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-glossary"]),
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-faqs"]),
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-changelog"]),
+#adminmenu #toplevel_page_docuknow .wp-submenu > li:has(> a[href$="page=docuknow-pricing"]) { background: rgba(255, 255, 255, .1); }

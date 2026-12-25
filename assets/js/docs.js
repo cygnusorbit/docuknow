@@ -234,27 +234,6 @@
 		} );
 	}
 
-	function initView( toggle ) {
-		var grids = document.querySelectorAll( '[data-dk-view]' );
-		var on = false;
-		try {
-			on = 'list' === window.localStorage.getItem( 'dkView' );
-		} catch ( e ) {}
-		function apply( list ) {
-			toggle.checked = list;
-			Array.prototype.forEach.call( grids, function ( g ) {
-				g.classList.toggle( 'dk-catgrid--list', list );
-			} );
-		}
-		apply( on );
-		toggle.addEventListener( 'change', function () {
-			apply( toggle.checked );
-			try {
-				window.localStorage.setItem( 'dkView', toggle.checked ? 'list' : 'grid' );
-			} catch ( e ) {}
-		} );
-	}
-
 	// Category titles open and close their section. Without this script everything stays visible.
 	function initCollapse( grid ) {
 		if ( grid.closest( '[inert]' ) ) {
@@ -265,6 +244,11 @@
 			var title = head ? head.querySelector( '.dk-cat__title' ) : null;
 			var btn;
 			if ( ! title ) {
+				return;
+			}
+			// P274: no sub-category, so no arrow and the list stays open. The class keeps the counts lined up.
+			if ( ! cat.parentElement.closest( '.dk-cat' ) && ! cat.querySelector( '.dk-cat' ) ) {
+				head.classList.add( 'has-toggle', 'is-static' );
 				return;
 			}
 			btn = document.createElement( 'button' );
@@ -291,7 +275,6 @@
 
 	ready( function () {
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-view]' ), initCollapse );
-		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-view-toggle]' ), initView );
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-print]' ), function ( b ) {
 			b.addEventListener( 'click', function () {
 				window.print();
@@ -302,4 +285,62 @@
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-copy]' ), initCopy );
 		Array.prototype.forEach.call( document.querySelectorAll( '[data-dk-feedback]' ), initFeedback );
 	} );
+}() );
+
+/* P273: pagination for the Recently updated list. Without JavaScript the whole list shows. */
+( function () {
+	'use strict';
+	function init( list ) {
+		var per = parseInt( list.getAttribute( 'data-dk-per' ), 10 );
+		var items = list.children;
+		var pages = Math.ceil( items.length / per );
+		if ( ! per || pages < 2 || list.getAttribute( 'data-dk-paged' ) ) {
+			return;
+		}
+		list.setAttribute( 'data-dk-paged', '1' );
+		var nav = document.createElement( 'nav' );
+		nav.className = 'dk-pager';
+		nav.setAttribute( 'aria-label', list.getAttribute( 'data-dk-label' ) || '' );
+		var current = 0;
+		var numbers = [];
+		function button( text, label, go ) {
+			var b = document.createElement( 'button' );
+			b.type = 'button';
+			b.className = 'dk-pager__btn';
+			b.textContent = text;
+			if ( label ) {
+				b.setAttribute( 'aria-label', label );
+			}
+			b.addEventListener( 'click', function () {
+				show( go() );
+			} );
+			nav.appendChild( b );
+			return b;
+		}
+		var prev = button( '\u2039', list.getAttribute( 'data-dk-prev' ), function () { return current - 1; } );
+		for ( var n = 0; n < pages; n++ ) {
+			numbers.push( button( String( n + 1 ), '', ( function ( page ) { return function () { return page; }; } )( n ) ) );
+		}
+		var next = button( '\u203a', list.getAttribute( 'data-dk-next' ), function () { return current + 1; } );
+		function show( page ) {
+			current = Math.max( 0, Math.min( pages - 1, page ) );
+			for ( var i = 0; i < items.length; i++ ) {
+				items[ i ].hidden = Math.floor( i / per ) !== current;
+				items[ i ].classList.toggle( 'dk-first', i === current * per );
+			}
+			list.style.counterReset = 'dkrecent ' + current * per; // Keeps numbered layouts counting on.
+			prev.disabled = 0 === current;
+			next.disabled = pages - 1 === current;
+			numbers.forEach( function ( b, i ) {
+				if ( i === current ) {
+					b.setAttribute( 'aria-current', 'page' );
+				} else {
+					b.removeAttribute( 'aria-current' );
+				}
+			} );
+		}
+		list.parentNode.appendChild( nav );
+		show( 0 );
+	}
+	Array.prototype.forEach.call( document.querySelectorAll( '.dk-recent .dk-list[data-dk-per]' ), init );
 }() );

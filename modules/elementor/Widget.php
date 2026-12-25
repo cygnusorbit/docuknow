@@ -74,7 +74,7 @@ class Widget extends \Elementor\Widget_Base {
 					'docs'      => esc_html__( 'Documentations', 'docuknow' ),
 					'kb'        => esc_html__( 'Knowledge bases', 'docuknow' ),
 					'changelog' => esc_html__( 'Changelog', 'docuknow' ),
-					'pricing'   => esc_html__( 'Pricing', 'docuknow' ),
+					'pricing'   => esc_html__( 'Price Table', 'docuknow' ),
 				),
 			)
 		);

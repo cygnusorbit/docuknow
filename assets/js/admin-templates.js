@@ -1,4 +1,32 @@
 /**
+ * Scales each live preview to the width of its card, also while the window is resized.
+ */
+( function () {
+	'use strict';
+
+	function fit( box ) {
+		var inner = box.querySelector( '.dkt-prev__in' );
+		// A hidden tab has no width yet; the observer runs again when it is shown.
+		if ( inner && box.clientWidth && inner.offsetWidth ) {
+			inner.style.setProperty( '--dkt-scale', box.clientWidth / inner.offsetWidth );
+		}
+	}
+
+	var boxes = document.querySelectorAll( '.dkt-prev' );
+	if ( ! window.ResizeObserver ) {
+		return;
+	}
+	var watcher = new window.ResizeObserver( function ( entries ) {
+		entries.forEach( function ( entry ) {
+			fit( entry.target );
+		} );
+	} );
+	Array.prototype.forEach.call( boxes, function ( box ) {
+		watcher.observe( box );
+	} );
+}() );
+
+/**
  * Templates screen: one panel per module, chosen by the URL hash. Plain ES5.
  * Without JavaScript every panel stays hidden, so the page falls back to the first one in PHP-free markup only
  * when this file runs; the tabs are real buttons.

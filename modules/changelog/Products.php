@@ -155,10 +155,10 @@ final class Products {
 					'del'    => 'docuknow_prod_delete',
 					'toggle' => 'docuknow_prod_save',
 				),
-				'fields'    => array( 'name', 'desc', 'image' ),
+				'fields'    => array( 'name', 'desc', 'image', 'theme' ),
 				'switches'  => array(),
 				'copied'    => __( 'Copied', 'docuknow' ),
-				'confirm'   => __( 'Delete the selected products and everything inside them: releases, docs, categories, knowledge bases and glossary terms?', 'docuknow' ),
+				'confirm'   => __( 'Delete the selected products and everything inside them: releases, docs, categories, knowledge bases, glossary terms and FAQ groups?', 'docuknow' ),
 				'error'     => __( 'Could not save the change.', 'docuknow' ),
 				'addTitle'  => __( 'Add Product', 'docuknow' ),
 				'editTitle' => __( 'Edit Product', 'docuknow' ),
@@ -190,9 +190,9 @@ final class Products {
 		}
 		foreach ( $terms as $term ) {
 			$stats = self::stats( (int) $term->term_id );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $term->term_id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-image="' . esc_attr( (string) self::image_id( (int) $term->term_id ) ) . '" data-image-url="' . esc_url( self::image_url( (int) $term->term_id ) ) . '">';
+			echo '<tr data-dkc-row="' . esc_attr( (string) $term->term_id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-theme="' . esc_attr( \DocuKnow\Core\ProductTheme::get( (int) $term->term_id ) ) . '" data-f-image="' . esc_attr( (string) self::image_id( (int) $term->term_id ) ) . '" data-image-url="' . esc_url( self::image_url( (int) $term->term_id ) ) . '">';
 			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $term->term_id ) . '" aria-label="' . esc_attr( $term->name ) . '" /></td>';
-			echo '<td>' . wp_kses_post( self::image_thumb( (int) $term->term_id ) ) . '<a class="dkt-title" href="' . esc_url( self::url( (int) $term->term_id ) ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span></td>';
+			echo '<td>' . wp_kses_post( self::image_thumb( (int) $term->term_id ) ) . '<a class="dkt-title" href="' . esc_url( self::url( (int) $term->term_id ) ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span>' . wp_kses_post( \DocuKnow\Core\ProductTheme::note( (int) $term->term_id ) ) . '</td>';
 			$code = '[' . self::SHORTCODE . '="' . $term->slug . '"]';
 			echo '<td><span class="dkc-sc"><code>' . esc_html( $code ) . '</code><button type="button" class="dk-btn dk-btn--outline dkc-sc__copy" data-dkc-copy="' . esc_attr( $code ) . '">' . esc_html__( 'Copy', 'docuknow' ) . '</button></span></td>';
 			echo '<td class="dkc-num">' . esc_html( (string) $stats['count'] ) . '</td>';
@@ -204,6 +204,7 @@ final class Products {
 		echo '<p><label>' . esc_html__( 'Product name', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
 		echo '<p><label>' . esc_html__( 'Description', 'docuknow' ) . '<textarea name="desc" rows="4"></textarea></label></p>';
 		echo self::image_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in image_field().
+		echo \DocuKnow\Core\ProductTheme::field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in field().
 		Ui::panel( (string) ob_get_clean() );
 		echo '</div>';
 		Ui::cards();
@@ -268,6 +269,9 @@ final class Products {
 		}
 		$term_id = (int) ( is_array( $result ) && isset( $result['term_id'] ) ? $result['term_id'] : 0 );
 		$image   = isset( $_POST['image'] ) ? absint( wp_unslash( $_POST['image'] ) ) : 0;
+		if ( $term_id && isset( $_POST['theme'] ) ) {
+			\DocuKnow\Core\ProductTheme::set( $term_id, sanitize_key( wp_unslash( $_POST['theme'] ) ) );
+		}
 		if ( $term_id ) {
 			if ( $image > 0 && wp_attachment_is_image( $image ) && current_user_can( 'edit_post', $image ) ) {
 				update_term_meta( $term_id, self::IMAGE_META, $image );

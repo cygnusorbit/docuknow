@@ -18,6 +18,8 @@ final class Plugin {
 		Assets::init();
 		License::init();
 		Settings::init();
+		TextOverrides::init();
+		Admin\TextPage::init();
 		Theme::init();
 		Series::init();
 		Modules::init();
@@ -38,6 +40,7 @@ final class Plugin {
 		BetterDocsRedirect::init();
 		ThemeCompat::init();
 		PageCache::init();
+		\DocuKnow\Modules\Chatbot\Bot::init();
 		// @dk-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		do_action( 'docuknow_loaded' );

@@ -131,23 +131,16 @@ final class Components {
 		if ( $uncategorized ) {
 			$html .= self::render_section( __( 'General', 'docuknow' ), '', $uncategorized, '', count( $uncategorized ), 0 );
 		}
-		return self::view_bar() . self::grid_open() . $html . '</div>';
+		return self::grid_open() . $html . '</div>';
 	}
 
 	/**
 	 * Opening tag of the category grid; docs.js reads the data attributes.
 	 */
 	private static function grid_open(): string {
+		Assets::script( 'docs' );
 		$subs = \DocuKnow\Core\Settings::get( 'open_subcats' ) ? ' data-dk-subs-open' : '';
 		return '<div class="dk-catgrid" data-dk-view' . $subs . '>';
-	}
-
-	/**
-	 * Switch between the box grid and a single-column list. Remembered per visitor by docs.js.
-	 */
-	private static function view_bar(): string {
-		Assets::script( 'docs' );
-		return '<div class="dk-viewbar"><label class="dk-switch-row"><span>' . esc_html__( 'List view', 'docuknow' ) . '</span><input type="checkbox" class="dk-switch" role="switch" data-dk-view-toggle /></label></div>';
 	}
 
 	/**
@@ -189,6 +182,10 @@ final class Components {
 	 */
 	public static function recent( array $props, array $ctx ): string {
 		$limit = isset( $props['limit'] ) ? max( 1, min( 50, (int) $props['limit'] ) ) : 10;
+		$per   = max( 0, (int) \DocuKnow\Core\Settings::get( 'recent_per_page' ) );
+		if ( $per > 0 ) {
+			$limit = 50; // With pagination the visitor can page through the newest 50.
+		}
 		$kb    = self::kb_of( $ctx );
 		$docs  = self::query_docs( $kb, $limit, true );
 		if ( ! $docs ) {
@@ -197,7 +194,12 @@ final class Components {
 			}
 			return self::sample_note() . '<div class="dk-cat dk-card"><div class="dk-card__body"><ul class="dk-list"><li><a href="#">' . esc_html__( 'Installing the plugin', 'docuknow' ) . '</a></li><li><a href="#">' . esc_html__( 'Your first doc', 'docuknow' ) . '</a></li></ul></div></div>';
 		}
-		$html = '<div class="dk-cat dk-card dk-recent"><div class="dk-card__body"><h3 class="dk-recent__title">' . Icons::get( 'clock' ) . esc_html__( 'Recently updated', 'docuknow' ) . '</h3><ul class="dk-list">';
+		$html = '<div class="dk-cat dk-card dk-recent"><div class="dk-card__body"><h3 class="dk-recent__title">' . Icons::get( 'clock' ) . esc_html__( 'Recently updated', 'docuknow' ) . '</h3><ul class="dk-list"';
+		if ( $per > 0 && count( $docs ) > $per ) {
+			Assets::script( 'docs' );
+			$html .= ' data-dk-per="' . esc_attr( (string) $per ) . '" data-dk-label="' . esc_attr__( 'Recently updated', 'docuknow' ) . '" data-dk-prev="' . esc_attr__( 'Previous page', 'docuknow' ) . '" data-dk-next="' . esc_attr__( 'Next page', 'docuknow' ) . '"';
+		}
+		$html .= '>';
 		foreach ( $docs as $doc ) {
 			$html .= '<li><a href="' . esc_url( (string) get_permalink( $doc ) ) . '">' . esc_html( get_the_title( $doc ) ) . '</a>';
 			$excerpt = wp_trim_words( wp_strip_all_tags( (string) get_the_excerpt( $doc ) ), 18 );
@@ -298,7 +300,7 @@ final class Components {
 			$list .= '</ul>';
 		}
 		if ( 0 === $depth ) {
-			$head = '<div class="dk-cat__head"><span class="dk-cat__icon">' . Icons::get( \DocuKnow\Core\Series::icon( 'docs' ) ) . '</span><div class="dk-cat__text"><h3 class="dk-cat__title">' . $title . '</h3><span class="dk-cat__count"><span aria-hidden="true">' . esc_html( (string) $total ) . '</span><span class="dk-sr">' . esc_html( $count ) . '</span></span></div></div>';
+			$head = '<div class="dk-cat__head"><span class="dk-cat__icon">' . Icons::get( \DocuKnow\Core\Series::icon( 'docs' ) ) . '</span><div class="dk-cat__text"><h3 class="dk-cat__title">' . $title . '</h3><span class="dk-badge dk-badge--sm dk-badge--primary dk-badge--outline"><span aria-hidden="true">' . esc_html( (string) $total ) . '</span><span class="dk-sr">' . esc_html( $count ) . '</span></span></div></div>';
 			return '<section class="dk-cat dk-card"><div class="dk-card__body">' . $head . $list . $nested . $more . '</div></section>';
 		}
 		$head = '<div class="dk-cat__head"><h4 class="dk-cat__title">' . $title . '</h4><span class="dk-badge dk-badge--sm dk-badge--primary dk-badge--outline">' . esc_html( (string) $total ) . '</span></div>';
@@ -359,6 +361,6 @@ final class Components {
 				),
 			),
 		);
-		return self::sample_note() . self::view_bar() . self::grid_open() . self::render_nodes( Hierarchy::build( $terms, $docs ), 0 ) . '</div>';
+		return self::sample_note() . self::grid_open() . self::render_nodes( Hierarchy::build( $terms, $docs ), 0 ) . '</div>';
 	}
 }

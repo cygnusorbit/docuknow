@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class PageCache {
 
-	private const OPTIONS = array( 'docuknow_series', 'docuknow_series_opts', 'docuknow_series_colors', 'docuknow_settings', 'docuknow_templates' );
+	private const OPTIONS = array( 'docuknow_series', 'docuknow_series_opts', 'docuknow_series_colors', 'docuknow_settings', 'docuknow_templates', 'docuknow_texts' );
 
 	/**
 	 * Whether a purge is already queued.
@@ -42,7 +42,7 @@ final class PageCache {
 	 * @param string $key     Meta key.
 	 */
 	public static function term_meta( $meta_id, $term_id, $key ): void {
-		if ( 'dk_order' === $key ) {
+		if ( 'dk_order' === $key || 'dk_series' === $key ) {
 			self::queue();
 		}
 	}

@@ -13,6 +13,7 @@ use DocuKnow\Core\Assets;
 use DocuKnow\Core\Icons;
 use DocuKnow\Core\Settings;
 use DocuKnow\Core\Packs;
+use DocuKnow\Core\ProductTheme;
 use DocuKnow\Core\Tokens;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,6 +28,28 @@ final class Renderer {
 	 * @param bool   $sample Show labelled sample content when the module is empty.
 	 */
 	public static function module( string $module, array $args = array(), bool $sample = false ): string {
+		return ProductTheme::apply(
+			self::product_of( $args ),
+			static function () use ( $module, $args, $sample ): string {
+				return self::build_module( $module, $args, $sample );
+			}
+		);
+	}
+
+	/**
+	 * Product being shown: the "product" argument, else the product shortcode around the output.
+	 *
+	 * @param array $args Arguments from the block or shortcode.
+	 */
+	private static function product_of( array $args ): int {
+		$id = \DocuKnow\Modules\Docs\Product::slug_id( (string) ( $args['product'] ?? '' ) );
+		return $id ? $id : \DocuKnow\Modules\Docs\Product::context( false );
+	}
+
+	/**
+	 * Build the module markup in whatever series is current.
+	 */
+	private static function build_module( string $module, array $args, bool $sample ): string {
 		$module = in_array( $module, Tokens::MODULES, true ) ? $module : 'docs';
 		$tree   = Packs::layout_for( $module );
 		$ctx    = array(
@@ -57,6 +80,18 @@ final class Renderer {
 	 * @param bool   $sample Show labelled sample content when empty.
 	 */
 	public static function component( string $name, array $args = array(), bool $sample = false ): string {
+		return ProductTheme::apply(
+			self::product_of( $args ),
+			static function () use ( $name, $args, $sample ): string {
+				return self::build_component( $name, $args, $sample );
+			}
+		);
+	}
+
+	/**
+	 * Build the component markup in whatever series is current.
+	 */
+	private static function build_component( string $name, array $args, bool $sample ): string {
 		$module = (string) strtok( $name, '.' );
 		$module = in_array( $module, Tokens::MODULES, true ) ? $module : 'docs';
 		$html   = Components::render(

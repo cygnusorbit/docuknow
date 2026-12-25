@@ -38,6 +38,9 @@ final class Archive {
 		if ( is_post_type_archive( Components::POST_TYPE ) ) {
 			return 'docs';
 		}
+		if ( is_post_type_archive( 'dk_release' ) ) {
+			return 'releases';
+		}
 		if ( is_tax( Components::TAX_CAT ) ) {
 			return 'category';
 		}
@@ -80,6 +83,8 @@ final class Archive {
 				return CategoryPage::render();
 			case 'kb':
 				return Renderer::module( 'kb' );
+			case 'releases':
+				return Renderer::module( 'changelog', array( 'limit' => 50, 'product' => '' ) );
 			default:
 				return self::docs_html();
 		}
@@ -118,7 +123,7 @@ final class Archive {
 		$title = sprintf( __( 'Search results for "%s"', 'docuknow' ), $query );
 		/* translators: %s: number of results. */
 		$count = sprintf( _n( '%s result', '%s results', $total, 'docuknow' ), number_format_i18n( $total ) );
-		$html  = '<div class="dk dk-searchpage alignwide" data-dk-scheme="auto">' . $hero
+		$html  = '<div class="dk dk-searchpage alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="auto">' . $hero
 			. '<header class="dk-searchpage__head"><h1 class="dk-searchpage__title">' . esc_html( $title ) . '</h1><span class="dk-muted">' . esc_html( $count ) . '</span></header>';
 		if ( ! have_posts() ) {
 			$base = (string) get_post_type_archive_link( Components::POST_TYPE );
@@ -205,17 +210,22 @@ final class Archive {
 		$chosen = isset( $_GET['dk_product'] ) ? sanitize_title( wp_unslash( $_GET['dk_product'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display choice.
 		foreach ( $list as $item ) {
 			if ( $item['slug'] === $chosen ) {
-				return '<div class="dk dk-products__bar alignwide" data-dk-scheme="auto"><a class="dk-btn dk-btn--sm dk-btn--outline" href="' . esc_url( $base ) . '">&larr; ' . esc_html__( 'All products', 'docuknow' ) . '</a> <strong class="dk-products__current">' . esc_html( $item['name'] ) . '</strong></div>'
+				return \DocuKnow\Core\ProductTheme::apply(
+					Product::slug_id( $chosen ),
+					static function () use ( $base, $item, $chosen ): string {
+						return '<div class="dk dk-products__bar alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="auto"><a class="dk-btn dk-btn--sm dk-btn--outline" href="' . esc_url( $base ) . '">&larr; ' . esc_html__( 'All products', 'docuknow' ) . '</a> <strong class="dk-products__current">' . esc_html( $item['name'] ) . '</strong></div>'
 					. Product::scope(
 						$chosen,
 						static function (): string {
 							return Renderer::module( 'docs' );
 						}
 					);
+					}
+				);
 			}
 		}
 		Assets::enqueue();
-		$html = '<div class="dk dk-products alignwide" data-dk-scheme="auto"><header class="dk-products__head"><h1 class="dk-products__title">' . esc_html__( 'Choose a product', 'docuknow' ) . '</h1><p class="dk-products__sub">' . esc_html__( 'Pick a product to read its documentation.', 'docuknow' ) . '</p></header><div class="dk-catgrid">';
+		$html = '<div class="dk dk-products alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="auto"><header class="dk-products__head"><h1 class="dk-products__title">' . esc_html__( 'Choose a product', 'docuknow' ) . '</h1><p class="dk-products__sub">' . esc_html__( 'Pick a product to read its documentation.', 'docuknow' ) . '</p></header><div class="dk-catgrid">';
 		foreach ( $list as $item ) {
 			/* translators: %s: number of docs. */
 			$count = sprintf( _n( '%s doc', '%s docs', $item['count'], 'docuknow' ), number_format_i18n( $item['count'] ) );

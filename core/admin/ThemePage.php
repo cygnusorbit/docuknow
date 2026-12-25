@@ -52,7 +52,7 @@ final class ThemePage {
 			__( 'Borders and focus', 'docuknow' )   => array( 'color-border', 'color-input', 'color-ring' ),
 			__( 'Changelog badges', 'docuknow' )    => array( 'color-badge-new', 'color-badge-fixed', 'color-badge-improved', 'color-badge-removed' ),
 			__( 'Tags and labels', 'docuknow' )     => array( 'color-tag-bg', 'color-tag-border', 'color-tag-fg' ),
-			__( 'Pricing', 'docuknow' )             => array( 'color-pricing-highlight' ),
+			__( 'Price Table', 'docuknow' )             => array( 'color-pricing-highlight' ),
 		);
 	}
 
@@ -164,6 +164,17 @@ final class ThemePage {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><?php echo esc_html__( 'Link underline', 'docuknow' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[link_underline]" value="0" />
+							<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
+								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[link_underline]" value="1" <?php checked( ! empty( $settings['link_underline'] ) ); ?> />
+								<span class="dk-switch-row__label"><?php echo esc_html__( 'Underline text links on hover', 'docuknow' ); ?></span>
+							</label>
+							<p class="description"><?php echo esc_html__( 'Cards and buttons are never underlined.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php echo esc_html__( 'Sub-categories', 'docuknow' ); ?></th>
 						<td>
 							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[open_subcats]" value="0" />
@@ -172,6 +183,13 @@ final class ThemePage {
 								<span class="dk-switch-row__label"><?php echo esc_html__( 'Open sub-categories by default', 'docuknow' ); ?></span>
 							</label>
 							<p class="description"><?php echo esc_html__( 'Off: visitors open a sub-category by clicking its title. Top categories always start open.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php echo esc_html__( 'Recently updated', 'docuknow' ); ?></th>
+						<td>
+							<input type="number" class="small-text" min="0" max="50" name="<?php echo esc_attr( $name ); ?>[recent_per_page]" value="<?php echo esc_attr( (string) ( $settings['recent_per_page'] ?? 5 ) ); ?>" aria-describedby="dk-recent-help" />
+							<p class="description" id="dk-recent-help"><?php echo esc_html__( 'Documentations per page in the list. 0 turns pagination off.', 'docuknow' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -357,7 +375,7 @@ final class ThemePage {
 									<option value="<?php echo esc_attr( $nc ); ?>" <?php selected( $cur_cols, $nc ); ?>><?php echo esc_html( sprintf( /* translators: %s: number of columns. */ _n( '%s column', '%s columns', (int) $nc, 'docuknow' ), $nc ) ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php echo esc_html__( 'How many category boxes sit side by side on wide screens. Tablets show at most 2 and phones show 1. The List view switch still gives visitors a single column.', 'docuknow' ); ?></p>
+							<p class="description"><?php echo esc_html__( 'How many category boxes sit side by side on wide screens. Tablets show at most 2 and phones show 1.', 'docuknow' ); ?></p>
 						</td>
 					</tr>
 				</table>
@@ -478,7 +496,7 @@ final class ThemePage {
 			'docs'      => __( 'Documentations', 'docuknow' ),
 			'kb'        => __( 'Knowledge base', 'docuknow' ),
 			'changelog' => __( 'Changelog', 'docuknow' ),
-			'pricing'   => __( 'Pricing tables', 'docuknow' ),
+			'pricing'   => __( 'Price Table', 'docuknow' ),
 		);
 		return $labels[ $module ] ?? $module;
 	}

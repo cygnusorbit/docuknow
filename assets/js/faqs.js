@@ -208,6 +208,7 @@
 			action: 'docuknow_faq_save',
 			id: form.elements.id.value,
 			name: form.elements.name.value,
+			product: form.elements.product ? form.elements.product.value : '',
 			items: JSON.stringify( items ),
 			on: form.elements.on.checked ? '1' : ''
 		} ).then( function ( res ) {

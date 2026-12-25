@@ -83,8 +83,22 @@ final class FaqPage {
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
+		$product = self::product();
+		if ( ! $product ) {
+			Product::render_step(
+				self::SLUG,
+				__( 'FAQs', 'docuknow' ),
+				__( 'FAQ groups', 'docuknow' ),
+				static function ( int $id ): int {
+					return Product::count_posts( Faq::POST_TYPE, $id );
+				}
+			);
+			return;
+		}
+		self::adopt();
 		$posts = get_posts(
 			array(
+				'tax_query'      => Product::scope_tax( $product ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.
 				'post_type'      => Faq::POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
 				'posts_per_page' => 200,
@@ -94,6 +108,7 @@ final class FaqPage {
 		);
 		Ui::brand( __( 'Add FAQ group', 'docuknow' ), __( 'FAQs', 'docuknow' ) );
 		echo '<div data-dkc>';
+		echo Product::crumb( $product, self::SLUG, 'faq' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
 		Ui::bar( count( $posts ), __( 'Search FAQ groups...', 'docuknow' ) );
 		echo '<div class="dkx-card dkt"><div class="dkt-wrap"><table class="dkt-table dkc-table"><thead><tr><th class="dkt-check"><input type="checkbox" data-dkc-all aria-label="' . esc_attr__( 'Select all', 'docuknow' ) . '" /></th><th>' . esc_html__( 'FAQ group', 'docuknow' ) . '</th><th>' . esc_html__( 'Questions', 'docuknow' ) . '</th><th>' . esc_html__( 'Shortcode', 'docuknow' ) . '</th><th>' . esc_html__( 'Enabled', 'docuknow' ) . '</th><th class="dkt-act">' . esc_html__( 'Actions', 'docuknow' ) . '</th></tr></thead><tbody data-dkc-body>';
 		if ( ! $posts ) {
@@ -117,6 +132,7 @@ final class FaqPage {
 		echo '<p class="dkc-desc">' . esc_html__( 'Paste the shortcode into any page, or use the FAQ block. Only enabled groups show on your site.', 'docuknow' ) . '</p>';
 		ob_start();
 		echo '<p><label>' . esc_html__( 'Group name', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
+		self::product_field( $product );
 		echo '<p class="dkc-desc">' . esc_html__( 'Questions and answers. Answers can use basic formatting and links.', 'docuknow' ) . '</p>';
 		echo '<div data-dkfq-items></div>';
 		echo '<p><button type="button" class="dk-btn dk-btn--outline" data-dkfq-add>' . esc_html__( 'Add question', 'docuknow' ) . '</button></p>';
@@ -125,6 +141,72 @@ final class FaqPage {
 		echo '</div>';
 		Ui::cards();
 		Ui::close();
+	}
+
+	/**
+	 * Product of this screen; a link to one group opens that group's product.
+	 */
+	private static function product(): int {
+		$group = isset( $_GET['dkfaq'] ) && ! isset( $_GET['product'] ) ? absint( wp_unslash( $_GET['dkfaq'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen switch only.
+		$own   = $group ? \DocuKnow\Core\ProductTheme::of_post( $group ) : 0;
+		return $own ? $own : Product::current();
+	}
+
+	/**
+	 * Groups saved before FAQs had products go into the oldest product, once.
+	 */
+	private static function adopt(): void {
+		if ( get_option( 'docuknow_faq_products_v' ) ) {
+			return;
+		}
+		$oldest = get_terms(
+			array(
+				'taxonomy'   => Product::TAX,
+				'hide_empty' => false,
+				'orderby'    => 'term_id',
+				'order'      => 'ASC',
+				'number'     => 1,
+				'fields'     => 'ids',
+			)
+		);
+		if ( ! is_array( $oldest ) || ! $oldest ) {
+			return;
+		}
+		update_option( 'docuknow_faq_products_v', '1', false );
+		$ids = get_posts(
+			array(
+				'post_type'      => Faq::POST_TYPE,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'posts_per_page' => 500,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $ids as $id ) {
+			if ( ! \DocuKnow\Core\ProductTheme::of_post( (int) $id ) ) {
+				wp_set_object_terms( (int) $id, array( (int) $oldest[0] ), Product::TAX );
+			}
+		}
+	}
+
+	/**
+	 * Product dropdown of the group panel.
+	 *
+	 * @param int $current Product of the screen.
+	 */
+	private static function product_field( int $current ): void {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Product::TAX,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		echo '<p><label>' . esc_html__( 'Product', 'docuknow' ) . '<select name="product">';
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			echo '<option value="' . esc_attr( (string) $term->term_id ) . '"' . selected( $current, (int) $term->term_id, false ) . '>' . esc_html( $term->name ) . '</option>';
+		}
+		echo '</select></label></p>';
 	}
 
 	/**
@@ -158,6 +240,10 @@ final class FaqPage {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
 		update_post_meta( (int) $result, Faq::META, $items );
+		$product = Product::posted();
+		if ( $product ) {
+			wp_set_object_terms( (int) $result, array( $product ), Product::TAX );
+		}
 		wp_send_json_success( array( 'id' => (int) $result ) );
 	}
 

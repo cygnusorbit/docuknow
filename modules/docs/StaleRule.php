@@ -303,6 +303,8 @@ final class StaleRule {
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
+		// P264: the field rows of the settings tabs.
+		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
 		$s    = self::get();
 		$docs = self::docs();
 		$msg  = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only message.
@@ -320,9 +322,9 @@ final class StaleRule {
 			wp_nonce_field( self::NONCE );
 			echo '<p class="dkc-desc">' . esc_html__( 'A doc is always stale when its review date has passed. You can also treat docs as stale when nobody has edited them or marked them as reviewed for a while.', 'docuknow' ) . '</p>';
 			echo \DocuKnow\Core\Admin\Ui::switch_row( 'age_on', $s['age_on'], __( 'Also stale when not updated or reviewed for', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::switch_row().
-			echo '<p><label>' . esc_html__( 'Days', 'docuknow' ) . ' <input type="number" class="small-text" name="age_days" min="7" max="1095" value="' . esc_attr( (string) $s['age_days'] ) . '" /></label> <span class="description">' . esc_html__( 'Also how far "Mark as reviewed" moves a passed review date.', 'docuknow' ) . '</span></p>';
+			echo '<label class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Days', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Also how far "Mark as reviewed" moves a passed review date.', 'docuknow' ) . '</span></span><input class="dkf-input" type="number" name="age_days" min="7" max="1095" value="' . esc_attr( (string) $s['age_days'] ) . '" /></label>';
 			echo \DocuKnow\Core\Admin\Ui::switch_row( 'remind_on', $s['remind_on'], __( 'Email a weekly reminder to each doc owner', 'docuknow' ), __( 'Docs without an owner go to the address below, or to the site admin email.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<p><label>' . esc_html__( 'Send docs without an owner to', 'docuknow' ) . '<br /><input type="email" class="regular-text" name="remind_to" value="' . esc_attr( $s['remind_to'] ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email' ) ) . '" /></label></p>';
+			echo '<label class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Send docs without an owner to', 'docuknow' ) . '</span></span><input class="dkf-input" type="email" name="remind_to" value="' . esc_attr( $s['remind_to'] ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email' ) ) . '" /></label>';
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save rule', 'docuknow' ) . '</button></p></form></section>';
 		}
 		echo '<div class="dkx-card dkt">';

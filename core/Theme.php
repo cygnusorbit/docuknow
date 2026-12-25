@@ -111,7 +111,7 @@ final class Theme {
 		if ( ! preg_match( '/^[1-4]$/', $cols ) ) {
 			return '';
 		}
-		$sel = '.dk .dk-catgrid:not(.dk-catgrid--list)';
+		$sel = '.dk .dk-catgrid';
 		$css = $sel . '{grid-template-columns:repeat(' . $cols . ',minmax(0,1fr));}';
 		if ( (int) $cols > 2 ) {
 			$css .= '@media (max-width:900px){' . $sel . '{grid-template-columns:repeat(2,minmax(0,1fr));}}';
@@ -128,6 +128,6 @@ final class Theme {
 	 * @param string $css CSS so far.
 	 */
 	public static function css( $css = '' ): string {
-		return (string) $css . Tokens::css( self::layers() ) . self::columns_css();
+		return (string) $css . Tokens::css( self::layers() ) . ProductTheme::css() . self::columns_css() . ( Settings::get( 'link_underline' ) ? '.dk a:not(.dk-btn):not(.dk-card):hover{text-decoration:underline}' : '' );
 	}
 }

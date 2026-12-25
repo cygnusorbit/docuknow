@@ -8,3 +8,78 @@
 .dkm-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dkm-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;width:min(480px,60%)}
 .dkm-pre{margin:8px 0;padding:10px 12px;overflow:auto;background:var(--dk-color-muted,#f1f5f9);border-radius:var(--dk-radius-md,8px);white-space:pre-wrap;word-break:break-all}
+/* P264: single divider between a toggle row and a field row. */
+.dkx-row + .dkf-field{border-top:0}
+/* P265: stacked field, action row and steps inside a settings panel. */
+.dkx-panel .dkf-actions{margin:16px 0 0}
+.dkf-actions + .description{margin-top:12px}
+.dkx-panel .dkf-stack{display:flex;flex-direction:column;gap:6px;margin:16px 0 0}
+.dkf-stack .dkf-input{width:100%;min-width:0;box-sizing:border-box}
+.dkx-panel ol{margin:0 0 0 1.4em;line-height:1.7}
+.dkx-panel ol li{margin:0 0 6px}
+/* P276: titled settings cards (AI Pro). */
+.dkx-main > .dkx-card--sec{padding:24px}
+.dkx-main > .dkx-card--sec > h2{margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--dk-color-border);font-size:18px;font-weight:600;line-height:1.4}
+.dkx-card--sec .dkf-input{box-sizing:border-box;height:38px;margin:0}
+.dkx-card--sec .dkf-input--sm{width:120px;min-width:0}
+.dkx-card--sec table.widefat{margin:0;border:1px solid var(--dk-color-border);border-radius:var(--dk-radius-md,8px);border-collapse:separate;border-spacing:0;overflow:hidden;box-shadow:none}
+.dkx-card--sec table.widefat th,.dkx-card--sec table.widefat td{padding:12px 14px;vertical-align:middle}
+.dkx-card--sec .dkx-card__actions{margin:16px 0 0}
+.dkx-card--sec form > .dkx-card__actions{padding-top:16px;border-top:1px solid var(--dk-color-border)}
+.dkx-card--sec > :last-child,.dkx-card--sec > form:last-child > :last-child{margin-bottom:0}
+@media (max-width:600px){.dkx-main > .dkx-card--sec{padding:16px}.dkx-card--sec .dkf-input--sm{width:100%}}
+/* P276b: same gap under the counters as between cards. */
+.docuknow_page_docuknow-ai-pro .dkx-main > .dkx-grid{margin-bottom:0}
+/* P277: stacked field and action bar in titled cards (AI Layouts). */
+.dkx-card--sec > .description{margin:0 0 16px}
+.dkx-card--sec .dkf-field--stack{flex-direction:column;align-items:stretch;gap:8px}
+.dkx-card--sec .dkf-area{box-sizing:border-box;width:100%;margin:0;padding:10px 12px;border:1px solid var(--dk-color-input,#cbd5e1);border-radius:var(--dk-radius-md,8px);background:var(--dk-color-card,#fff);color:inherit;font:inherit;resize:vertical}
+.dkx-card--sec .dkf-area:focus-visible{outline:2px solid var(--dk-color-primary,#7f3f98);outline-offset:1px}
+.dkx-card--sec > .dkx-card__actions--bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 0;padding-top:16px;border-top:1px solid var(--dk-color-border)}
+/* P278: MCP tab. */
+.docuknow_page_docuknow-mcp .dkx-card--sec > .dkc-desc{margin:0 0 12px}
+.docuknow_page_docuknow-mcp .dkx-card--sec > h2 + .dkf-field{border-top:0;padding-top:0}
+.docuknow_page_docuknow-mcp .dkx-card--sec form > .dkm-save{margin:0;padding:16px 0;border-top:0}
+.docuknow_page_docuknow-mcp .dkm-actions{justify-content:flex-end}
+.docuknow_page_docuknow-mcp .dkm-actions .dkf-input{width:220px;min-width:0}
+.docuknow_page_docuknow-mcp .dkm-actions .button,.docuknow_page_docuknow-mcp .dkf-field > .dkm-inline .button{box-sizing:border-box;min-height:38px}
+.docuknow_page_docuknow-mcp .dkf-field > .dkf-input.dkm-code{width:min(480px,60%)}
+.docuknow_page_docuknow-mcp .dkx-card--sec h3{margin:0 0 6px;font-size:14px;font-weight:600}
+.docuknow_page_docuknow-mcp .dkx-card--sec .dkc-desc + h3{margin-top:20px;padding-top:16px;border-top:1px solid var(--dk-color-border,#e2e8f0)}
+.docuknow_page_docuknow-mcp .dkx-card--sec h2 + h3{margin-top:0}
+@media (max-width:600px){.docuknow_page_docuknow-mcp .dkm-actions{justify-content:flex-start}.docuknow_page_docuknow-mcp .dkm-actions .dkf-input,.docuknow_page_docuknow-mcp .dkf-field > .dkf-input.dkm-code{width:100%}}
+/* P278b */
+.docuknow_page_docuknow-mcp .dkx-card--sec .dkm-pre{word-break:normal;overflow-wrap:break-word}
+/* P279: Import / Export tab. */
+.dkx-ie .dkc-desc{margin:14px 0 0}
+.dkx-ie form > p:last-child{margin:16px 0 0}
+.dkx-demo__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
+.dkx-demo__actions p,.dkx-demo__actions form{margin:0}
+.dkx-demo .dk-btn{box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center}
+.dkx-demo__remove{margin:20px 0 0;padding:8px 0 0;border-top:1px solid var(--dk-color-border,#e2e8f0)}
+.dkx-demo .dkx-demo__remove > .dkx-card__actions{padding-top:16px;border-top:0}
+/* P279b */
+.dkx-ie [data-ie-panel="eset"] .dkx-ierow{border-bottom:0;padding-bottom:0}
+/* P280: border around the MCP connect command. */
+.docuknow_page_docuknow-mcp .dkx-card--sec .dkm-pre{border:1px solid var(--dk-color-input,#cbd5e1)}
+/* P281: MCP Save button on the right. */
+.docuknow_page_docuknow-mcp .dkx-card--sec form > .dkm-save{display:flex;justify-content:flex-end}
+/* P282: Integrations tab, one setting per row. */
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec > .description{margin:0 0 4px}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p{margin:0;padding:12px 0;border-top:1px solid var(--dk-color-border,#e2e8f0)}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;color:var(--dk-color-foreground)}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > br{display:none}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label:not(.dk-switch-row) > input,.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > select{box-sizing:border-box;flex:0 0 auto;width:min(320px,55%);max-width:none;height:38px;margin:0;font-weight:400}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > input[type=file]{height:auto}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > br{display:none}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > .description{display:block;margin:6px 0 0}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p.dkp-switch > label{flex-direction:row-reverse}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p.dkp-switch .dk-switch-row__label{flex:1}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form > p.description{padding:12px 0}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form > p:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:16px 0 0}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec fieldset{margin:0;padding:0;border:0;min-width:0}
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec > form > .button{min-height:38px}
+.docuknow_page_docuknow-pro-integrations .dkp-jump .dk-btn{text-decoration:none}
+@media (max-width:600px){.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label:not(.dk-switch-row){flex-direction:column;align-items:stretch;gap:6px}.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label:not(.dk-switch-row) > input,.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > select{width:100%}}
+/* P282b: password fields match the other fields. */
+.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > input[type=password]{border:1px solid var(--dk-color-input,#cbd5e1);border-radius:var(--dk-radius-md,8px);padding:0 12px;box-shadow:none}

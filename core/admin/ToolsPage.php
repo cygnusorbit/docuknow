@@ -151,6 +151,7 @@ final class ToolsPage {
 			return;
 		}
 		wp_enqueue_script( 'docuknow-tools', DOCUKNOW_URL . 'assets/js/tools.js', array(), Assets::ver( 'assets/js/tools.js' ), true );
+		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), Assets::ver( 'assets/css/features.css' ) );
 	}
 
 	/**
@@ -348,7 +349,7 @@ final class ToolsPage {
 		$n    = isset( $_GET['dk_n'] ) ? absint( wp_unslash( $_GET['dk_n'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$post = admin_url( 'admin-post.php' );
 		Ui::open( __( 'Settings', 'docuknow' ) );
-		echo '<div class="dkx-settings">' . Ui::nav( 'tools' ) . '<div class="dkx-main dk-admin"><div class="dkx-card dkx-ie" data-ie-root>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
+		echo '<div class="dkx-settings">' . Ui::nav( 'tools' ) . '<div class="dkx-main dk-admin"><div class="dkx-card dkx-card--sec dkx-ie" data-ie-root>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		echo '<h2>' . esc_html__( 'Import / Export', 'docuknow' ) . '</h2>';
 		if ( 'imported' === $msg ) {
 			/* translators: %d: number of items. */
@@ -415,7 +416,7 @@ final class ToolsPage {
 	private static function demo_card( string $msg, int $n ): void {
 		$post   = admin_url( 'admin-post.php' );
 		$loaded = DemoContent::loaded();
-		echo '<div class="dkx-card dkx-demo" id="dk-demo"><h2>' . esc_html__( 'Demo content', 'docuknow' ) . '</h2>';
+		echo '<div class="dkx-card dkx-card--sec dkx-demo" id="dk-demo"><h2>' . esc_html__( 'Demo content', 'docuknow' ) . '</h2>';
 		if ( 'demo_loaded' === $msg ) {
 			/* translators: %d: number of docs. */
 			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( 'Demo loaded: %d docs, with a demo page for every series.', 'docuknow' ), $n ) ) . '</p></div>';
@@ -427,20 +428,21 @@ final class ToolsPage {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Switch on "Yes, remove the demo" first.', 'docuknow' ) . '</p></div>';
 		}
 		echo '<p class="dkc-desc">' . esc_html__( 'Orbit CRM is a complete sample product: 3 knowledge bases, 8 categories, 18 docs, 6 releases, 3 pricing plans with an FAQ, and a glossary. A demo page is made for every series you can use, so you can compare them with real content.', 'docuknow' ) . '</p>';
+		echo '<div class="dkx-demo__actions">';
 		if ( $loaded ) {
 			$index = (int) ( DemoContent::state()['pages']['page:docuknow-demo'] ?? 0 );
 			if ( $index && get_post( $index ) ) {
-				echo '<p><a class="dk-btn" href="' . esc_url( (string) get_permalink( $index ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the demo pages', 'docuknow' ) . '</a></p>';
+				echo '<p><a class="dk-btn dk-btn--outline" href="' . esc_url( (string) get_permalink( $index ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the demo pages', 'docuknow' ) . '</a></p>';
 			}
 		}
 		echo '<form method="post" action="' . esc_url( $post ) . '"><input type="hidden" name="action" value="docuknow_demo_load" />';
 		wp_nonce_field( 'docuknow_demo_load' );
-		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html( $loaded ? __( 'Update demo content', 'docuknow' ) : __( 'Load demo content', 'docuknow' ) ) . '</button></p></form>';
+		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html( $loaded ? __( 'Update demo content', 'docuknow' ) : __( 'Load demo content', 'docuknow' ) ) . '</button></p></form></div>';
 		if ( $loaded ) {
 			echo '<form method="post" action="' . esc_url( $post ) . '" class="dkx-demo__remove"><input type="hidden" name="action" value="docuknow_demo_remove" />';
 			wp_nonce_field( 'docuknow_demo_remove' );
 			echo Ui::switch_row( 'dk_demo_confirm', false, __( 'Yes, remove the demo', 'docuknow' ), __( 'Its posts and pages go to the trash; its knowledge bases, categories and product are deleted.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
-			echo '<p><button type="submit" class="dk-btn">' . esc_html__( 'Remove demo content', 'docuknow' ) . '</button></p></form>';
+			echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Remove demo content', 'docuknow' ) . '</button></p></form>';
 		}
 		echo '</div>';
 	}

@@ -49,7 +49,9 @@ final class Settings {
 			'scheme_toggle' => 0,
 			'admin_dark'   => 0,
 			'theme_type'   => 1,
+			'link_underline' => 0,
 			'open_subcats' => 0,
+			'recent_per_page' => 5,
 			'delete_data'  => 0,
 			'tokens'       => Tokens::empty_set(),
 			'module_theme' => array(),
@@ -136,7 +138,9 @@ final class Settings {
 		$out['scheme_toggle'] = empty( $raw['scheme_toggle'] ) ? 0 : 1;
 		$out['delete_data'] = empty( $raw['delete_data'] ) ? 0 : 1;
 		$out['theme_type']  = isset( $raw['theme_type'] ) ? ( empty( $raw['theme_type'] ) ? 0 : 1 ) : (int) $old['theme_type'];
+		$out['link_underline'] = isset( $raw['link_underline'] ) ? ( empty( $raw['link_underline'] ) ? 0 : 1 ) : (int) $old['link_underline'];
 		$out['open_subcats'] = isset( $raw['open_subcats'] ) ? ( empty( $raw['open_subcats'] ) ? 0 : 1 ) : (int) $old['open_subcats'];
+		$out['recent_per_page'] = isset( $raw['recent_per_page'] ) ? max( 0, min( 50, (int) $raw['recent_per_page'] ) ) : (int) $old['recent_per_page'];
 		$out['admin_dark']  = isset( $raw['admin_dark'] ) ? ( empty( $raw['admin_dark'] ) ? 0 : 1 ) : (int) $old['admin_dark'];
 
 		$result        = Tokens::sanitize_set( $raw['tokens'] ?? array(), true );

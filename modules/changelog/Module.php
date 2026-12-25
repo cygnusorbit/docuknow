@@ -333,6 +333,12 @@ final class Module {
 		\DocuKnow\Core\Assets::enqueue();
 		$scheme = (string) apply_filters( 'docuknow_scheme', 'auto' );
 		$scheme = in_array( $scheme, array( 'light', 'dark', 'auto' ), true ) ? $scheme : 'auto';
-		return '<div class="dk" data-dk-scheme="' . esc_attr( $scheme ) . '">' . self::changes_html( (int) $post->ID ) . '</div>' . $content;
+		$changes = \DocuKnow\Core\ProductTheme::apply(
+			\DocuKnow\Core\ProductTheme::of_post( (int) $post->ID ),
+			static function () use ( $post, $scheme ): string {
+				return '<div class="dk' . \DocuKnow\Core\Series::root_class( 'changelog' ) . '" data-dk-module="changelog" data-dk-scheme="' . esc_attr( $scheme ) . '">' . self::changes_html( (int) $post->ID ) . '</div>';
+			}
+		);
+		return $changes . $content;
 	}
 }
