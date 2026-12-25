@@ -1,4 +1,4 @@
-dev-reference
+dev-reference/
 .DS_Store
 __pycache__/
 .patch-backups/
@@ -7,3 +7,11 @@ node_modules/
 dist/
 _to_delete/
 Claude outputs/
+# Local files, never pushed
+*.bak
+*.bak-*
+*.log
+.env
+.env.*
+Thumbs.db
+start-site.command
