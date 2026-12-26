@@ -47,6 +47,17 @@ final class Glossary {
 	 */
 	public static function shortcode( $atts = array() ): string {
 		$picked = shortcode_atts( array( 'product' => '', 'kb' => '' ), Product::short_form( $atts ), 'docuknow_glossary' );
+		if ( '' === (string) $picked['product'] && '' === (string) $picked['kb'] ) {
+			$choice = \DocuKnow\Core\ProductPicker::gate(
+				'glossary',
+				static function ( string $slug ): string {
+					return self::term_list( array( 'product' => $slug ) );
+				}
+			);
+			if ( null !== $choice ) {
+				return $choice;
+			}
+		}
 		return \DocuKnow\Core\ProductTheme::apply(
 			Product::slug_id( (string) $picked['product'] ),
 			static function () use ( $atts ): string {

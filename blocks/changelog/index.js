@@ -17,12 +17,12 @@
 						{ title: __( 'Changelog settings', 'docuknow' ) },
 						window.dkBlockProduct ? window.dkBlockProduct( props ) : null,
 						el( wp.components.RangeControl, {
-							label: __( 'Releases to show', 'docuknow' ),
-							min: 1,
+							label: __( 'Releases to show (0 = all)', 'docuknow' ),
+							min: 0,
 							max: 50,
 							value: props.attributes.limit,
 							onChange: function ( value ) {
-								props.setAttributes( { limit: value || 1 } );
+								props.setAttributes( { limit: value || 0 } );
 							}
 						} )
 					)

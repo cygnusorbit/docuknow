@@ -46,7 +46,7 @@ final class Widget extends \WP_Widget {
 			$title = (string) apply_filters( 'widget_title', $title, $instance, $this->id_base );
 			echo wp_kses_post( ( $args['before_title'] ?? '' ) . esc_html( $title ) . ( $args['after_title'] ?? '' ) );
 		}
-		echo wp_kses( Renderer::module( 'changelog', array( 'limit' => $count ) ), Renderer::allowed_html() );
+		echo wp_kses( Renderer::module( 'changelog', array( 'limit' => $count, 'widget' => true ) ), Renderer::allowed_html() );
 		echo wp_kses_post( $args['after_widget'] ?? '' );
 	}
 

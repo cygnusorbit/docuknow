@@ -84,9 +84,9 @@ final class Archive {
 			case 'kb':
 				return Renderer::module( 'kb' );
 			case 'releases':
-				return Renderer::module( 'changelog', array( 'limit' => 50, 'product' => '' ) );
+				return Renderer::module( 'changelog', array( 'limit' => 0, 'product' => '' ) );
 			default:
-				return self::docs_html();
+				return Renderer::module( 'docs' );
 		}
 	}
 
@@ -151,94 +151,6 @@ final class Archive {
 		}
 		wp_reset_postdata();
 		return $html . '</div>';
-	}
-
-	/**
-	 * Products that have at least one published doc, as id => array( name, slug, description, count ).
-	 */
-	private static function products(): array {
-		if ( ! taxonomy_exists( Product::TAX ) ) {
-			return array();
-		}
-		$terms = get_terms(
-			array(
-				'taxonomy'   => Product::TAX,
-				'hide_empty' => false,
-			)
-		);
-		$out   = array();
-		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-			$query = new \WP_Query(
-				(array) apply_filters(
-					'docuknow_doc_query_args',
-					array(
-						'post_type'      => Components::POST_TYPE,
-						'post_status'    => 'publish',
-						'posts_per_page' => 1,
-						'orderby'        => 'modified',
-						'order'          => 'DESC',
-						'fields'         => 'ids',
-						'tax_query'      => Product::scope_tax( (int) $term->term_id ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.
-					)
-				)
-			);
-			if ( $query->found_posts > 0 ) {
-				$out[ (int) $term->term_id ] = array(
-					'name'  => $term->name,
-					'slug'  => $term->slug,
-					'desc'  => trim( (string) $term->description ),
-					'count' => (int) $query->found_posts,
-					'cats'  => count( Product::term_ids( Components::TAX_CAT, (int) $term->term_id ) ),
-					'when'  => $query->posts ? (string) get_the_modified_date( '', (int) $query->posts[0] ) : '',
-					'image' => \DocuKnow\Modules\Changelog\Products::image_id( (int) $term->term_id ),
-				);
-			}
-		}
-		return $out;
-	}
-
-	/**
-	 * Docs archive: a product picker when there are two or more products, the docs of the chosen
-	 * product (?dk_product=slug) with a link back, or just the docs when there is one product.
-	 */
-	private static function docs_html(): string {
-		$list = (bool) apply_filters( 'docuknow_archive_products', Features::on( 'archive_products' ) ) ? self::products() : array();
-		if ( count( $list ) < 2 ) {
-			return Renderer::module( 'docs' );
-		}
-		$base   = (string) get_post_type_archive_link( Components::POST_TYPE );
-		$chosen = isset( $_GET['dk_product'] ) ? sanitize_title( wp_unslash( $_GET['dk_product'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display choice.
-		foreach ( $list as $item ) {
-			if ( $item['slug'] === $chosen ) {
-				return \DocuKnow\Core\ProductTheme::apply(
-					Product::slug_id( $chosen ),
-					static function () use ( $base, $item, $chosen ): string {
-						return '<div class="dk dk-products__bar alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="auto"><a class="dk-btn dk-btn--sm dk-btn--outline" href="' . esc_url( $base ) . '">&larr; ' . esc_html__( 'All products', 'docuknow' ) . '</a> <strong class="dk-products__current">' . esc_html( $item['name'] ) . '</strong></div>'
-					. Product::scope(
-						$chosen,
-						static function (): string {
-							return Renderer::module( 'docs' );
-						}
-					);
-					}
-				);
-			}
-		}
-		Assets::enqueue();
-		$html = '<div class="dk dk-products alignwide' . \DocuKnow\Core\Series::root_class( 'docs' ) . '" data-dk-module="docs" data-dk-scheme="auto"><header class="dk-products__head"><h1 class="dk-products__title">' . esc_html__( 'Choose a product', 'docuknow' ) . '</h1><p class="dk-products__sub">' . esc_html__( 'Pick a product to read its documentation.', 'docuknow' ) . '</p></header><div class="dk-catgrid">';
-		foreach ( $list as $item ) {
-			/* translators: %s: number of docs. */
-			$count = sprintf( _n( '%s doc', '%s docs', $item['count'], 'docuknow' ), number_format_i18n( $item['count'] ) );
-			/* translators: %s: number of categories. */
-			$count = sprintf( _n( '%s category', '%s categories', $item['cats'], 'docuknow' ), number_format_i18n( $item['cats'] ) ) . ' · ' . $count;
-			if ( '' !== $item['when'] ) {
-				/* translators: %s: date. */
-				$count .= ' · ' . sprintf( __( 'Updated %s', 'docuknow' ), $item['when'] );
-			}
-			$html .= '<a class="dk-card dk-cat dk-product" href="' . esc_url( add_query_arg( 'dk_product', $item['slug'], $base ) ) . '">' . ( $item['image'] ? '<div class="dk-product__img">' . wp_get_attachment_image( $item['image'], 'medium_large', false, array( 'loading' => 'lazy' ) ) . '</div>' : '<div class="dk-product__img dk-product__img--empty" aria-hidden="true">' . Icons::get( 'folder' ) . '</div>' ) . '<div class="dk-card__body"><div class="dk-cat__head"><span class="dk-cat__icon">' . Icons::get( 'folder' ) . '</span><div class="dk-cat__text"><h3 class="dk-cat__title">' . esc_html( $item['name'] ) . '</h3><span class="dk-cat__count">' . esc_html( $count ) . '</span></div></div>'
-				. ( '' !== $item['desc'] ? '<p class="dk-muted">' . esc_html( $item['desc'] ) . '</p>' : '' ) . '</div></a>';
-		}
-		return $html . '</div></div>';
 	}
 
 	/**

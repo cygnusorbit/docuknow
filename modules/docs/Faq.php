@@ -204,6 +204,9 @@ final class Faq {
 		if ( (int) $a['id'] < 1 && '' !== (string) $a['product'] ) {
 			return self::render_product( Product::slug_id( (string) $a['product'] ), (string) $a['layout'], '' !== (string) $a['open'] );
 		}
+		if ( (int) $a['id'] < 1 ) {
+			return self::all( (string) $a['layout'], '' !== (string) $a['open'] );
+		}
 		return self::render( (int) $a['id'], (string) $a['layout'], '' !== (string) $a['open'] );
 	}
 
@@ -212,6 +215,23 @@ final class Faq {
 	 *
 	 * @param int    $product Product ID.
 	 * @param string $layout  accordion, list or columns.
+	 * @param bool   $open    Open the first answer.
+	 */
+	public static function all( string $layout = 'accordion', bool $open = false ): string {
+		$picked = \DocuKnow\Core\ProductPicker::gate(
+			'faq',
+			static function ( string $slug ) use ( $layout, $open ): string {
+				return self::render_product( Product::slug_id( $slug ), $layout, $open );
+			}
+		);
+		return $picked ?? self::render( 0, $layout, $open );
+	}
+
+	/**
+	 * Every FAQ group of one product.
+	 *
+	 * @param int    $product Product ID.
+	 * @param string $layout  Layout.
 	 * @param bool   $open    Open the first answer.
 	 */
 	public static function render_product( int $product, string $layout = 'accordion', bool $open = false ): string {

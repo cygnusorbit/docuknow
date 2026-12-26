@@ -28,6 +28,17 @@ final class Renderer {
 	 * @param bool   $sample Show labelled sample content when the module is empty.
 	 */
 	public static function module( string $module, array $args = array(), bool $sample = false ): string {
+		if ( ! $sample && empty( $args['product'] ) && empty( $args['kb'] ) && empty( $args['widget'] ) ) {
+			$picked = \DocuKnow\Core\ProductPicker::gate(
+				$module,
+				static function ( string $slug ) use ( $module, $args ): string {
+					return self::module( $module, array( 'product' => $slug ) + $args );
+				}
+			);
+			if ( null !== $picked ) {
+				return $picked;
+			}
+		}
 		return ProductTheme::apply(
 			self::product_of( $args ),
 			static function () use ( $module, $args, $sample ): string {

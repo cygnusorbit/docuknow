@@ -8,6 +8,7 @@
 
 namespace DocuKnow\Modules\Changelog;
 
+use DocuKnow\Core\Icons;
 use DocuKnow\Core\Layout\Components as Registry;
 use DocuKnow\Core\Layout\Renderer;
 use DocuKnow\Core\Modules;
@@ -185,8 +186,8 @@ final class Module {
 	 * @param array|string $atts Attributes.
 	 */
 	public static function shortcode( $atts ): string {
-		$atts = shortcode_atts( array( 'limit' => 10, 'product' => '' ), self::short_form( $atts ), 'docuknow_changelog' );
-		return Renderer::module( 'changelog', array( 'limit' => max( 1, min( 50, (int) $atts['limit'] ) ), 'product' => sanitize_title( (string) $atts['product'] ) ) );
+		$atts = shortcode_atts( array( 'limit' => 0, 'product' => '' ), self::short_form( $atts ), 'docuknow_changelog' );
+		return Renderer::module( 'changelog', array( 'limit' => max( 0, min( 500, (int) $atts['limit'] ) ), 'product' => sanitize_title( (string) $atts['product'] ) ) );
 	}
 
 
@@ -214,7 +215,7 @@ final class Module {
 		$query = array(
 			'post_type'           => self::POST_TYPE,
 			'post_status'         => 'publish',
-			'posts_per_page'      => $limit,
+			'posts_per_page'      => $limit > 0 ? $limit : -1,
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
 			'meta_key'            => self::DATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- ordering, max 50 rows.
@@ -292,9 +293,9 @@ final class Module {
 	 * @param array $ctx   Context.
 	 */
 	public static function component( array $props, array $ctx ): string {
-		$limit = isset( $ctx['args']['limit'] ) ? (int) $ctx['args']['limit'] : ( isset( $props['limit'] ) ? (int) $props['limit'] : 10 );
+		$limit = isset( $ctx['args']['limit'] ) ? (int) $ctx['args']['limit'] : ( isset( $props['limit'] ) ? (int) $props['limit'] : 0 );
 		$product = isset( $ctx['args']['product'] ) ? (string) $ctx['args']['product'] : '';
-		$posts   = self::releases( max( 1, min( 50, $limit ) ), $product );
+		$posts   = self::releases( max( 0, min( 500, $limit ) ), $product );
 		if ( ! $posts ) {
 			if ( empty( $ctx['sample'] ) ) {
 				return '<p class="dk-muted">' . esc_html__( 'No releases yet.', 'docuknow' ) . '</p>';
@@ -307,7 +308,7 @@ final class Module {
 			$date    = (string) get_post_meta( $post->ID, self::DATE, true );
 			$date    = Review::valid_date( $date ) ? $date : (string) get_post_time( 'Y-m-d', false, $post );
 			$title   = '' !== $version ? $version : get_the_title( $post );
-			$html   .= '<article class="dk-release dk-card"><div class="dk-card__body"><div class="dk-cat__head"><h3 class="dk-cat__title"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( $title ) . '</a></h3><time class="dk-muted" datetime="' . esc_attr( $date ) . '">' . esc_html( mysql2date( get_option( 'date_format' ), $date ) ) . '</time></div>';
+			$html   .= '<article class="dk-release dk-card" id="release-' . (int) $post->ID . '"><span class="dk-release__mark" aria-hidden="true">' . Icons::get( 'clock' ) . '</span><div class="dk-card__body"><div class="dk-cat__head"><h3 class="dk-cat__title"><span class="dk-release__ver">' . esc_html( $title ) . '</span></h3><time class="dk-muted" datetime="' . esc_attr( $date ) . '">' . esc_html( mysql2date( get_option( 'date_format' ), $date ) ) . '</time></div>';
 			if ( '' !== $version && get_the_title( $post ) !== $version ) {
 				$html .= '<p class="dk-release__title">' . esc_html( get_the_title( $post ) ) . '</p>';
 			}

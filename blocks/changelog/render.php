@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $docuknow_product = isset( $attributes['product'] ) ? sanitize_title( (string) $attributes['product'] ) : '';
-$docuknow_limit   = isset( $attributes['limit'] ) ? max( 1, min( 50, (int) $attributes['limit'] ) ) : 10;
+$docuknow_limit   = isset( $attributes['limit'] ) ? max( 0, min( 500, (int) $attributes['limit'] ) ) : 0;
 
 echo wp_kses(
 	\DocuKnow\Modules\Docs\Product::scope(

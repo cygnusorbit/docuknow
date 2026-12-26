@@ -1176,6 +1176,7 @@ body:not(.wp-admin) .dk {
 .dk .dk-faq__q { font-size: 1rem; line-height: 1.4; }
 .dk .dk-plan__name, .dk .dk-plan__title { font-size: var(--dk-fs-lg); line-height: 1.3; }
 .dk .dk-products__title { font-size: 28px; line-height: 1.25; }
+.dk .dk-products h2.dk-products__title { margin: 0 0 6px; padding: 0; border: 0; text-align: center; }
 .dk .dk-cat__title a, .dk .dk-cathead__title a { font-size: inherit; line-height: inherit; }
 
 /* P194 sidebar + doc title */
@@ -1211,7 +1212,7 @@ body:not(.wp-admin) .dk {
 :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release { position: relative; }
 :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release::before { content: ""; position: absolute; top: 20px; left: -27px; width: 12px; height: 12px; border-radius: 50%; background: var(--dk-color-card, #fff); border: 2px solid var(--dk-color-primary); box-sizing: border-box; }
 :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release:first-child::before { background: var(--dk-color-primary); }
-.dk .dk-release .dk-cat__title a { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--dk-color-badge-primary-bg); border: 1px solid var(--dk-color-badge-primary-border); color: var(--dk-color-badge-primary-fg); font-size: var(--dk-fs-sm); font-weight: var(--dk-fw-semibold); }
+.dk .dk-release .dk-cat__title a, .dk .dk-release .dk-release__ver { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--dk-color-badge-primary-bg); border: 1px solid var(--dk-color-badge-primary-border); color: var(--dk-color-badge-primary-fg); font-size: var(--dk-fs-sm); font-weight: var(--dk-fw-semibold); }
 .dk-products .dk-catgrid { align-items: stretch; }
 .dk-products .dk-product { display: flex; flex-direction: column; }
 .dk-products .dk-product .dk-card__body { flex: 1; }
@@ -1418,8 +1419,8 @@ body:not(.wp-admin) .dk {
 /* P219 Changelog: Release cards = GitHub releases look */
 .dk.dk-tpl--changelog-cards .dk-release.dk-card { border-top: 4px solid var(--dk-color-primary); border-radius: 12px; }
 .dk.dk-tpl--changelog-cards .dk-release .dk-cat__head { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0 0 10px; }
-.dk.dk-tpl--changelog-cards .dk-release .dk-cat__title a { padding: 0; border: 0; background: none; color: var(--dk-color-foreground); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-.dk.dk-tpl--changelog-cards .dk-release .dk-cat__title a::before { content: "v"; color: var(--dk-color-primary); }
+.dk.dk-tpl--changelog-cards .dk-release .dk-cat__title a, .dk.dk-tpl--changelog-cards .dk-release .dk-release__ver { padding: 0; border: 0; background: none; color: var(--dk-color-foreground); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.dk.dk-tpl--changelog-cards .dk-release .dk-cat__title a::before, .dk.dk-tpl--changelog-cards .dk-release .dk-release__ver::before { content: "v"; color: var(--dk-color-primary); }
 .dk.dk-tpl--changelog-cards .dk-release .dk-cat__head time { font-size: 13px; }
 .dk.dk-tpl--changelog-cards .dk-release .dk-release__title { padding-bottom: 10px; border-bottom: 1px solid var(--dk-color-border); font-size: 16px; }
 .dk.dk-tpl--changelog-cards .dk-changes .dk-badge { min-width: 0; border-color: transparent; }
@@ -1535,3 +1536,39 @@ body.dk-theme-type:not(.wp-admin) .dk .dk-doc__content { color: inherit; }
 
 /* P274 headings without an arrow are not clickable rows. */
 .dk .dk-catgrid .dk-cat__head.has-toggle.is-static { cursor: auto; }
+
+/* P288: full timeline, date beside the rail, one card per version. */
+.dk-release__mark { display: none; }
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release__ver, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-release__ver { padding: 0; border: 0; background: none; color: var(--dk-color-primary); font-size: var(--dk-fs-lg); }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline { display: flex; flex-direction: column; gap: 32px; padding-left: 170px; }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline::before { left: 139px; top: 12px; bottom: 12px; }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release { margin: 0; }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release::before { content: ""; top: 22px; left: -9px; width: 14px; height: 14px; border: 0; border-radius: 2px; background: var(--dk-color-card, #fff); transform: rotate(45deg); }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release:first-child::before { background: var(--dk-color-card, #fff); }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release__mark { position: absolute; top: 14px; left: -45px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--dk-color-primary); color: #fff; box-shadow: 0 0 0 4px var(--dk-color-card, #fff); }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release__mark .dk-icon { width: 16px; height: 16px; }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release .dk-cat__head time { position: absolute; top: 20px; right: calc(100% + 58px); white-space: nowrap; }
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-changes, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-changes { padding-left: 20px; list-style: disc; }
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-changes li, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-changes li { display: list-item; margin: 0 0 6px; list-style: disc; }
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-changes .dk-badge, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-changes .dk-badge { display: inline; min-width: 0; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; font-size: inherit; font-weight: 700; }
+:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-changes .dk-badge::after { content: ":"; }
+@media (max-width: 782px) {
+	:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline { padding-left: 40px; gap: 20px; }
+	:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline::before { left: 13px; }
+	:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release::before { display: none; }
+	:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release__mark { left: -40px; width: 26px; height: 26px; }
+	:is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release .dk-cat__head time { position: static; }
+}
+/* P290: grey card per version. */
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline > .dk-release, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-timeline > .dk-release { background: var(--dk-color-muted, #f7f7f7); }
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release > .dk-card__body, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-release > .dk-card__body { padding: 20px 24px; }
+/* P291: timeline starts at the left edge, dates included. */
+.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-timeline, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-timeline { margin-left: 0; margin-right: auto; }
+@media (min-width: 783px) {
+	.dk :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline) .dk-release .dk-cat__head time, :is(.dk-module--changelog:not([class*="dk-tpl--changelog-"]), .dk-tpl--changelog-timeline).dk .dk-release .dk-cat__head time { right: auto; left: -170px; }
+}
+/* P292: product name matches the release title. */
+.dk .dk-products__current, .dk.dk-products__bar .dk-products__current { font-size: 19px; font-weight: 600; line-height: 1.3; }
+
+/* P293: masonry category grid; masonry.js adds the class and each box's row span. */
+.dk .dk-catgrid[data-dk-view].is-masonry { grid-auto-rows: 1px; row-gap: 0; align-items: start; }

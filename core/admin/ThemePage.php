@@ -186,6 +186,17 @@ final class ThemePage {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><?php echo esc_html__( 'Masonry grid', 'docuknow' ); ?></th>
+						<td>
+							<input type="hidden" name="<?php echo esc_attr( $name ); ?>[docs_masonry]" value="0" />
+							<label class="dk dk-switch-row" data-dk-scheme="<?php echo esc_attr( \DocuKnow\Core\Admin\Ui::scheme() ); ?>">
+								<input type="checkbox" class="dk-switch" role="switch" name="<?php echo esc_attr( $name ); ?>[docs_masonry]" value="1" <?php checked( ! empty( $settings['docs_masonry'] ) ); ?> />
+								<span class="dk-switch-row__label"><?php echo esc_html__( 'Use a masonry layout for the documentation category boxes', 'docuknow' ); ?></span>
+							</label>
+							<p class="description"><?php echo esc_html__( 'Each box moves up to fill the space under a shorter one. The number of columns stays the same.', 'docuknow' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php echo esc_html__( 'Recently updated', 'docuknow' ); ?></th>
 						<td>
 							<input type="number" class="small-text" min="0" max="50" name="<?php echo esc_attr( $name ); ?>[recent_per_page]" value="<?php echo esc_attr( (string) ( $settings['recent_per_page'] ?? 5 ) ); ?>" aria-describedby="dk-recent-help" />

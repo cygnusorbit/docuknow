@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.14
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,20 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.18 =
+* New: Masonry grid switch for the documentation category boxes, under Settings, General.
+
+= 1.0.17 =
+* Fixed: the product name beside "All products" is the same size as the release titles.
+
+= 1.0.16 =
+* Fixed: the changelog timeline aligns to the left edge of the page.
+
+= 1.0.15 =
+* With two or more products, the documentation, knowledge base, changelog, price table, FAQ and glossary start with a product choice. Switch it off under Settings, Features.
+* Changelog: every release on one timeline, with the date beside the line and one card per version. Version numbers are no longer links.
+* The changelog block and shortcode show every release unless you set a limit.
 
 = 1.0.14 =
 * New: chatbot that answers from your docs, knowledge bases and FAQs without AI (shortcode [docuknow_chatbot], Settings > Chatbot).

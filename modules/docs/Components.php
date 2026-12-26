@@ -140,7 +140,12 @@ final class Components {
 	private static function grid_open(): string {
 		Assets::script( 'docs' );
 		$subs = \DocuKnow\Core\Settings::get( 'open_subcats' ) ? ' data-dk-subs-open' : '';
-		return '<div class="dk-catgrid" data-dk-view' . $subs . '>';
+		$masonry = '';
+		if ( \DocuKnow\Core\Settings::get( 'docs_masonry' ) ) {
+			Assets::script( 'masonry' );
+			$masonry = ' data-dk-masonry';
+		}
+		return '<div class="dk-catgrid" data-dk-view' . $subs . $masonry . '>';
 	}
 
 	/**

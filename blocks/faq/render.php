@@ -10,6 +10,8 @@
 defined( 'ABSPATH' ) || exit;
 
 echo wp_kses(
-	\DocuKnow\Modules\Docs\Faq::render( isset( $attributes['id'] ) ? (int) $attributes['id'] : 0, isset( $attributes['layout'] ) ? (string) $attributes['layout'] : 'accordion' ),
+	empty( $attributes['id'] )
+		? \DocuKnow\Modules\Docs\Faq::all( isset( $attributes['layout'] ) ? (string) $attributes['layout'] : 'accordion' )
+		: \DocuKnow\Modules\Docs\Faq::render( (int) $attributes['id'], isset( $attributes['layout'] ) ? (string) $attributes['layout'] : 'accordion' ),
 	\DocuKnow\Modules\Docs\Faq::allowed_html()
 );
