@@ -1,4 +1,4 @@
-.dkcb{box-sizing:border-box;max-width:640px;margin:1.5em 0;border:1px solid var(--dk-color-border,#d4d4d8);border-radius:var(--dk-radius-md,10px);background:var(--dk-color-card,#fff);color:var(--dk-color-foreground,inherit);overflow:hidden}
+.dkcb{box-sizing:border-box;max-width:var(--site_width,var(--wp--style--global--wide-size,1340px));margin:1.5em auto;border:1px solid var(--dk-color-border,#d4d4d8);border-radius:var(--dk-radius-md,10px);background:var(--dk-color-card,#fff);color:var(--dk-color-foreground,inherit);overflow:hidden}
 .dkcb__log{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .dkcb__log:not(:empty){padding:12px}
 .dkcb__msg{padding:8px 12px;border-radius:10px;max-width:90%;overflow-wrap:anywhere;flex:none}

@@ -74,12 +74,6 @@
 		open( 'add', null, 0 );
 	} );
 
-	var scheme = root.closest( '.dkx' );
-	document.querySelector( '[data-dkc-scheme]' ).addEventListener( 'click', function () {
-		var dark = scheme.getAttribute( 'data-dk-scheme' ) !== 'dark';
-		scheme.setAttribute( 'data-dk-scheme', dark ? 'dark' : 'light' );
-	} );
-
 	function syncApply() {
 		root.querySelector( '[data-dkc-apply]' ).disabled = ! root.querySelector( '[data-dkc-check]:checked' ) || ! root.querySelector( '[data-dkc-bulk]' ).value;
 	}

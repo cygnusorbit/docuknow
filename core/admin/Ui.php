@@ -16,15 +16,54 @@ defined( 'ABSPATH' ) || exit;
 
 final class Ui {
 
+	public const SCHEME_META = 'docuknow_admin_scheme';
+
 	/**
 	 * Scheme of the admin screens: dark only when the setting is on and the screen is a DocuKnow page.
 	 */
 	public static function scheme(): string {
-		if ( ! \DocuKnow\Core\Settings::get( 'admin_dark' ) ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || false === strpos( (string) $screen->id, 'docuknow' ) ) {
 			return 'light';
 		}
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && false !== strpos( (string) $screen->id, 'docuknow' ) ? 'dark' : 'light';
+		// The header button stores a choice per user; until then the Backend Design setting decides.
+		$own = (string) get_user_meta( get_current_user_id(), self::SCHEME_META, true );
+		if ( 'dark' === $own || 'light' === $own ) {
+			return $own;
+		}
+		return \DocuKnow\Core\Settings::get( 'admin_dark' ) ? 'dark' : 'light';
+	}
+
+	/**
+	 * Light and dark button for the screen headers.
+	 */
+	public static function scheme_button(): string {
+		return '<button type="button" class="dkc-icon dkc-icon--lg" data-dk-admin-scheme aria-pressed="' . ( 'dark' === self::scheme() ? 'true' : 'false' ) . '" aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button>';
+	}
+
+	/**
+	 * Ajax: remember the current user's light or dark choice.
+	 */
+	public static function save_scheme(): void {
+		check_ajax_referer( 'docuknow_scheme' );
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$scheme = isset( $_POST['scheme'] ) && 'dark' === sanitize_key( wp_unslash( $_POST['scheme'] ) ) ? 'dark' : 'light';
+		update_user_meta( get_current_user_id(), self::SCHEME_META, $scheme );
+		wp_send_json_success();
+	}
+
+	/**
+	 * Changing the Backend Design setting wins over the current user's earlier button choice.
+	 *
+	 * @param mixed $old Old settings.
+	 * @param mixed $new New settings.
+	 */
+	public static function scheme_setting_changed( $old, $new ): void {
+		if ( (int) ( $old['admin_dark'] ?? 0 ) !== (int) ( $new['admin_dark'] ?? 0 ) ) {
+			delete_user_meta( get_current_user_id(), self::SCHEME_META );
+		}
 	}
 
 	/**
@@ -59,9 +98,11 @@ final class Ui {
 		Assets::enqueue();
 		wp_enqueue_style( 'docuknow-admin-ui', DOCUKNOW_URL . 'assets/css/admin-ui.css', array( 'docuknow' ), Assets::ver( 'assets/css/admin-ui.css' ) );
 		wp_add_inline_style( 'docuknow-admin-ui', self::admin_css() );
-		if ( 'dark' === self::scheme() ) {
-			wp_enqueue_style( 'docuknow-admin-dark', DOCUKNOW_URL . 'assets/css/admin-dark.css', array( 'docuknow-admin-ui' ), Assets::ver( 'assets/css/admin-dark.css' ) );
-		}
+		// Always loaded (every rule is scoped to dark), so the button can switch without a reload.
+		wp_enqueue_style( 'docuknow-admin-dark', DOCUKNOW_URL . 'assets/css/admin-dark.css', array( 'docuknow-admin-ui' ), Assets::ver( 'assets/css/admin-dark.css' ) );
+		wp_enqueue_script( 'docuknow-admin-modal', DOCUKNOW_URL . 'assets/js/admin-modal.js', array(), Assets::ver( 'assets/js/admin-modal.js' ), true );
+		wp_enqueue_script( 'docuknow-admin-scheme', DOCUKNOW_URL . 'assets/js/admin-scheme.js', array(), Assets::ver( 'assets/js/admin-scheme.js' ), true );
+		wp_localize_script( 'docuknow-admin-scheme', 'dkAdminScheme', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'docuknow_scheme' ) ) );
 	}
 
 	/**
@@ -138,8 +179,8 @@ final class Ui {
 	 * @param array  $actions List of array( label, url, primary(bool), icon ).
 	 */
 	public static function open( string $title, array $actions = array() ): void {
-		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
-		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '" data-dk-scheme-fixed>';
+		echo '<header class="dkx-head"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span><span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1></div><div class="dkx-actions">' . self::scheme_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons and scheme_button() build their own markup.
 		foreach ( $actions as $action ) {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
 		}
@@ -167,8 +208,8 @@ final class Ui {
 	 * @param string $add_label Label of the primary add button.
 	 */
 	public static function brand( string $add_label, string $title = '' ): void {
-		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '">';
-		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions"><button type="button" class="dkc-icon dkc-icon--lg" data-dkc-scheme aria-label="' . esc_attr__( 'Toggle dark mode', 'docuknow' ) . '">' . Icons::get( 'sun' ) . '</button><a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '" data-dk-scheme-fixed>';
+		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions">' . self::scheme_button() . '<a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 	}
 
 	/**
@@ -254,8 +295,12 @@ final class Ui {
 			'templates' => array( __( 'Theme', 'docuknow' ), admin_url( 'admin.php?page=' . TemplatesPage::SLUG ), false ),
 			'help'    => array( __( 'Help cards', 'docuknow' ), $base . '#help', true ),
 			'text'    => array( __( 'Titles & Text', 'docuknow' ), admin_url( 'admin.php?page=' . TextPage::SLUG ), false ),
+			'docpage' => array( __( 'Doc Page', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::DOC_SLUG ), false ),
 			'features' => array( __( 'Module Settings', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::SLUG ), false ),
 			'chatbot' => array( __( 'Chatbot', 'docuknow' ), admin_url( 'admin.php?page=' . \DocuKnow\Modules\Chatbot\Settings::SLUG ), false ),
+			'chatbotset' => array( __( 'Chatbot Settings', 'docuknow' ), admin_url( 'admin.php?page=' . \DocuKnow\Modules\Chatbot\Settings::SLUG ), false ),
+			'chatbotfloat' => array( __( 'Floating Button', 'docuknow' ), admin_url( 'admin.php?page=' . \DocuKnow\Modules\Chatbot\FloatButton::SLUG ), false ),
+			'aidocs'  => array( __( 'AI-ready docs', 'docuknow' ), admin_url( 'admin.php?page=' . FeaturesPage::AI_SLUG ), false ),
 			'mcp'     => array( __( 'MCP', 'docuknow' ), admin_url( 'admin.php?page=' . McpPage::SLUG ), false ),
 			'tools'   => array( __( 'Import / Export', 'docuknow' ), admin_url( 'admin.php?page=' . ToolsPage::SLUG ), false ),
 			'stale'   => array( __( 'Stale documentations', 'docuknow' ), admin_url( 'admin.php?page=docuknow-stale' ), false ),
@@ -271,12 +316,26 @@ final class Ui {
 		}
 		// @dk-settings-tabs: add-ons can add tabs as key => array( label, url, false ).
 		$tabs = (array) apply_filters( 'docuknow_settings_tabs', $tabs );
+		// Chatbot, then Import / Export, sit near the end: just above License when Pro adds it.
+		foreach ( array( 'chatbot', 'tools' ) as $move ) {
+			if ( isset( $tabs[ $move ] ) ) {
+				$item = $tabs[ $move ];
+				unset( $tabs[ $move ] );
+				$at   = array_search( 'license', array_keys( $tabs ), true );
+				$at   = false === $at ? count( $tabs ) : (int) $at;
+				$tabs = array_slice( $tabs, 0, $at, true ) + array( $move => $item ) + array_slice( $tabs, $at, null, true );
+			}
+		}
 		$out  = '<nav class="dkx-tabs" aria-label="' . esc_attr__( 'Settings sections', 'docuknow' ) . '">';
 		// Sections listed under a parent tab, when the parent is there.
 		$groups = array(
-			'general' => array( 'help', 'text', 'features' ),
-			'ai'      => array( 'aipro', 'ailay', 'mcp' ),
-			'templates' => array( 'design', 'backend' ),
+			'general' => array( 'help', 'text', 'docpage', 'features', 'stale' ),
+			'ai'      => array( 'aidocs', 'aipro', 'ailay', 'mcp' ),
+			'templates' => array( 'design', 'backend', 'mypacks' ),
+			'analytics' => array( 'insights' ),
+			'chatbot' => array( 'chatbotset', 'chatbotfloat' ),
+			'pro' => array( 'addons', 'integrations', 'recorder' ),
+			'tools' => array( 'webimport', 'imgimport', 'mdexport' ),
 		);
 		$nested = array();
 		foreach ( $groups as $parent => $keys ) {
@@ -318,7 +377,7 @@ final class Ui {
 	private static function nav_link( string $key, array $tab, string $current ): string {
 		$on = $key === $current;
 		return '<a class="dkx-tab' . ( $on ? ' is-active' : '' ) . '" href="' . esc_url( $tab[1] ) . '"' . ( $tab[2] ? ' data-dkx-tab="' . esc_attr( $key ) . '"' : '' ) . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $tab[0] )
-			. ( in_array( $key, array( 'ai', 'aipro', 'ailay', 'recorder', 'pro', 'insights', 'analytics', 'integrations' ), true ) ? ' <span class="dkx-pro">' . esc_html__( 'Pro', 'docuknow' ) . '</span>' : '' ) // These tabs only exist when DocuKnow Pro adds them.
+			. ( in_array( $key, array( 'ai', 'aipro', 'ailay', 'recorder', 'pro', 'addons', 'webimport', 'imgimport', 'mdexport', 'mypacks', 'insights', 'analytics', 'integrations' ), true ) ? ' <span class="dkx-pro">' . esc_html__( 'Pro', 'docuknow' ) . '</span>' : '' ) // These tabs only exist when DocuKnow Pro adds them.
 			. '</a>';
 	}
 }

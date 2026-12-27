@@ -52,7 +52,8 @@
 			box.setAttribute( 'readonly', '' );
 			box.style.position = 'fixed';
 			box.style.opacity = '0';
-			document.body.appendChild( box );
+			var host = button.closest( 'dialog' ) || document.body;
+			host.appendChild( box );
 			box.select();
 			try {
 				document.execCommand( 'copy' );
@@ -60,7 +61,7 @@
 			} catch ( err ) {
 				/* Nothing more to try. */
 			}
-			document.body.removeChild( box );
+			host.removeChild( box );
 		}
 
 		if ( window.navigator.clipboard && window.navigator.clipboard.writeText ) {
@@ -114,11 +115,6 @@
 	document.querySelector( '[data-dkc-new]' ).addEventListener( 'click', function ( e ) {
 		e.preventDefault();
 		open( null );
-	} );
-
-	var scheme = root.closest( '.dkx' );
-	document.querySelector( '[data-dkc-scheme]' ).addEventListener( 'click', function () {
-		scheme.setAttribute( 'data-dk-scheme', scheme.getAttribute( 'data-dk-scheme' ) === 'dark' ? 'light' : 'dark' );
 	} );
 
 	root.addEventListener( 'change', function ( e ) {

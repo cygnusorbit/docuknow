@@ -1,0 +1,57 @@
+/* Floating chat button and slide-out panel. */
+.dk.dkfc { position: static; container-type: normal; width: auto; max-width: none; margin: 0; padding: 0; background: none; }
+.dkfc .dkfc__button { position: fixed; z-index: 99990; display: flex; align-items: center; justify-content: center; width: var(--dkfc-size, 56px); height: var(--dkfc-size, 56px); min-height: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 50%; background: var(--dkfc-bg, var(--dk-color-primary, #047857)); color: var(--dkfc-fg, var(--dk-color-primary-foreground, #fff)); box-shadow: 0 8px 24px rgba(16,24,40,.25); cursor: pointer; }
+.dkfc .dkfc__button:focus-visible { outline: 3px solid var(--dk-color-ring, #2271b1); outline-offset: 2px; }
+.dkfc.dkfc--square .dkfc__button { border-radius: calc(var(--dkfc-size, 56px) * .28); }
+.dkfc .dkfc__button svg { width: 46%; height: 46%; }
+.dkfc .dkfc__button img { width: 60%; height: 60%; object-fit: contain; }
+.dkfc--bottom-right .dkfc__button { right: var(--dkfc-x); bottom: var(--dkfc-y); }
+.dkfc--bottom-left .dkfc__button { left: var(--dkfc-x); bottom: var(--dkfc-y); }
+.dkfc--middle-right .dkfc__button { right: var(--dkfc-x); top: 50%; transform: translateY(-50%); }
+.dkfc--middle-left .dkfc__button { left: var(--dkfc-x); top: 50%; transform: translateY(-50%); }
+.dkfc--top-right .dkfc__button { right: var(--dkfc-x); top: var(--dkfc-y); }
+.dkfc--top-left .dkfc__button { left: var(--dkfc-x); top: var(--dkfc-y); }
+.admin-bar .dkfc--top-right .dkfc__button, .admin-bar .dkfc--top-left .dkfc__button { top: calc(var(--dkfc-y) + var(--wp-admin--admin-bar--height, 32px)); }
+
+.dkfc .dkfc__panel { position: fixed; z-index: 99991; top: 0; bottom: 0; display: flex; flex-direction: column; box-sizing: border-box; width: min(400px, 100vw); background: var(--dk-color-card, #fff); color: var(--dk-color-foreground, #18181b); box-shadow: 0 0 40px rgba(16,24,40,.25); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+.admin-bar .dkfc .dkfc__panel { top: var(--wp-admin--admin-bar--height, 32px); }
+.dkfc--side-right .dkfc__panel { right: 0; transform: translateX(105%); }
+.dkfc--side-left .dkfc__panel { left: 0; transform: translateX(-105%); }
+.dkfc.is-open .dkfc__panel { visibility: visible; transform: none; }
+.dkfc__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--dk-color-border, #e4e4e7); }
+.dkfc .dkfc__close { min-height: 0; margin: 0; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.dkfc__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dkfc .dkfc__body > .dkcb, .dkfc .dkfc__body > .dkai-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; width: auto; max-width: none; margin: 0; border: 0; border-radius: 0; background: transparent; }
+.dkfc .dkcb__log, .dkfc .dkai-chat__log { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+	.dkfc .dkfc__panel { transition: none; }
+}
+@media print {
+	.dk.dkfc { display: none; }
+}
+
+/* Speech bubble beside the button: in, stay, out, every 3 seconds. */
+.dkfc .dkfc__tip { position: fixed; z-index: 99989; display: flex; align-items: center; height: var(--dkfc-size, 56px); pointer-events: none; }
+.dkfc .dkfc__bubble { position: relative; box-sizing: border-box; width: max-content; max-width: min(240px, calc(100vw - var(--dkfc-x) - var(--dkfc-size, 56px) - 28px)); min-height: 0; margin: 0; padding: 9px 14px; border: 1px solid var(--dk-color-border, #e4e4e7); border-radius: 14px; background: var(--dk-color-card, #fff); color: var(--dk-color-foreground, #18181b); box-shadow: 0 6px 18px rgba(16,24,40,.18); font: inherit; font-size: 14px; line-height: 1.35; text-align: left; text-transform: none; letter-spacing: normal; cursor: pointer; pointer-events: auto; animation: dkfc-bubble 3s ease-in-out infinite; }
+.dkfc .dkfc__bubble::after { content: ""; position: absolute; top: 50%; width: 9px; height: 9px; border: solid var(--dk-color-border, #e4e4e7); border-width: 1px 1px 0 0; background: inherit; }
+.dkfc--side-right .dkfc__bubble { --dkfc-slide: 10px; }
+.dkfc--side-right .dkfc__bubble::after { right: -5.5px; transform: translateY(-50%) rotate(45deg); }
+.dkfc--side-left .dkfc__bubble { --dkfc-slide: -10px; }
+.dkfc--side-left .dkfc__bubble::after { left: -5.5px; transform: translateY(-50%) rotate(-135deg); }
+.dkfc .dkfc__bubble:hover { animation-play-state: paused; }
+.dkfc--side-right .dkfc__tip { right: calc(var(--dkfc-x) + var(--dkfc-size, 56px) + 12px); }
+.dkfc--side-left .dkfc__tip { left: calc(var(--dkfc-x) + var(--dkfc-size, 56px) + 12px); }
+.dkfc--bottom-right .dkfc__tip, .dkfc--bottom-left .dkfc__tip { bottom: var(--dkfc-y); }
+.dkfc--middle-right .dkfc__tip, .dkfc--middle-left .dkfc__tip { top: 50%; transform: translateY(-50%); }
+.dkfc--top-right .dkfc__tip, .dkfc--top-left .dkfc__tip { top: var(--dkfc-y); }
+.admin-bar .dkfc--top-right .dkfc__tip, .admin-bar .dkfc--top-left .dkfc__tip { top: calc(var(--dkfc-y) + var(--wp-admin--admin-bar--height, 32px)); }
+.dkfc.is-open .dkfc__tip { display: none; }
+@keyframes dkfc-bubble {
+	0% { opacity: 0; transform: translateX(var(--dkfc-slide, 10px)) scale(.92); visibility: hidden; }
+	15%, 80% { opacity: 1; transform: none; visibility: visible; }
+	95%, 100% { opacity: 0; transform: translateX(var(--dkfc-slide, 10px)) scale(.92); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.dkfc .dkfc__bubble { animation: none; }
+}

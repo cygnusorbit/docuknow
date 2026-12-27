@@ -12,3 +12,14 @@ body.dkx-dark #wpfooter, body.dkx-dark #wpfooter a { color: #a1a1aa; }
 .dkx[data-dk-scheme="dark"] .dk-btn--primary { color: var(--dk-color-primary-foreground); }
 .dkx[data-dk-scheme="dark"] a.dkx-cta, .dkx[data-dk-scheme="dark"] a.dkx-cta:hover { color: #1f1300; }
 .dkx[data-dk-scheme="dark"] .dkx-tab.is-active, .dkx[data-dk-scheme="dark"] .button-primary { color: var(--dk-color-primary-foreground); }
+
+/* Controls and boxes that other rules paint white. */
+body.dkx-dark .dkx .dkt-check input[type="checkbox"]:not(.dk-switch):not(:checked):not(:indeterminate),
+body.dkx-dark .dkx .dkc-table input[type="checkbox"]:not(.dk-switch):not(:checked):not(:indeterminate) { background-color: #27272a; border-color: #52525b; }
+body.dkx-dark .dkx .dkx-main input[type="file"], body.dkx-dark .dkx .dkx-main .dkx-card input[type="file"] { background: #27272a; color: #fafafa; border-color: #3f3f46; }
+body.dkx-dark .dkx input[type="file"]::file-selector-button { background: #3f3f46; color: #fafafa; border-color: #52525b; }
+body.dkx-dark .dkx .dkx-main code { background: #27272a; color: #fafafa; }
+body.dkx-dark #wpbody-content .notice, body.dkx-dark #wpbody-content .dkx .notice { background: #18181b; color: #fafafa; border-top-color: #27272a; border-right-color: #27272a; border-bottom-color: #27272a; }
+body.dkx-dark #wpbody-content .notice p { color: #fafafa; }
+body.dkx-dark .dk-toasts .dk-toast { background: #18181b; color: #fafafa; border-color: #3f3f46; }
+.dkx[data-dk-scheme="dark"] .dkt-table tbody tr:hover { background: var(--dk-color-muted); }

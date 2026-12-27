@@ -29,6 +29,7 @@ final class TemplatesPage {
 		add_action( 'admin_post_docuknow_series_apply', array( self::class, 'apply' ) );
 		add_action( 'admin_post_docuknow_series_options', array( self::class, 'save_options' ) );
 		add_action( 'admin_post_docuknow_series_colors', array( self::class, 'save_colors' ) );
+		add_action( 'admin_post_docuknow_docs_masonry', array( self::class, 'save_masonry' ) );
 	}
 
 	/**
@@ -153,6 +154,17 @@ final class TemplatesPage {
 	}
 
 	/**
+	 * Save the masonry grid switch of the documentation boxes.
+	 */
+	public static function save_masonry(): void {
+		self::guard( 'docuknow_docs_masonry' );
+		$all                 = \DocuKnow\Core\Settings::get();
+		$all['docs_masonry'] = empty( $_POST['docs_masonry'] ) ? 0 : 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard().
+		update_option( \DocuKnow\Core\Settings::OPTION, $all );
+		self::back( 'docs', 'masonry' );
+	}
+
+	/**
 	 * Draw the page.
 	 */
 	public static function render(): void {
@@ -167,6 +179,7 @@ final class TemplatesPage {
 			'all'     => __( 'Series applied to every module.', 'docuknow' ),
 			'options' => __( 'Options saved.', 'docuknow' ),
 			'colors'  => __( 'Series colours saved.', 'docuknow' ),
+			'masonry' => __( 'Masonry grid saved.', 'docuknow' ),
 		);
 		if ( isset( $messages[ $done ] ) ) {
 			echo '<div class="notice notice-success inline"><p>' . esc_html( $messages[ $done ] ) . '</p></div>';
@@ -220,7 +233,14 @@ final class TemplatesPage {
 		}
 		echo '</div>';
 		echo '<div class="dkt-side">';
-		self::options_form( $module, $current );
+		if ( 'docs' === $module ) {
+			echo '<div class="dkt-row">';
+			self::options_form( $module, $current );
+			self::masonry_form();
+			echo '</div>';
+		} else {
+			self::options_form( $module, $current );
+		}
 		self::colors_form( $module );
 		echo '</div></section>';
 	}
@@ -312,6 +332,17 @@ final class TemplatesPage {
 			echo '<p><label class="dk dk-switch-row" data-dk-scheme="' . esc_attr( Ui::scheme() ) . '"><input type="checkbox" class="dk-switch" role="switch" name="flags[' . esc_attr( $flag ) . ']" value="1"' . checked( Series::flag( $module, $flag ), true, false ) . ' /><span class="dk-switch-row__label">' . esc_html( $label ) . '</span></label></p>';
 		}
 		echo '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save options', 'docuknow' ) . '</button></form></div>';
+	}
+
+	/**
+	 * Masonry switch of the documentation category boxes. It applies to every series.
+	 */
+	private static function masonry_form(): void {
+		echo '<div class="dkt-box"><h2>' . esc_html__( 'Masonry grid', 'docuknow' ) . '</h2><p class="dk-muted">' . esc_html__( 'Each box moves up to fill the space under a shorter one. The number of columns stays the same.', 'docuknow' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_docs_masonry" />';
+		wp_nonce_field( 'docuknow_docs_masonry' );
+		echo '<p><label class="dk dk-switch-row" data-dk-scheme="' . esc_attr( Ui::scheme() ) . '"><input type="checkbox" class="dk-switch" role="switch" name="docs_masonry" value="1"' . checked( ! empty( \DocuKnow\Core\Settings::get( 'docs_masonry' ) ), true, false ) . ' /><span class="dk-switch-row__label">' . esc_html__( 'Use a masonry layout', 'docuknow' ) . '</span></label></p>';
+		echo '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow' ) . '</button></form></div>';
 	}
 
 	/**

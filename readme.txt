@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,21 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.19 =
+* New: floating chat button with a slide-out chat panel and an animated speech bubble (Chatbot, Floating Button).
+* New: the chatbot can answer from the Glossary, Changelog and Price tables. Choose what it searches. Published price plans can be quoted.
+* New: default quick questions for the chatbot.
+* New: light and dark button on every DocuKnow screen, remembered for you.
+* New: choose whether images without an alignment sit left or centred (Doc Page).
+* New: shortcodes open in a popup from a button on the product lists.
+* Changed: settings menu tidied. Doc Page, AI-ready docs, Chatbot Settings and Floating Button have their own tabs, and several screens moved under General, Theme, Pro tools, Analytics and Import / Export.
+* Changed: the Masonry grid switch is on the Theme screen.
+* Changed: Save buttons are on the right, with more room above them.
+* Changed: chatbot boxes follow the theme's content width.
+* Fixed: images in documentations follow the alignment chosen in the editor.
+* Fixed: light boxes, controls and hovered list rows in dark mode.
+* Fixed: a double line under the Search heading in Module Settings.
 
 = 1.0.18 =
 * New: Masonry grid switch for the documentation category boxes, under Settings, General.

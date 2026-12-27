@@ -211,3 +211,7 @@
 .dkt-page .dkt-grid .dkt-actions { flex-direction: column; align-items: stretch; gap: 8px; }
 .dkt-page .dkt-grid .dkt-actions form { margin: 0; }
 .dkt-page .dkt-grid .dkt-actions .dk-btn { width: 100%; height: auto; min-height: 38px; box-sizing: border-box; justify-content: center; padding: 6px 8px; white-space: normal; line-height: 1.3; font-size: 13px; }
+.dkt-page .dkt-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) {
+	.dkt-page .dkt-row { grid-template-columns: minmax(0, 1fr); }
+}

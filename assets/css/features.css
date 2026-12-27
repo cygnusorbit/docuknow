@@ -10,6 +10,7 @@
 .dkm-pre{margin:8px 0;padding:10px 12px;overflow:auto;background:var(--dk-color-muted,#f1f5f9);border-radius:var(--dk-radius-md,8px);white-space:pre-wrap;word-break:break-all}
 /* P264: single divider between a toggle row and a field row. */
 .dkx-row + .dkf-field{border-top:0}
+.dkx-card > h2 + .dkf-field{border-top:0;padding-top:0}
 /* P265: stacked field, action row and steps inside a settings panel. */
 .dkx-panel .dkf-actions{margin:16px 0 0}
 .dkf-actions + .description{margin-top:12px}
@@ -83,3 +84,67 @@
 @media (max-width:600px){.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label:not(.dk-switch-row){flex-direction:column;align-items:stretch;gap:6px}.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label:not(.dk-switch-row) > input,.docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > select{width:100%}}
 /* P282b: password fields match the other fields. */
 .docuknow_page_docuknow-pro-integrations .dkx-card--sec form p > label > input[type=password]{border:1px solid var(--dk-color-input,#cbd5e1);border-radius:var(--dk-radius-md,8px);padding:0 12px;box-shadow:none}
+/* Floating chat button settings. */
+.dkfa-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; margin-top: 8px; }
+.dkfa-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--dk-color-border); }
+.dkfa-row > :not(.dkfa-label) { grid-column: 2; min-width: 0; margin: 0; }
+.dkfa-label { grid-column: 1; margin: 0; font-weight: 600; }
+.dkfa-row > .dkfa-label { grid-row: 1; }
+.dkfa-row .dkx-row { padding: 4px 0 0; border: 0; }
+.dkfa-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dkfa-inline [hidden] { display: none; }
+.dkfa-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.dkfa-tile { position: relative; }
+.dkfa-tile input { position: absolute; margin: 0; opacity: 0; pointer-events: none; }
+.dkfa-tile > span:not(.screen-reader-text) { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1px solid var(--dk-color-input); border-radius: 10px; cursor: pointer; }
+.dkfa-tile--icon > span:not(.screen-reader-text) { width: 44px; }
+.dkfa-tile--text > span { padding: 0 14px; }
+.dkfa-tile input:checked + span { border-color: var(--dk-color-primary); box-shadow: 0 0 0 1px var(--dk-color-primary); }
+.dkfa-tile input:focus-visible + span { outline: 2px solid var(--dk-color-ring); outline-offset: 2px; }
+.dkfa-tile svg { width: 24px; height: 24px; }
+.dkfa-mark { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--dk-color-primary); }
+.dkfa-mark--square { border-radius: 5px; }
+#dkfa-size { flex: 1 1 200px; max-width: 320px; margin: 0; accent-color: var(--dk-color-primary); }
+.dkfa-out { min-width: 44px; font-variant-numeric: tabular-nums; }
+.dkfa-thumb { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--dk-color-border); border-radius: 10px; }
+.dkfa-inline input[type="color"] { width: 44px; height: 40px; margin: 0; cursor: pointer; }
+.dkfa-inline input.dkfa-hex { width: 110px; height: 40px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+#dkfa-position { min-width: 220px; justify-self: start; }
+.dkfa-margins { gap: 16px; }
+.dkfa-margins label { display: grid; gap: 4px; font-size: 12px; }
+.dkfa-margins input { width: 110px; height: 40px; }
+.dkfa-preview { position: sticky; top: 48px; display: grid; gap: 8px; margin: 16px 0 0; }
+.dkx .dkfa-cols .dk.dkfa-screen { position: relative; container-type: normal; width: auto; max-width: none; height: 360px; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--dk-color-border, #e4e4e7); border-radius: 12px; background: #eceef1 repeating-linear-gradient(to bottom, transparent 0 22px, rgba(128,128,128,.12) 22px 30px); }
+.dkx[data-dk-scheme="dark"] .dkfa-cols .dk.dkfa-screen { background-color: var(--dk-color-muted); }
+.dkfa-button { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 24px rgba(16,24,40,.25); background: var(--dk-color-primary, #047857); color: var(--dk-color-primary-foreground, #fff); }
+.dkfa-button svg { width: 46%; height: 46%; }
+.dkfa-button img { width: 60%; height: 60%; object-fit: contain; }
+.dkx-card p.dkfa-save { margin: 16px 0 0; }
+@media (max-width: 1100px) {
+	.dkfa-cols { grid-template-columns: minmax(0, 1fr); }
+	.dkfa-preview { position: static; }
+}
+@media (max-width: 640px) {
+	.dkfa-row { grid-template-columns: minmax(0, 1fr); }
+	.dkfa-row > :not(.dkfa-label), .dkfa-row > .dkfa-label { grid-column: 1; grid-row: auto; }
+}
+/* The settings slide open with the on switch. Hidden fields are still sent with the form. */
+.dkfa-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.dkfa-more__in { min-height: 0; overflow: hidden; overflow: clip; }
+[data-dkfa].is-open .dkfa-more { grid-template-rows: 1fr; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+	.dkfa-more { transition: none; }
+}
+
+/* Speech bubble in the floating button preview. */
+.dkfa-tip { position: absolute; display: flex; align-items: center; }
+.dkfa-tip[hidden] { display: none; }
+.dkfa-tip > span { width: max-content; max-width: 130px; padding: 7px 10px; border: 1px solid var(--dk-color-border, #e4e4e7); border-radius: 12px; background: var(--dk-color-card, #fff); color: var(--dk-color-foreground, #18181b); box-shadow: 0 6px 18px rgba(16,24,40,.18); font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; animation: dkfa-bubble 3s ease-in-out infinite; }
+@keyframes dkfa-bubble {
+	0% { opacity: 0; transform: scale(.92); }
+	15%, 80% { opacity: 1; transform: none; }
+	95%, 100% { opacity: 0; transform: scale(.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.dkfa-tip > span { animation: none; }
+}

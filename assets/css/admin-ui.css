@@ -301,11 +301,6 @@ a.dkc-icon { text-decoration: none; }
 .dkc-switch .dk-btn { min-height: 36px; }
 .dkc-switch a { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--dk-color-link); text-decoration: none; }
 .dkc-switch a:hover { text-decoration: underline; }
-.dkc-scs > summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 500; color: var(--dk-color-link); }
-.dkc-scs > summary::-webkit-details-marker { display: none; }
-.dkc-scs__rows { display: grid; gap: 6px; margin-top: 8px; }
-.dkc-scs__row { display: flex; align-items: center; gap: 8px; }
-.dkc-scs__row b { min-width: 104px; font-size: 12px; font-weight: 600; }
 .dkq { padding: 0; margin: 0 0 14px; }
 .dkq > summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; cursor: pointer; font-weight: 600; list-style: none; }
 .dkq > summary::-webkit-details-marker { display: none; }
@@ -648,3 +643,23 @@ table.dkx-fonts.form-table td p.description { font-size: 13px; line-height: 1.6;
 .docuknow_page_docuknow-pro .dkx-main .dkx-card label.dkf-field select { flex: 0 0 auto; }
 /* P267: Pro badge on settings tabs. */
 .dkx-pro { display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+.dkc-modal { box-sizing: border-box; width: min(560px, calc(100vw - 32px)); max-height: 85vh; padding: 0; border: 1px solid var(--dk-color-border); border-radius: var(--dk-radius-lg, 12px); background: var(--dk-color-card); color: var(--dk-color-foreground); box-shadow: 0 20px 60px rgba(16,24,40,.28); text-align: left; }
+.dkc-modal::backdrop { background: rgba(16,24,40,.45); }
+.dkc-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--dk-color-border); }
+.dkc-modal__head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.dkc-modal__body { display: grid; gap: 8px; padding: 16px 20px 20px; }
+.dkc-modal .dkc-sc { flex: 1; justify-content: space-between; min-width: 0; }
+.dkc-modal .dkc-sc code { overflow: hidden; text-overflow: ellipsis; }
+.dkc-scs__row { display: flex; align-items: center; gap: 8px; }
+.dkc-scs__row b { min-width: 120px; font-size: 13px; font-weight: 600; }
+/* Save buttons sit on the right on every DocuKnow screen. */
+.dkx p:is(.submit, .dkfa-save, .dkx-card__actions, .dkf-actions, .dkm-save),
+.dkx p:has(> :is(button:not([type]), [type="submit"]):is(.dk-btn--primary, .button-primary)) { justify-content: flex-end; text-align: right; }
+.dkx form:not(td form, .dk-search, .dkt-actions form) > :is(button:not([type]), [type="submit"]):is(.dk-btn--primary, .button-primary):last-child { display: table; justify-self: end; align-self: flex-end; margin-left: auto; }
+
+/* Room above Save buttons */
+.dkx p:is(.submit, .dkfa-save, .dkx-card__actions, .dkf-actions, .dkm-save),
+.dkx p:has(> :is(button:not([type]), [type="submit"]):is(.dk-btn--primary, .button-primary)),
+.dkx form:not(td form, .dk-search, .dkt-actions form) > :is(button:not([type]), [type="submit"]):is(.dk-btn--primary, .button-primary):last-child { margin-top: 24px; }
+.dkx.dkx .dkx-card ~ p:is(.submit, :has(> .dk-btn--primary, > .button-primary)) { margin-top: 4px; }
+.dkx.dkx .dkx-card ~ .dkx-save p.submit { margin-top: 4px; }

@@ -25,6 +25,19 @@ final class Features {
 		'faq_schema', 'stats_on', 'stats_unique', 'stats_bots', 'archive_styled', 'archive_products', 'single_styled',
 	);
 
+	/** Keys edited on the Doc Page tab. */
+	private const DOC_KEYS = array(
+		'toc', 'toc_levels', 'toc_min', 'toc_sticky', 'toc_numbers', 'toc_collapse', 'img_align',
+		'crumbs', 'crumb_home', 'crumb_cat', 'crumb_title', 'read_time', 'updated', 'print', 'share', 'related',
+		'archive_styled', 'single_styled', 'archive_products',
+	);
+
+	/** Keys edited on the AI-ready docs screen; keys in neither list belong to Module Settings. */
+	private const AI_KEYS = array(
+		'md_on', 'llms_on', 'act_on', 'act_copy', 'act_md', 'act_chatgpt', 'act_claude', 'act_aistudio', 'act_perplexity', 'act_grok',
+		'act_prompt', 'listen_on', 'listen_speed',
+	);
+
 	/**
 	 * Hook registration.
 	 */
@@ -74,6 +87,7 @@ final class Features {
 			'toc_sticky'     => 1,
 			'toc_numbers'    => 0,
 			'toc_collapse'   => 0,
+			'img_align'      => 'editor',
 			'crumbs'         => 1,
 			'crumb_home'     => '',
 			'crumb_cat'      => 1,
@@ -146,6 +160,16 @@ final class Features {
 		$raw = is_array( $raw ) ? $raw : array();
 		$old = self::get();
 		$out = self::defaults();
+		// A screen sends only its own fields: keep the stored values of the other screen.
+		$part = isset( $raw['_part'] ) ? sanitize_key( (string) $raw['_part'] ) : '';
+		if ( in_array( $part, array( 'ai', 'doc', 'main' ), true ) ) {
+			foreach ( $old as $key => $value ) {
+				$owner = in_array( $key, self::AI_KEYS, true ) ? 'ai' : ( in_array( $key, self::DOC_KEYS, true ) ? 'doc' : 'main' );
+				if ( $owner !== $part ) {
+					$raw[ $key ] = $value;
+				}
+			}
+		}
 		foreach ( self::SWITCHES as $key ) {
 			$out[ $key ] = empty( $raw[ $key ] ) ? 0 : 1;
 		}
@@ -153,6 +177,7 @@ final class Features {
 		$out['act_prompt'] = '' === $prompt ? $out['act_prompt'] : mb_substr( $prompt, 0, 300 );
 		$out['toc_min']    = isset( $raw['toc_min'] ) ? max( 2, min( 10, (int) $raw['toc_min'] ) ) : 3;
 		$out['toc_levels'] = isset( $raw['toc_levels'] ) && '234' === (string) $raw['toc_levels'] ? '234' : '23';
+		$out['img_align']  = isset( $raw['img_align'] ) && 'center' === (string) $raw['img_align'] ? 'center' : 'editor';
 		$out['crumb_home'] = isset( $raw['crumb_home'] ) ? mb_substr( sanitize_text_field( (string) $raw['crumb_home'] ), 0, 60 ) : '';
 		foreach ( array( 'slug_docs', 'slug_cat', 'slug_kb' ) as $key ) {
 			$out[ $key ] = isset( $raw[ $key ] ) ? sanitize_title( (string) $raw[ $key ] ) : '';

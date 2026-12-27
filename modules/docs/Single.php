@@ -82,7 +82,7 @@ final class Single {
 		}
 		$html .= '<div class="dk-doc__bar">' . self::meta_line( $post, $words ) . '</div>';
 		$html .= AiReady::actions( $post );
-		$html .= '<div class="dk-doc__content" data-dk-copy data-dk-copy-label="' . esc_attr__( 'Copy', 'docuknow' ) . '" data-dk-copied-label="' . esc_attr__( 'Copied', 'docuknow' ) . '">' . $body . '</div>';
+		$html .= '<div class="dk-doc__content' . ( 'center' === \DocuKnow\Core\Features::get( 'img_align' ) ? ' dk-doc__content--img-center' : '' ) . '" data-dk-copy data-dk-copy-label="' . esc_attr__( 'Copy', 'docuknow' ) . '" data-dk-copied-label="' . esc_attr__( 'Copied', 'docuknow' ) . '">' . $body . '</div>';
 		$html .= Attachments::render( (int) $post->ID );
 		$upd = \DocuKnow\Core\Features::on( 'updated' ) ? '<span>' . sprintf( /* translators: %s: date the doc was last changed. */ esc_html__( 'Updated on %s', 'docuknow' ), esc_html( get_the_modified_date( '', $post ) ) ) . '</span>' : '<span></span>';
 		$prt = \DocuKnow\Core\Features::on( 'print' ) ? '<button type="button" class="dk-btn dk-btn--outline dk-btn--sm dk-print" data-dk-print>' . Icons::get( 'printer' ) . esc_html__( 'Print', 'docuknow' ) . '</button>' : '';

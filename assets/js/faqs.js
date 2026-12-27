@@ -124,14 +124,6 @@
 		} );
 	}
 
-	var scheme = root.closest( '.dkx' );
-	var toggle = document.querySelector( '[data-dkc-scheme]' );
-	if ( toggle && scheme ) {
-		toggle.addEventListener( 'click', function () {
-			scheme.setAttribute( 'data-dk-scheme', scheme.getAttribute( 'data-dk-scheme' ) === 'dark' ? 'light' : 'dark' );
-		} );
-	}
-
 	root.addEventListener( 'change', function ( e ) {
 		var t = e.target;
 		if ( t.hasAttribute && t.hasAttribute( 'data-dkg-toggle' ) ) {

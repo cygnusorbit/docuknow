@@ -1088,8 +1088,18 @@ main:has(.entry-content > .dk.alignwide) .wp-block-post-title {
 .dk-doc__content iframe,
 .dk-doc__content svg { max-width: 100%; height: auto; }
 .dk-doc__content figure { margin: 1.25em 0; max-width: 100%; }
-.dk-doc__content figure img { display: block; margin: 0 auto; border-radius: var(--dk-radius, 8px); border: 1px solid var(--dk-color-border, #e5e7eb); }
-.dk-doc__content figcaption { margin-top: 6px; text-align: center; font-size: .875em; color: var(--dk-color-muted-foreground, #6b7280); }
+.dk-doc__content figure img { display: block; margin: 0; border-radius: var(--dk-radius, 8px); border: 1px solid var(--dk-color-border, #e5e7eb); }
+/* P296 images follow the block alignment chosen in the editor. */
+.dk-doc__content img.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.dk-doc__content figure.aligncenter { margin-left: auto; margin-right: auto; }
+.dk-doc__content .aligncenter img { margin-left: auto; margin-right: auto; }
+.dk-doc__content .alignright img { margin-left: auto; }
+.dk-doc__content .aligncenter figcaption { text-align: center; }
+.dk-doc__content .alignright figcaption { text-align: right; }
+.dk-doc__content figcaption { margin-top: 6px; text-align: left; font-size: .875em; color: var(--dk-color-muted-foreground, #6b7280); }
+/* P297 setting: centre the images that have no alignment of their own. */
+.dk-doc__content--img-center figure:not(.alignleft):not(.alignright) img { margin-left: auto; margin-right: auto; }
+.dk-doc__content--img-center figure:not(.alignleft):not(.alignright) figcaption { text-align: center; }
 .dk-doc__content pre { max-width: 100%; overflow-x: auto; }
 .dk-doc__content table { display: block; max-width: 100%; overflow-x: auto; }
 

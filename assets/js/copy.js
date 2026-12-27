@@ -6,20 +6,21 @@
 
 	var labels = window.dkCopy || {};
 
-	function fallback( text ) {
+	function fallback( text, host ) {
 		var box = document.createElement( 'textarea' );
 		box.value = text;
 		box.setAttribute( 'readonly', '' );
 		box.style.position = 'fixed';
 		box.style.opacity = '0';
-		document.body.appendChild( box );
+		host = host || document.body;
+		host.appendChild( box );
 		box.select();
 		try {
 			document.execCommand( 'copy' );
 		} catch ( err ) {
 			// Nothing else to try.
 		}
-		document.body.removeChild( box );
+		host.removeChild( box );
 	}
 
 	document.addEventListener( 'click', function ( e ) {
@@ -39,11 +40,11 @@
 		}
 		if ( window.navigator.clipboard && window.navigator.clipboard.writeText ) {
 			window.navigator.clipboard.writeText( text ).then( done, function () {
-				fallback( text );
+				fallback( text, button.closest( 'dialog' ) );
 				done();
 			} );
 		} else {
-			fallback( text );
+			fallback( text, button.closest( 'dialog' ) );
 			done();
 		}
 	} );

@@ -1,6 +1,6 @@
 <?php
 /**
- * What the chatbot can answer from: published docs (all knowledge bases) and FAQ groups.
+ * What the chatbot can answer from: published docs (all knowledge bases), FAQ groups and the sources in Sources.
  *
  * @package DocuKnow
  */
@@ -25,7 +25,14 @@ final class Content {
 		if ( ! $terms ) {
 			return array();
 		}
-		$items = array_merge( self::faqs( $terms ), self::docs( $terms ) );
+		$on    = Settings::get()['sources'];
+		$items = array_merge(
+			$on['faqs'] ? self::faqs( $terms ) : array(),
+			$on['glossary'] ? Sources::glossary( $terms ) : array(),
+			$on['pricing'] ? Sources::pricing( $terms ) : array(),
+			$on['changelog'] ? Sources::changelog( $terms ) : array(),
+			$on['docs'] ? self::docs( $terms ) : array()
+		);
 		usort(
 			$items,
 			static function ( array $a, array $b ): int {

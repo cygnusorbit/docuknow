@@ -31,6 +31,8 @@ final class Menu {
 		add_action( 'admin_enqueue_scripts', array( Ui::class, 'enqueue' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'flyout' ) );
 		add_filter( 'admin_body_class', array( Ui::class, 'body_class' ) );
+		add_action( 'wp_ajax_docuknow_scheme', array( Ui::class, 'save_scheme' ) );
+		add_action( 'update_option_' . \DocuKnow\Core\Settings::OPTION, array( Ui::class, 'scheme_setting_changed' ), 10, 2 );
 	}
 
 	/**
@@ -47,7 +49,7 @@ final class Menu {
 	 * @return string[]
 	 */
 	public static function tab_slugs(): array {
-		$slugs = array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, McpPage::SLUG, TextPage::SLUG, \DocuKnow\Modules\Chatbot\Settings::SLUG );
+		$slugs = array( 'docuknow-stale', ToolsPage::SLUG, Wizard::SLUG, 'docuknow-pro', FeaturesPage::SLUG, FeaturesPage::AI_SLUG, FeaturesPage::DOC_SLUG, McpPage::SLUG, TextPage::SLUG, \DocuKnow\Modules\Chatbot\Settings::SLUG, \DocuKnow\Modules\Chatbot\FloatButton::SLUG );
 		// P268: these screens are Settings tabs too, for people who can open Settings.
 		if ( current_user_can( \DocuKnow\Core\Caps::get( 'settings' ) ) ) {
 			$slugs = array_merge( $slugs, array( TemplatesPage::SLUG, 'docuknow-insights', 'docuknow-analytics', 'docuknow-pro-integrations' ) );
