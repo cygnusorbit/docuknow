@@ -1,6 +1,6 @@
 <?php
 /**
- * Products for Documentation, Categories, Knowledge Bases and Glossary: the first step of each screen.
+ * The product that Documentation, Categories, Knowledge Bases and Glossary content belongs to.
  * Shares the hidden taxonomy dk_product with the Changelog, so one product holds its releases, docs,
  * categories, knowledge bases and glossary terms.
  *
@@ -35,7 +35,6 @@ final class Product {
 	 */
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ), 20 );
-		add_action( 'admin_menu', array( self::class, 'menu' ), 19 );
 		add_action( 'save_post_' . Components::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
 		add_action( 'save_post_' . Glossary::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
 		add_action( 'save_post_' . Faq::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
@@ -79,63 +78,15 @@ final class Product {
 	}
 
 	/**
-	 * Product chosen on the current screen (0 = none, show step one).
+	 * Product the admin screens work in. The free plugin has one product; other plugins can
+	 * pick another with the 'docuknow_current_product' filter.
 	 */
 	public static function current(): int {
-		$id   = isset( $_GET['product'] ) ? self::valid( absint( wp_unslash( $_GET['product'] ) ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen switch only.
-		$user = get_current_user_id();
-		if ( $id ) {
-			if ( $user && (int) get_user_meta( $user, self::USER, true ) !== $id ) {
-				update_user_meta( $user, self::USER, $id );
-			}
-			return $id;
-		}
-		$saved = $user ? self::valid( (int) get_user_meta( $user, self::USER, true ) ) : 0;
-		return $saved ? $saved : self::existing();
-	}
-
-	/**
-	 * Oldest product, or 0 when there is none yet.
-	 */
-	private static function existing(): int {
 		if ( ! taxonomy_exists( self::TAX ) ) {
 			return 0;
 		}
-		$found = get_terms(
-			array(
-				'taxonomy'   => self::TAX,
-				'hide_empty' => false,
-				'orderby'    => 'term_id',
-				'order'      => 'ASC',
-				'number'     => 1,
-				'fields'     => 'ids',
-			)
-		);
-		return ( is_array( $found ) && $found ) ? (int) $found[0] : 0;
-	}
-
-	/**
-	 * Products screen: add, rename and delete products, and pick the one every module works in.
-	 */
-	public static function menu(): void {
-		add_submenu_page( \DocuKnow\Core\Admin\Menu::SLUG, __( 'Products', 'docuknow' ), __( 'Products', 'docuknow' ), 'edit_posts', self::SLUG, array( self::class, 'products_page' ) );
-	}
-
-	/**
-	 * Render the Products screen.
-	 */
-	public static function products_page(): void {
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
-		}
-		self::render_step(
-			Board::SLUG,
-			__( 'Products', 'docuknow' ),
-			__( 'Documentations', 'docuknow' ),
-			static function ( int $id ): int {
-				return self::count_posts( Components::POST_TYPE, $id );
-			}
-		);
+		self::adopt();
+		return (int) apply_filters( 'docuknow_current_product', self::first() );
 	}
 
 	/**
@@ -561,82 +512,16 @@ final class Product {
 	}
 
 	/**
-	 * Breadcrumb back to step one.
+	 * Bar above a list screen: the shortcode chip. The 'docuknow_product_bar' filter can replace it.
 	 *
 	 * @param int    $product Product ID.
 	 * @param string $slug    Page slug of the screen.
+	 * @param string $module  docs, kb, glossary or changelog ('' = no chip).
 	 */
 	public static function crumb( int $product, string $slug, string $module = '' ): string {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => self::TAX,
-				'hide_empty' => false,
-				'orderby'    => 'name',
-			)
-		);
-		if ( ! is_array( $terms ) || ! $terms ) {
-			return '';
-		}
-		$out = '<form class="dkc-crumb dkc-switch" method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( $slug ) . '" /><label>' . esc_html__( 'Product', 'docuknow' ) . '<select name="product">';
-		foreach ( $terms as $term ) {
-			$out .= '<option value="' . esc_attr( (string) $term->term_id ) . '"' . selected( $product, (int) $term->term_id, false ) . '>' . esc_html( $term->name ) . '</option>';
-		}
-		return $out . '</select></label><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Switch', 'docuknow' ) . '</button>' . self::chip( $product, $module ) . '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Manage products', 'docuknow' ) . '</a></form>';
-	}
-
-	/**
-	 * Step one of a screen: the list of products, with the number of items each one holds.
-	 *
-	 * @param string   $slug  Page slug of the screen.
-	 * @param string   $title Screen title.
-	 * @param string   $noun  Heading of the count column.
-	 * @param callable $count Receives a product ID, returns how many items it holds.
-	 */
-	public static function render_step( string $slug, string $title, string $noun, callable $count ): void {
-		self::adopt();
-		Products::enqueue();
-		$terms = get_terms(
-			array(
-				'taxonomy'   => self::TAX,
-				'hide_empty' => false,
-				'orderby'    => 'name',
-			)
-		);
-		$terms = is_array( $terms ) ? $terms : array();
-		Ui::brand( __( 'Add Product', 'docuknow' ), $title );
-		echo '<div data-dkc>';
-		Ui::bar( count( $terms ), __( 'Search products...', 'docuknow' ) );
-		echo '<div class="dkx-card dkt"><div class="dkt-wrap"><table class="dkt-table dkc-table"><thead><tr><th class="dkt-check"><input type="checkbox" data-dkc-all aria-label="' . esc_attr__( 'Select all', 'docuknow' ) . '" /></th><th>' . esc_html__( 'Product', 'docuknow' ) . '</th><th>' . esc_html__( 'Shortcodes', 'docuknow' ) . '</th><th class="dkc-num">' . esc_html( $noun ) . '</th><th class="dkt-act">' . esc_html__( 'Actions', 'docuknow' ) . '</th></tr></thead><tbody data-dkc-body>';
-		if ( ! $terms ) {
-			echo '<tr><td colspan="5" class="dkt-none">' . esc_html__( 'No products yet. Add your first product, then add its content.', 'docuknow' ) . '</td></tr>';
-		}
-		foreach ( $terms as $term ) {
-			$id   = (int) $term->term_id;
-			$open = admin_url( 'admin.php?page=' . $slug . '&product=' . $id );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $id ) . '" data-hay="' . esc_attr( $term->name ) . '" data-f-name="' . esc_attr( $term->name ) . '" data-f-desc="' . esc_attr( $term->description ) . '" data-f-theme="' . esc_attr( \DocuKnow\Core\ProductTheme::get( $id ) ) . '" data-f-image="' . esc_attr( (string) Products::image_id( $id ) ) . '" data-image-url="' . esc_url( Products::image_url( $id ) ) . '">';
-			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $id ) . '" aria-label="' . esc_attr( $term->name ) . '" /></td>';
-			echo '<td>' . wp_kses_post( Products::image_thumb( $id ) ) . '<a class="dkt-title" href="' . esc_url( $open ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br /><span class="dkc-desc">' . ( '' !== trim( $term->description ) ? esc_html( wp_trim_words( $term->description, 14 ) ) : esc_html__( 'No description', 'docuknow' ) ) . '</span>' . wp_kses_post( \DocuKnow\Core\ProductTheme::note( $id ) ) . '</td>';
-			$modal = 'dkc-sc-' . $id;
-			echo '<td><button type="button" class="dk-btn dk-btn--outline" data-dk-modal="' . esc_attr( $modal ) . '" aria-haspopup="dialog">' . esc_html__( 'Shortcodes', 'docuknow' ) . '</button>';
-			/* translators: %s: product name. */
-			echo '<dialog class="dkc-modal" id="' . esc_attr( $modal ) . '" aria-labelledby="' . esc_attr( $modal ) . '-title"><header class="dkc-modal__head"><h2 id="' . esc_attr( $modal ) . '-title">' . esc_html( sprintf( __( 'Shortcodes: %s', 'docuknow' ), $term->name ) ) . '</h2><button type="button" class="dkc-icon" data-dk-modal-close aria-label="' . esc_attr__( 'Close', 'docuknow' ) . '">' . Icons::get( 'x' ) . '</button></header><div class="dkc-modal__body">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
-			foreach ( self::shortcodes( $term->slug ) as $row ) {
-				echo '<div class="dkc-scs__row"><b>' . esc_html( $row['label'] ) . '</b><span class="dkc-sc"><code>' . esc_html( $row['code'] ) . '</code><button type="button" class="dk-btn dk-btn--outline dkc-sc__copy" data-dkc-copy="' . esc_attr( $row['code'] ) . '">' . esc_html__( 'Copy', 'docuknow' ) . '</button></span></div>';
-			}
-			echo '</div></dialog></td>';
-			echo '<td class="dkc-num">' . esc_html( (string) (int) call_user_func( $count, $id ) ) . '</td>';
-			echo '<td class="dkt-act"><span class="dkc-actions"><a class="dk-btn dk-btn--outline" href="' . esc_url( $open ) . '">' . esc_html__( 'Open', 'docuknow' ) . ' ' . Icons::get( 'arrow-right' ) . '</a><button type="button" class="dkc-icon" data-dkc-edit title="' . esc_attr__( 'Edit', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Edit', 'docuknow' ) . '">' . Icons::get( 'edit' ) . '</button><button type="button" class="dkc-icon dkc-icon--danger" data-dkc-del title="' . esc_attr__( 'Delete', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Delete', 'docuknow' ) . '">' . Icons::get( 'trash' ) . '</button></span></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
-		}
-		echo '</tbody></table></div></div>';
-		ob_start();
-		echo '<p><label>' . esc_html__( 'Product name', 'docuknow' ) . ' *<input type="text" name="name" required /></label></p>';
-		echo '<p><label>' . esc_html__( 'Description', 'docuknow' ) . '<textarea name="desc" rows="4"></textarea></label></p>';
-		echo Products::image_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in image_field().
-		echo \DocuKnow\Core\ProductTheme::field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in field().
-		Ui::panel( (string) ob_get_clean() );
-		echo '</div>';
-		Ui::cards();
-		Ui::close();
+		$chip = self::chip( $product, $module );
+		$bar  = '' !== $chip ? '<div class="dkc-crumb dkc-switch">' . $chip . '</div>' : '';
+		return (string) apply_filters( 'docuknow_product_bar', $bar, $product, $slug, $chip );
 	}
 
 	/**

@@ -203,18 +203,6 @@ final class CategoriesPage {
 		}
 		$mode    = self::mode();
 		$product = Product::current();
-		if ( ! $product ) {
-			$tax = self::tax( $mode );
-			Product::render_step(
-				'kb' === $mode ? self::KB_SLUG : self::SLUG,
-				'kb' === $mode ? __( 'Knowledge Bases', 'docuknow' ) : __( 'Doc Categories', 'docuknow' ),
-				'kb' === $mode ? __( 'Knowledge bases', 'docuknow' ) : __( 'Categories', 'docuknow' ),
-				static function ( int $id ) use ( $tax ): int {
-					return count( Product::term_ids( $tax, $id ) );
-				}
-			);
-			return;
-		}
 		$kb   = 'kb' === $mode;
 		$rows = self::rows( $mode );
 		$cats = $kb ? self::rows( 'cat' ) : array();

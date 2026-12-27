@@ -13,18 +13,9 @@ defined( 'ABSPATH' ) || exit;
 final class License {
 
 	/**
-	 * Features that need Pro.
+	 * Features that need Pro. None: everything in the free plugin works fully; Pro adds its own.
 	 */
-	public const PRO_FEATURES = array(
-		'more_packs',
-		'pack_overrides',
-		'pack_export',
-		'custom_css',
-		'build_with_ai_layout',
-		'multi_kb',
-		'pricing_extras',
-		'fa_kit',
-	);
+	public const PRO_FEATURES = array();
 
 	/**
 	 * Load Freemius if it is installed and configured. Does nothing otherwise.

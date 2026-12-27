@@ -77,7 +77,7 @@ final class DemoContent {
 			'pages'   => (array) ( $state['pages'] ?? array() ),
 		);
 
-		$product = self::term( Product::TAX, $data['product'], 0, $state );
+		$product = apply_filters( 'docuknow_demo_own_product', false ) ? self::term( Product::TAX, $data['product'], 0, $state ) : Product::current();
 		if ( ! $product ) {
 			return array( 'docs' => 0, 'pages' => 0, 'ok' => false );
 		}
@@ -164,7 +164,7 @@ final class DemoContent {
 			}
 		}
 
-		$pages = self::pages( (string) $data['product']['slug'], $faq, $state );
+		$pages = self::pages( (string) get_term( $product, Product::TAX )->slug, $faq, $state );
 
 		update_option( self::OPTION, $state, false );
 		do_action( 'docuknow_demo_loaded', $state );

@@ -93,6 +93,7 @@ final class Bot {
 			'dkChatbot',
 			array(
 				'url'     => esc_url_raw( rest_url( 'docuknow/v1/ask' ) ),
+				'who'     => get_current_user_id(),
 				'working' => __( 'Looking in the docs…', 'docuknow' ),
 				'none'    => __( 'I could not find that. Try other words.', 'docuknow' ),
 				'error'   => __( 'Something went wrong. Please try again.', 'docuknow' ),

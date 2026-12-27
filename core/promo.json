@@ -1,0 +1,41 @@
+{
+	"_help": "Promotion shown by the free plugin. All of it hides once DocuKnow Pro is licensed. enabled=false turns it all off. reshow_days = days before a closed bar or banner comes back. banner = wide slides (1200x300); images live in assets/images/promo/.",
+	"enabled": true,
+	"reshow_days": 14,
+	"url": "https://1hotdesigns.com/product/docuknow-pro/",
+	"header_text": {
+		"enabled": true,
+		"text": "Get AI, analytics and more with DocuKnow Pro.",
+		"cta": "Go Pro"
+	},
+	"banner": {
+		"enabled": true,
+		"interval": 5000,
+		"slides": [
+			{
+				"image": "pro-ai-wide.jpg",
+				"alt": "AI that helps you write. AI writing, smart search and a chatbot. Upgrade to Pro."
+			},
+			{
+				"image": "pro-analytics-wide.jpg",
+				"alt": "See what people read. Analytics and insights. Upgrade to Pro."
+			},
+			{
+				"image": "pro-recorder-wide.jpg",
+				"alt": "Click, record, done. Step-by-step documentation with the Recorder. Upgrade to Pro."
+			},
+			{
+				"image": "pro-import-wide.jpg",
+				"alt": "Bring your content in. Import web pages, images and Markdown. Upgrade to Pro."
+			}
+		]
+	},
+	"menu_item": {
+		"enabled": true,
+		"text": "Upgrade to PRO"
+	},
+	"plugin_link": {
+		"enabled": true,
+		"text": "Go PRO"
+	}
+}

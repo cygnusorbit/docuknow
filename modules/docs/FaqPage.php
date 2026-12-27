@@ -84,17 +84,6 @@ final class FaqPage {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
 		$product = self::product();
-		if ( ! $product ) {
-			Product::render_step(
-				self::SLUG,
-				__( 'FAQs', 'docuknow' ),
-				__( 'FAQ groups', 'docuknow' ),
-				static function ( int $id ): int {
-					return Product::count_posts( Faq::POST_TYPE, $id );
-				}
-			);
-			return;
-		}
 		self::adopt();
 		$posts = get_posts(
 			array(

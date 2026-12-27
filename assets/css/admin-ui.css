@@ -663,3 +663,16 @@ table.dkx-fonts.form-table td p.description { font-size: 13px; line-height: 1.6;
 .dkx form:not(td form, .dk-search, .dkt-actions form) > :is(button:not([type]), [type="submit"]):is(.dk-btn--primary, .button-primary):last-child { margin-top: 24px; }
 .dkx.dkx .dkx-card ~ p:is(.submit, :has(> .dk-btn--primary, > .button-primary)) { margin-top: 4px; }
 .dkx.dkx .dkx-card ~ .dkx-save p.submit { margin-top: 4px; }
+
+/* P348 Quick Setup */
+.dkx-wizard .dkx-row--done { cursor: default; }
+.dkx-wizard .dkx-row--done .dkx-actions { gap: 16px; }
+.dkx-wizard input[type="text"] { display: block; width: 100%; max-width: 420px; margin-top: 4px; min-height: 38px; border-radius: var(--dk-radius-md, 8px); }
+.dkx-wizard input[type="color"] { display: block; margin-top: 4px; }
+.dkx-wizard .dkx-looks { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.dkx-wizard .dkx-look { display: block; cursor: pointer; }
+.dkx-wizard .dkx-look .dkt-prev, .dkx-wizard .dkx-look .dkt-prev__in { display: block; }
+.dkx-wizard .dkx-look__meta { display: flex; align-items: center; gap: 8px; padding: 12px; }
+.dkx-wizard .dkx-look__meta input { margin: 0; }
+.dkx-wizard .dkx-look:has(input:checked) { border-color: var(--dk-color-primary); box-shadow: 0 0 0 1px var(--dk-color-primary); }
+.dkx-wizard__links { margin: 0 0 16px; }

@@ -1,0 +1,36 @@
+/* DocuKnow Pro promotion (only while Pro is not licensed). Uses the DocuKnow theme colours, so dark mode follows. */
+.dk .dkp { position: relative; border: 1px solid var(--dk-color-badge-primary-border, #d9c6e0); border-radius: var(--dk-radius-lg, 12px); background: var(--dk-color-badge-primary-bg, #f5eef8); }
+.dk .dkp__text { margin: 0; }
+.dk .dkp--bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; padding: 8px 48px 8px 16px; }
+.dk .dkp--bar .dkp__text { font-weight: 600; }
+.dk .dkp a.dkp-cta { display: inline-flex; background: #c2410c; border-color: #c2410c; color: #fff; }
+.dk .dkp a.dkp-cta:hover, .dk .dkp a.dkp-cta:focus { background: #9a3412; border-color: #9a3412; color: #fff; }
+.dk .dkp-x { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.dk .dkp--bar .dkp-x { top: 50%; transform: translateY(-50%); }
+.dk .dkp-x:hover { background: rgba(127, 127, 127, 0.18); }
+.dk .dkp-x:focus-visible { outline: 2px solid var(--dk-color-primary, #7a3b8f); }
+.dk .dkp-x svg { width: 16px; height: 16px; }
+
+/* Image sliders (Dashboard). */
+.dk .dkp-slider { display: grid; overflow: hidden; padding: 0; margin-bottom: 16px; border: 0; background: none; }
+.dk .dkp-slide { grid-area: 1 / 1; display: block; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+.dk .dkp-slide.is-on { opacity: 1; visibility: visible; }
+.dk .dkp-slide img { display: block; width: 100%; height: auto; }
+.dk .dkp-slider .dkp-x { background: rgba(0, 0, 0, .45); color: #fff; }
+.dk .dkp-slider .dkp-x:hover { background: rgba(0, 0, 0, .7); }
+.dk .dkp-dots { position: absolute; right: 12px; bottom: 8px; display: flex; gap: 6px; }
+.dk .dkp-dot { width: 10px; height: 10px; padding: 0; border: 1px solid rgba(0, 0, 0, .35); border-radius: 50%; background: rgba(255, 255, 255, .55); cursor: pointer; }
+.dk .dkp-dot.is-on { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .dk .dkp-slide { transition: none; } }
+
+/* Standard WordPress list screens (outside the DocuKnow layout). */
+.dkp-list { position: relative; margin: 12px 20px 12px 0; padding: 4px 48px 4px 12px; background: #fff; border: 1px solid #d9c6e0; border-left: 4px solid #7a3b8f; border-radius: 4px; }
+.wrap > .dkp-list { margin-right: 0; }
+body.dkx-dark .dkp-list { background: #18181b; color: #fafafa; border-color: #3f2a48; border-left-color: #7a3b8f; }
+body.dkx-dark .dkp-list .dkp-x { color: #fafafa; }
+.dkp-list p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.wp-core-ui .dkp-list .dkp-list__cta { background: #c2410c; border-color: #c2410c; color: #fff; }
+.wp-core-ui .dkp-list .dkp-list__cta:hover, .wp-core-ui .dkp-list .dkp-list__cta:focus { background: #9a3412; border-color: #9a3412; color: #fff; }
+.dkp-list .dkp-x { position: absolute; top: 50%; right: 8px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #50575e; cursor: pointer; transform: translateY(-50%); }
+.dkp-list .dkp-x:hover { background: rgba(127, 127, 127, 0.18); }
+.dkp-list .dkp-x svg { width: 16px; height: 16px; }

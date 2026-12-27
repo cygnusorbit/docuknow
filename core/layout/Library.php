@@ -123,15 +123,13 @@ final class Library {
 	}
 
 	/**
-	 * Whether this site may use a template (Pro ones need an active license).
+	 * Whether this site may use a template.
 	 *
 	 * @param array $tpl Template.
 	 */
 	public static function usable( array $tpl ): bool {
-		if ( 'pro' !== $tpl['tier'] ) {
-			return true;
-		}
-		return class_exists( '\DocuKnow\Core\License' ) && \DocuKnow\Core\License::can( 'more_packs' );
+		// Every registered template can be used; an add-on registers only what the site may use.
+		return isset( $tpl['tier'] );
 	}
 
 	/**

@@ -1,7 +1,6 @@
 <?php
 /**
- * Quick Setup wizard: five short steps (start, docs page, first content, design, finish).
- * The Design step writes the same settings as the Settings screen, so everything stays in sync.
+ * Quick Setup: five steps (start, pages, first content, design, finish). Each step saves through its own class.
  *
  * @package DocuKnow
  */
@@ -9,9 +8,7 @@
 namespace DocuKnow\Core\Admin;
 
 use DocuKnow\Core\Assets;
-use DocuKnow\Core\Packs;
-use DocuKnow\Core\Settings;
-use DocuKnow\Core\Tokens;
+
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,9 +21,10 @@ final class Wizard {
 	 */
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 40 );
-		add_action( 'admin_post_docuknow_wizard_page', array( self::class, 'create_page' ) );
-		add_action( 'admin_post_docuknow_wizard_design', array( self::class, 'save_design' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
+		WizardPages::init();
+		WizardContent::init();
+		WizardDesign::init();
 	}
 
 	/**
@@ -37,7 +35,7 @@ final class Wizard {
 	}
 
 	/**
-	 * Load the step script on this screen only.
+	 * Step script and preview assets, on this screen only.
 	 *
 	 * @param string $hook Admin page hook.
 	 */
@@ -45,53 +43,52 @@ final class Wizard {
 		if ( 'docuknow_page_' . self::SLUG !== $hook ) {
 			return;
 		}
+		Assets::enqueue();
+		wp_enqueue_style( 'docuknow-admin-templates', DOCUKNOW_URL . 'assets/css/admin-templates.css', array( 'docuknow' ), Assets::ver( 'assets/css/admin-templates.css' ) );
+		wp_enqueue_script( 'docuknow-admin-templates', DOCUKNOW_URL . 'assets/js/admin-templates.js', array(), Assets::ver( 'assets/js/admin-templates.js' ), true );
 		wp_enqueue_script( 'docuknow-wizard', DOCUKNOW_URL . 'assets/js/wizard.js', array(), Assets::ver( 'assets/js/wizard.js' ), true );
 	}
 
 	/**
 	 * Back to the wizard with a message.
+	 *
+	 * @param int                  $step  Step to open.
+	 * @param string               $msg   Message key.
+	 * @param array<string,string> $extra More query values.
 	 */
-	private static function back( int $step, string $msg ): void {
-		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'step' => $step, 'dk_msg' => $msg ), admin_url( 'admin.php' ) ) );
+	public static function back( int $step, string $msg, array $extra = array() ): void {
+		wp_safe_redirect( add_query_arg( array_merge( array( 'page' => self::SLUG, 'step' => $step, 'dk_msg' => $msg ), $extra ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
 	/**
-	 * Create a Docs page that holds the [docuknow_docs] shortcode.
+	 * Opening tag of a step form.
+	 *
+	 * @param string $action admin-post action.
 	 */
-	public static function create_page(): void {
-		check_admin_referer( 'docuknow_wizard_page' );
-		if ( ! current_user_can( 'publish_pages' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ) );
-		}
-		$id = wp_insert_post(
-			array(
-				'post_type'    => 'page',
-				'post_status'  => 'publish',
-				'post_title'   => __( 'Documentation', 'docuknow' ),
-				'post_content' => '<!-- wp:shortcode -->[docuknow_docs]<!-- /wp:shortcode -->',
-			)
-		);
-		self::back( 2, $id && ! is_wp_error( $id ) ? 'page_ok' : 'page_fail' );
+	public static function form_open( string $action ): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( $action ) . '" />';
+		wp_nonce_field( $action );
 	}
 
 	/**
-	 * Save pack, scheme and brand color through the shared settings sanitizer.
+	 * Messages shown after a save.
+	 *
+	 * @param string $msg Message key.
 	 */
-	public static function save_design(): void {
-		check_admin_referer( 'docuknow_wizard_design' );
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ) );
+	private static function message( string $msg ): void {
+		$messages = array(
+			'pages_ok'     => array( 'success', __( 'Your pages are ready.', 'docuknow' ) ),
+			'pages_none'   => array( 'warning', __( 'Nothing was selected, so nothing was created.', 'docuknow' ) ),
+			'pages_fail'   => array( 'error', __( 'A page could not be created.', 'docuknow' ) ),
+			'content_ok'   => array( 'success', __( 'Your content was added.', 'docuknow' ) ),
+			'content_none' => array( 'warning', __( 'Enter a title for your first doc.', 'docuknow' ) ),
+			'content_fail' => array( 'error', __( 'The content could not be added.', 'docuknow' ) ),
+			'design_ok'    => array( 'success', __( 'Design saved.', 'docuknow' ) ),
+		);
+		if ( isset( $messages[ $msg ] ) ) {
+			echo '<div class="notice notice-' . esc_attr( $messages[ $msg ][0] ) . ' inline"><p>' . esc_html( $messages[ $msg ][1] ) . '</p></div>';
 		}
-		$settings = Settings::get();
-		$settings['pack']   = isset( $_POST['pack'] ) ? sanitize_key( wp_unslash( $_POST['pack'] ) ) : $settings['pack'];
-		$settings['scheme'] = isset( $_POST['scheme'] ) ? sanitize_key( wp_unslash( $_POST['scheme'] ) ) : $settings['scheme'];
-		$color              = isset( $_POST['primary'] ) ? Tokens::sanitize_color( sanitize_text_field( wp_unslash( $_POST['primary'] ) ) ) : '';
-		$color = in_array( strtolower( $color ), array( '#00b884', '#047857', '#7f3f98' ), true ) ? '' : $color;
-		$settings['tokens']['light']['color-primary'] = $color;
-		$settings['tokens']['dark']['color-primary']  = $color;
-		update_option( Settings::OPTION, Settings::sanitize( $settings ) );
-		self::back( 5, 'design_ok' );
 	}
 
 	/**
@@ -101,63 +98,35 @@ final class Wizard {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
-		$step     = isset( $_GET['step'] ) ? max( 1, min( 5, absint( wp_unslash( $_GET['step'] ) ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
-		$msg      = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$settings = Settings::get();
-		$steps    = array(
+		$step  = isset( $_GET['step'] ) ? max( 1, min( 5, absint( wp_unslash( $_GET['step'] ) ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+		$msg   = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$steps = array(
 			1 => __( 'Getting Started', 'docuknow' ),
-			2 => __( 'Setup Page', 'docuknow' ),
+			2 => __( 'Setup Pages', 'docuknow' ),
 			3 => __( 'Create Content', 'docuknow' ),
 			4 => __( 'Design', 'docuknow' ),
 			5 => __( 'Finalize', 'docuknow' ),
 		);
-		$primary = (string) ( $settings['tokens']['light']['color-primary'] ?? '' );
 		Ui::open( __( 'Settings', 'docuknow' ) );
 		echo '<div class="dkx-settings">' . Ui::nav( 'setup' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		echo '<div class="dkx-card dkx-wizard" data-dkx-wizard data-step="' . esc_attr( (string) $step ) . '">';
-		if ( 'page_ok' === $msg ) {
-			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Documentation page created.', 'docuknow' ) . '</p></div>';
-		} elseif ( 'page_fail' === $msg ) {
-			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'The page could not be created.', 'docuknow' ) . '</p></div>';
-		}
+		self::message( $msg );
 		echo '<ol class="dkx-steps">';
 		foreach ( $steps as $n => $label ) {
 			echo '<li class="dkx-steps__item" data-dkx-step-tab="' . esc_attr( (string) $n ) . '"><span class="dkx-steps__n">' . esc_html( (string) $n ) . '</span><span class="dkx-steps__l">' . esc_html( $label ) . '</span></li>';
 		}
 		echo '</ol>';
 
-		// 1.
-		echo '<section class="dkx-step" data-dkx-step="1"><h2>' . esc_html__( 'Welcome to DocuKnow', 'docuknow' ) . '</h2><p>' . esc_html__( 'Four quick steps: add a documentation page, create your first content, choose a look, and you are live. You can change everything later in Settings.', 'docuknow' ) . '</p></section>';
-
-		// 2.
-		echo '<section class="dkx-step" data-dkx-step="2"><h2>' . esc_html__( 'Add a documentation page', 'docuknow' ) . '</h2><p>' . esc_html__( 'Create a page that shows your documentation with search and categories. Already have one? Skip this step.', 'docuknow' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_wizard_page" />';
-		wp_nonce_field( 'docuknow_wizard_page' );
-		echo '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Create Documentation page', 'docuknow' ) . '</button></form></section>';
-
-		// 3.
-		echo '<section class="dkx-step" data-dkx-step="3"><h2>' . esc_html__( 'Create your content', 'docuknow' ) . '</h2><p>' . esc_html__( 'Add a category to group your documentations, then write the first doc.', 'docuknow' ) . '</p><div class="dkx-actions">';
-		echo Ui::button( __( 'Add a category', 'docuknow' ), admin_url( 'admin.php?page=docuknow-categories' ), false, 'folder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::button( __( 'Write a doc', 'docuknow' ), admin_url( 'post-new.php?post_type=dk_doc' ), true, 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '</div></section>';
-
-		// 4.
-		echo '<section class="dkx-step" data-dkx-step="4"><h2>' . esc_html__( 'Choose a look', 'docuknow' ) . '</h2>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_wizard_design" />';
-		wp_nonce_field( 'docuknow_wizard_design' );
-		echo '<p><label for="dkx-pack"><strong>' . esc_html__( 'Template pack', 'docuknow' ) . '</strong></label><br /><select id="dkx-pack" name="pack">';
-		foreach ( Packs::all( true ) as $pack ) {
-			echo '<option value="' . esc_attr( $pack['id'] ) . '"' . selected( $settings['pack'], $pack['id'], false ) . '>' . esc_html( $pack['name'] ) . '</option>';
-		}
-		echo '</select></p><p><label for="dkx-scheme"><strong>' . esc_html__( 'Light or dark', 'docuknow' ) . '</strong></label><br /><select id="dkx-scheme" name="scheme">';
-		foreach ( array( 'auto' => __( "Follow the visitor's device", 'docuknow' ), 'light' => __( 'Always light', 'docuknow' ), 'dark' => __( 'Always dark', 'docuknow' ) ) as $value => $label ) {
-			echo '<option value="' . esc_attr( $value ) . '"' . selected( $settings['scheme'], $value, false ) . '>' . esc_html( $label ) . '</option>';
-		}
-		echo '</select></p><p><label for="dkx-primary"><strong>' . esc_html__( 'Brand color (optional)', 'docuknow' ) . '</strong></label><br /><input type="color" id="dkx-primary" name="primary" value="' . esc_attr( preg_match( '/^#[0-9a-f]{6}$/i', $primary ) ? $primary : '#047857' ) . '" /></p>';
-		echo '<button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save design', 'docuknow' ) . '</button></form></section>';
-
-		// 5.
-		echo '<section class="dkx-step" data-dkx-step="5"><h2>' . esc_html__( 'You are all set', 'docuknow' ) . '</h2>' . ( 'design_ok' === $msg ? '<p>' . esc_html__( 'Design saved.', 'docuknow' ) . '</p>' : '' ) . '<div class="dkx-actions">';
+		echo '<section class="dkx-step" data-dkx-step="1"><h2>' . esc_html__( 'Welcome to DocuKnow', 'docuknow' ) . '</h2><p>' . esc_html__( 'Four quick steps: create your pages, add your first content, choose a look, and you are live. You can change everything later in Settings.', 'docuknow' ) . '</p></section>';
+		echo '<section class="dkx-step" data-dkx-step="2">';
+		WizardPages::render();
+		echo '</section><section class="dkx-step" data-dkx-step="3">';
+		WizardContent::render();
+		echo '</section><section class="dkx-step" data-dkx-step="4">';
+		WizardDesign::render();
+		echo '</section><section class="dkx-step" data-dkx-step="5"><h2>' . esc_html__( 'You are all set', 'docuknow' ) . '</h2>';
+		WizardPages::links();
+		echo '<div class="dkx-actions">';
 		echo Ui::button( __( 'Open Dashboard', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::SLUG ), true, 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::button( __( 'Open Settings', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::THEME ), false, 'cog' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div></section>';

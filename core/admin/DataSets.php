@@ -274,17 +274,13 @@ final class DataSets {
 		$id      = (int) $id;
 		$product = sanitize_text_field( (string) ( $row['product'] ?? '' ) );
 		if ( 'changelog' === $key ) {
-			if ( '' !== $product ) {
-				wp_set_object_terms( $id, array( $product ), ReleaseProducts::TAX );
-			}
+			wp_set_object_terms( $id, array( apply_filters( 'docuknow_import_product', \DocuKnow\Modules\Docs\Product::current(), $product ) ), ReleaseProducts::TAX );
 			$date = Review::clean_date( sanitize_text_field( (string) ( $row['date'] ?? '' ) ) );
 			update_post_meta( $id, Changelog::VERSION, Parser::clean_version( sanitize_text_field( (string) ( $row['version'] ?? '' ) ) ) );
 			update_post_meta( $id, Changelog::DATE, '' !== $date ? $date : (string) wp_date( 'Y-m-d' ) );
 			update_post_meta( $id, Changelog::CHANGES, wp_slash( sanitize_textarea_field( (string) ( $row['changes'] ?? '' ) ) ) );
 		} elseif ( 'pricing' === $key ) {
-			if ( '' !== $product ) {
-				wp_set_object_terms( $id, array( $product ), PlanProducts::TAX );
-			}
+			wp_set_object_terms( $id, array( apply_filters( 'docuknow_import_product', \DocuKnow\Modules\Docs\Product::current(), $product ) ), PlanProducts::TAX );
 			update_post_meta( $id, 'dk_currency', Plans::clean_currency( sanitize_text_field( (string) ( $row['currency'] ?? '' ) ) ) );
 			update_post_meta( $id, 'dk_price_monthly', Plans::clean_price( sanitize_text_field( (string) ( $row['monthly'] ?? '' ) ) ) );
 			update_post_meta( $id, 'dk_price_yearly', Plans::clean_price( sanitize_text_field( (string) ( $row['yearly'] ?? '' ) ) ) );

@@ -94,17 +94,6 @@ final class GlossaryPage {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
 		$product = Product::current();
-		if ( ! $product ) {
-			Product::render_step(
-				self::SLUG,
-				__( 'Glossary', 'docuknow' ),
-				__( 'Terms', 'docuknow' ),
-				static function ( int $id ): int {
-					return Product::count_posts( Glossary::POST_TYPE, $id );
-				}
-			);
-			return;
-		}
 		$posts = get_posts(
 			array(
 				'tax_query'      => array( array( 'taxonomy' => Product::TAX, 'field' => 'term_id', 'terms' => array( $product ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.

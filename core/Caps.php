@@ -41,15 +41,12 @@ final class Caps {
 	}
 
 	/**
-	 * Lowest role chosen for an area, or its default. Choices are used only while Pro is active.
+	 * Lowest role chosen for an area, or its default.
 	 *
 	 * @param string $area docs, settings or analytics.
 	 */
 	public static function role( string $area ): string {
 		$def = self::DEFAULTS[ $area ] ?? 'administrator';
-		if ( ! apply_filters( 'docuknow_is_pro', false ) ) {
-			return $def;
-		}
 		$opt  = get_option( self::OPTION, array() );
 		$role = is_array( $opt ) && isset( $opt[ $area ] ) ? (string) $opt[ $area ] : $def;
 		return isset( self::ROLES[ $role ] ) ? $role : $def;

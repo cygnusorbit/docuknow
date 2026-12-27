@@ -445,17 +445,6 @@ final class Board {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
 		$product = Product::current();
-		if ( ! $product ) {
-			Product::render_step(
-				self::SLUG,
-				__( 'Documentation', 'docuknow' ),
-				__( 'Documentations', 'docuknow' ),
-				static function ( int $id ): int {
-					return Product::count_posts( Components::POST_TYPE, $id );
-				}
-			);
-			return;
-		}
 		$docs = get_posts(
 			array(
 				'post_type'           => Components::POST_TYPE,

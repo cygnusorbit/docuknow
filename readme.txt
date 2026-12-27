@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.19
+Stable tag: 1.0.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 
 **Changelog** - releases with a version, a date and a typed change list (new, improved, fixed, security, removed), a timeline, a what's-new box and an RSS feed.
 
-**Pricing** - plans side by side with a monthly and yearly switch. The free version publishes up to three plans and keeps one knowledge base; DocuKnow Pro lifts both limits.
+**Pricing** - plans side by side with a monthly and yearly switch. Publish as many plans as you like.
 
 **Series** - the free Mint series gives every module (docs, knowledge base, changelog, pricing) its own layout, icons and colours, with slide toggles such as Show Recently updated and one brand colour you can change.
 
@@ -77,6 +77,14 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.20 =
+* New: Quick Setup creates a page for each module, shows live design previews and adds your first doc without leaving the setup.
+* Fixed: Quick Setup no longer creates a second Documentation page, and "Proceed to Next Step" saves the current step.
+* New: a visitor's chat is kept while they move between pages in the same tab.
+* Changed: no limits on price plans or knowledge bases. Per-module themes and layouts, the Font Awesome Kit and all role choices are free.
+* Changed: managing several products is now in the DocuKnow Products add-on for DocuKnow Pro. Pages that already show a product keep working. If you have more than one product, install the add-on to edit the others.
+* New: a dismissible DocuKnow Pro notice on DocuKnow screens, shown only while Pro is not active.
 
 = 1.0.19 =
 * New: floating chat button with a slide-out chat panel and an animated speech bubble (Chatbot, Floating Button).

@@ -38,6 +38,22 @@
 		}
 	}
 
+	// The conversation stays in this tab only (sessionStorage), so it follows the visitor
+	// from page to page and is gone when the tab is closed. Nothing extra goes to the server.
+	var KEEP = 20;
+	var storeKey = 'dkChat:' + cfg.url + ':' + ( cfg.who || '0' );
+
+	function history() {
+		try {
+			var list = JSON.parse( window.sessionStorage.getItem( storeKey ) || '[]' );
+			return Array.isArray( list ) ? list : [];
+		} catch ( e ) { return []; }
+	}
+
+	function keep( list ) {
+		try { window.sessionStorage.setItem( storeKey, JSON.stringify( list.slice( -KEEP ) ) ); } catch ( e ) {}
+	}
+
 	function setup( box ) {
 		var log = box.querySelector( '[data-dkcb-log]' );
 		var form = box.querySelector( '[data-dkcb-form]' );
@@ -59,7 +75,7 @@
 			window.fetch( cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { q: question } ) } )
 				.then( function ( r ) { return r.json().then( function ( d ) { return { ok: r.ok, d: d }; } ); } )
 				.then( function ( res ) {
-					if ( res.ok ) { fill( bot, res.d ); } else { bot.textContent = res.d && res.d.message ? res.d.message : cfg.error; }
+					if ( res.ok ) { fill( bot, res.d ); keep( history().concat( { q: question, d: res.d } ) ); } else { bot.textContent = res.d && res.d.message ? res.d.message : cfg.error; }
 				} )
 				.catch( function () { bot.textContent = cfg.error; } )
 				.then( function () {
@@ -67,6 +83,13 @@
 					log.scrollTop = bot.offsetTop - log.offsetTop - 8;
 				} );
 		}
+
+		history().forEach( function ( turn ) {
+			if ( ! turn || ! turn.q || ! turn.d || ( turn.d.found && ! turn.d.answer ) ) { return; }
+			say( 'dkcb__msg--me', turn.q );
+			fill( say( 'dkcb__msg--bot', '' ), turn.d );
+			log.scrollTop = log.scrollHeight;
+		} );
 
 		form.addEventListener( 'submit', function ( ev ) {
 			ev.preventDefault();

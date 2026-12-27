@@ -1,7 +1,7 @@
 <?php
 /**
  * Icons. One small set of icons, drawn from the chosen source: DocuKnow's own inline SVG (default),
- * Font Awesome Free classes (the site must load Font Awesome), or a Font Awesome Kit (Pro).
+ * Font Awesome Free classes (the site must load Font Awesome), or a Font Awesome Kit.
  *
  * @package DocuKnow
  */
@@ -94,13 +94,10 @@ final class Icons {
 	}
 
 	/**
-	 * The source in use. A Kit needs Pro; without it the built-in icons are used.
+	 * The source in use.
 	 */
 	public static function source(): string {
 		$source = (string) Settings::get( 'icon_source' );
-		if ( 'kit' === $source && ! License::can( 'fa_kit' ) ) {
-			return 'builtin';
-		}
 		return in_array( $source, self::SOURCES, true ) ? $source : 'builtin';
 	}
 

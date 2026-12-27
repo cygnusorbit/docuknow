@@ -132,9 +132,6 @@ final class Settings {
 		$out['scheme']  = isset( $raw['scheme'] ) && in_array( $raw['scheme'], array( 'auto', 'light', 'dark' ), true ) ? $raw['scheme'] : 'light';
 
 		$icons = isset( $raw['icon_source'] ) ? (string) $raw['icon_source'] : 'builtin';
-		if ( 'kit' === $icons && ! License::can( 'fa_kit' ) ) {
-			$icons = 'builtin';
-		}
 		$out['icon_source'] = in_array( $icons, array( 'builtin', 'fa-free', 'kit' ), true ) ? $icons : 'builtin';
 		$out['scheme_toggle'] = empty( $raw['scheme_toggle'] ) ? 0 : 1;
 		$out['delete_data'] = empty( $raw['delete_data'] ) ? 0 : 1;

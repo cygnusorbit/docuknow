@@ -185,6 +185,7 @@ final class Ui {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
 		}
 		echo '</div></header>';
+		Promo::bar();
 		// P268: draw the Settings tab list around the screens that moved out of the sidebar.
 		$page  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
 		$moved = array(
@@ -210,6 +211,7 @@ final class Ui {
 	public static function brand( string $add_label, string $title = '' ): void {
 		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '" data-dk-scheme-fixed>';
 		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions">' . self::scheme_button() . '<a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		Promo::bar();
 	}
 
 	/**

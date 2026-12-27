@@ -381,11 +381,11 @@ check( 'frontend is light only, whatever the old scheme setting says', 'light' =
 check( 'dark colors of the pack still apply when only light is overridden', false !== strpos( $css, '--dk-color-primary:#fafafa;' ) );
 remove_all_filters( 'docuknow_is_pro' );
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'mono' );
-check( 'a pro series falls back to Mint without Pro', 'default' === \DocuKnow\Core\Series::for_module( 'docs' ) );
+check( 'a registered series is usable', 'mono' === \DocuKnow\Core\Series::for_module( 'docs' ) );
 
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'pack' => 'default', 'module_theme' => array( 'docs' => 'mono' ), 'module_layout' => array( 'docs' => 'mono' ) );
-check( 'per-module theme is ignored without Pro', false === strpos( Theme::css(), 'data-dk-module="docs"' ) );
-check( 'per-module layout is ignored without Pro', 'cats' === Packs::layout_for( 'docs' )['children'][1]['children'][0]['children'][0]['children'][0]['id'] );
+check( 'per-module theme works without Pro', false !== strpos( Theme::css(), 'data-dk-module="docs"' ) );
+check( 'per-module layout works without Pro (mono has two columns)', 2 === count( Packs::layout_for( 'docs' )['children'][1]['children'][0]['children'] ) );
 
 add_filter( 'docuknow_is_pro', static function () { return true; } ); // phpcs:ignore
 $css = Theme::css();
@@ -409,7 +409,7 @@ $clean = Settings::sanitize(
 check( 'unknown pack falls back to default', 'default' === $clean['pack'] );
 check( 'bad density falls back to compact', 'compact' === $clean['density'] );
 check( 'bad scheme falls back to light', 'light' === $clean['scheme'] );
-check( 'Font Awesome Kit needs Pro', 'builtin' === $clean['icon_source'] );
+check( 'Font Awesome Kit is free', 'kit' === $clean['icon_source'] );
 check( 'delete_data switch saved as 1', 1 === $clean['delete_data'] );
 check( 'unknown settings keys dropped', ! isset( $clean['evil'] ) );
 check( 'invalid color dropped, valid kept', ! isset( $clean['tokens']['light']['color-primary'] ) && '#abcdef' === $clean['tokens']['light']['color-link'] );
@@ -484,7 +484,7 @@ check( 'unknown icon gives nothing', '' === Icons::get( 'nope' ) );
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'icon_source' => 'fa-free' );
 check( 'font awesome free uses classes only', false !== strpos( Icons::get( 'check' ), 'fa-check' ) && false === strpos( Icons::get( 'check' ), '<svg' ) );
 $GLOBALS['dk_options']['docuknow_settings'] = array( 'icon_source' => 'kit' );
-check( 'kit needs pro, otherwise built-in icons', 'builtin' === Icons::source() );
+check( 'kit works without Pro', 'kit' === Icons::source() );
 $sx = Settings::sanitize( array( 'icon_source' => 'evil', 'scheme_toggle' => '1' ) );
 check( 'icon source is validated and the dark switch is stored', 'builtin' === $sx['icon_source'] && 1 === $sx['scheme_toggle'] );
 check( 'dark switch defaults off', 0 === Settings::sanitize( array() )['scheme_toggle'] );
@@ -533,7 +533,7 @@ if ( '' !== $pro_packs ) {
 	check( 'series: chosen colour stays on its own series', false === strpos( substr( $css, 0, (int) strpos( $css, '}' ) ), '#0ea5e9' ) && false === strpos( $kb_rule[0] ?? '', '#0ea5e9' ) );
 	check( 'series: preview css is scoped', 0 === strpos( Series::preview_css( 'hero', '#box' ), '#box .dk{' ) && false !== strpos( Series::preview_css( 'hero', '#box' ), '--dk-color-primary:#e11d48;' ) );
 	remove_all_filters( 'docuknow_is_pro' );
-	check( 'series: pro series cannot be chosen without Pro', ! Series::choose( 'docs', 'hero' ) );
+	check( 'series: every registered series is usable', Series::usable( Series::get( 'hero' ) ) );
 	$GLOBALS['dk_options'] = array();
 }
 

@@ -248,10 +248,8 @@ final class Packs {
 	 * @param array $pack Pack.
 	 */
 	public static function is_selectable( array $pack ): bool {
-		if ( 'pro' !== $pack['tier'] ) {
-			return true;
-		}
-		return class_exists( License::class ) && License::can( 'more_packs' );
+		// Every registered pack can be used; an add-on registers only what the site may use.
+		return isset( $pack['tier'] );
 	}
 
 	/**

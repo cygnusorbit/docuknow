@@ -54,7 +54,6 @@ final class ChangelogPage {
 		}
 		$product = self::current_product();
 		if ( ! $product ) {
-			Products::enqueue();
 			return;
 		}
 		$versions = array();
@@ -141,7 +140,6 @@ final class ChangelogPage {
 		}
 		$product = self::current_product();
 		if ( ! $product ) {
-			Products::render();
 			return;
 		}
 		$posts = get_posts(

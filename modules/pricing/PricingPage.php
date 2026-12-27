@@ -51,7 +51,6 @@ final class PricingPage {
 			return;
 		}
 		if ( ! self::current_product() ) {
-			\DocuKnow\Modules\Changelog\Products::enqueue();
 			return;
 		}
 		wp_enqueue_script( 'docuknow-list', DOCUKNOW_URL . 'assets/js/list.js', array(), Assets::ver( 'assets/js/list.js' ), true );
@@ -99,14 +98,6 @@ final class PricingPage {
 		}
 		$product = self::current_product();
 		if ( ! $product ) {
-			\DocuKnow\Modules\Docs\Product::render_step(
-				self::SLUG,
-				__( 'Price Table', 'docuknow' ),
-				__( 'Plans', 'docuknow' ),
-				static function ( int $id ): int {
-					return \DocuKnow\Modules\Docs\Product::count_posts( Module::POST_TYPE, $id );
-				}
-			);
 			return;
 		}
 		$posts = get_posts(
@@ -175,22 +166,6 @@ final class PricingPage {
 	}
 
 	/**
-	 * Notice when the free limit kept a plan as a draft.
-	 *
-	 * @param int  $id        Plan id.
-	 * @param bool $wanted_on Whether publishing was requested.
-	 * @return string Empty when nothing to say.
-	 */
-	private static function limit_notice( int $id, bool $wanted_on ): string {
-		delete_transient( 'docuknow_plan_limit_' . get_current_user_id() );
-		if ( $wanted_on && 'publish' !== get_post_status( $id ) ) {
-			/* translators: %d: number of plans. */
-			return sprintf( __( 'The free version publishes up to %d plans. This plan was saved as a draft. DocuKnow Pro removes the limit.', 'docuknow' ), Module::FREE_LIMIT );
-		}
-		return '';
-	}
-
-	/**
 	 * AJAX: create or update a plan.
 	 */
 	public static function save(): void {
@@ -224,7 +199,6 @@ final class PricingPage {
 		if ( $id ) {
 			$data['ID'] = $id;
 		}
-		Module::for_product( $product );
 		$result = wp_insert_post( $data, true );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
@@ -238,7 +212,7 @@ final class PricingPage {
 		update_post_meta( $pid, 'dk_cta_label', sanitize_text_field( $get( 'cta_label' ) ) );
 		update_post_meta( $pid, 'dk_cta_url', esc_url_raw( $get( 'cta_url' ) ) );
 		update_post_meta( $pid, 'dk_featured', '' !== $get( 'featured' ) ? 1 : 0 );
-		wp_send_json_success( array( 'notice' => self::limit_notice( $pid, $on ) ) );
+		wp_send_json_success( array() );
 	}
 
 	/**
@@ -276,6 +250,6 @@ final class PricingPage {
 				'post_status' => $on ? 'publish' : 'draft',
 			)
 		);
-		wp_send_json_success( array( 'notice' => self::limit_notice( $id, $on ) ) );
+		wp_send_json_success( array() );
 	}
 }

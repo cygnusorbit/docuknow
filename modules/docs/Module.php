@@ -60,34 +60,10 @@ final class Module {
 		Attachments::init();
 		Patterns::init();
 		\DocuKnow\Modules\Elementor\Loader::init();
-		add_filter( 'pre_insert_term', array( self::class, 'limit_kb' ), 10, 2 );
 		add_shortcode( 'docuknow_docs', array( self::class, 'shortcode' ) );
 		if ( is_readable( DOCUKNOW_DIR . 'blocks/docs/block.json' ) ) {
 			register_block_type( DOCUKNOW_DIR . 'blocks/docs' );
 		}
-	}
-
-	/**
-	 * Free sites keep one knowledge base; Pro allows more.
-	 *
-	 * @param mixed  $term     Term name.
-	 * @param string $taxonomy Taxonomy.
-	 * @return mixed
-	 */
-	public static function limit_kb( $term, $taxonomy ) {
-		if ( Components::TAX_KB !== $taxonomy || \DocuKnow\Core\License::can( 'multi_kb' ) ) {
-			return $term;
-		}
-		$count = wp_count_terms(
-			array(
-				'taxonomy'   => Components::TAX_KB,
-				'hide_empty' => false,
-			)
-		);
-		if ( ! is_wp_error( $count ) && (int) $count >= 1 ) {
-			return new \WP_Error( 'docuknow_kb_limit', __( 'The free version has one knowledge base. DocuKnow Pro allows more.', 'docuknow' ) );
-		}
-		return $term;
 	}
 
 	/**

@@ -45,15 +45,12 @@ final class Theme {
 	}
 
 	/**
-	 * Per-module layout pack (Pro). Returns '' when not set or not allowed.
+	 * Per-module layout pack. Returns the default when not set.
 	 *
 	 * @param string $id     Default id.
 	 * @param string $module Module id.
 	 */
 	public static function layout_pack( $id, $module = '' ): string {
-		if ( ! License::can( 'pack_overrides' ) ) {
-			return (string) $id;
-		}
 		$map = (array) Settings::get( 'module_layout' );
 		return isset( $map[ $module ] ) ? (string) $map[ $module ] : (string) $id;
 	}
@@ -71,23 +68,21 @@ final class Theme {
 			$layers[] = $pack['tokens'];
 		}
 
-		if ( License::can( 'pack_overrides' ) ) {
-			foreach ( (array) Settings::get( 'module_theme' ) as $module => $pack_id ) {
-				$themed = Packs::get( (string) $pack_id );
-				if ( null !== $themed && in_array( $module, Tokens::MODULES, true ) ) {
-					$layers[] = array_merge(
-						Tokens::empty_set(),
-						array(
-							'modules' => array(
-								$module => array(
-									'shared' => $themed['tokens']['shared'],
-									'light'  => $themed['tokens']['light'],
-									'dark'   => $themed['tokens']['dark'],
-								),
+		foreach ( (array) Settings::get( 'module_theme' ) as $module => $pack_id ) {
+			$themed = Packs::get( (string) $pack_id );
+			if ( null !== $themed && in_array( $module, Tokens::MODULES, true ) ) {
+				$layers[] = array_merge(
+					Tokens::empty_set(),
+					array(
+						'modules' => array(
+							$module => array(
+								'shared' => $themed['tokens']['shared'],
+								'light'  => $themed['tokens']['light'],
+								'dark'   => $themed['tokens']['dark'],
 							),
-						)
-					);
-				}
+						),
+					)
+				);
 			}
 		}
 

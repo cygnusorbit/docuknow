@@ -7,7 +7,6 @@
 
 namespace DocuKnow\Core\Admin;
 
-use DocuKnow\Core\License;
 use DocuKnow\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -55,7 +54,9 @@ final class Dashboard {
 		echo Ui::stat( __( 'Published Documentations', 'docuknow' ), $docs['publish'], 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::stat( __( 'Releases', 'docuknow' ), $releases['all'], 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::stat( __( 'Price Table Plans', 'docuknow' ), $plans['all'], 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '</div><div class="dkx-cols"><div class="dkx-col">';
+		echo '</div>';
+		Promo::banner();
+		echo '<div class="dkx-cols"><div class="dkx-col">';
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( 'Welcome to DocuKnow', 'docuknow' ) . '</h2><p>' . esc_html__( 'Write documentation, build a knowledge base, publish a changelog and show pricing, all with one design. Pick a look in Settings, then add your first doc.', 'docuknow' ) . '</p>';
 		echo Ui::button( __( 'Open Settings', 'docuknow' ), $theme, true, 'cog' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -72,14 +73,6 @@ final class Dashboard {
 			echo '<p>' . esc_html__( 'No documentations yet.', 'docuknow' ) . '</p>';
 		}
 		echo '</div></div><div class="dkx-col">';
-
-		if ( ! License::is_pro() ) {
-			echo '<div class="dkx-card"><h2>' . esc_html__( 'Want more features?', 'docuknow' ) . '</h2><ul class="dkx-links">';
-			foreach ( array( __( 'Extra template packs', 'docuknow' ), __( 'Per-module colours and layouts', 'docuknow' ), __( 'Font Awesome Kit icons', 'docuknow' ), __( 'Priority support', 'docuknow' ) ) as $feature ) {
-				echo '<li>' . \DocuKnow\Core\Icons::get( 'check' ) . esc_html( $feature ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			}
-			echo '</ul><a class="dkx-cta" href="' . esc_url( (string) apply_filters( 'docuknow_upgrade_url', 'https://wordpress.org/plugins/docuknow/' ) ) . '">' . esc_html__( 'Upgrade to Pro', 'docuknow' ) . '</a></div>';
-		}
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( "What's New", 'docuknow' ) . '</h2>';
 		if ( $news ) {

@@ -205,11 +205,10 @@ final class ThemePage {
 					<tr>
 						<th scope="row"><label for="dk-icons"><?php echo esc_html__( 'Icons', 'docuknow' ); ?></label></th>
 						<td>
-							<?php $kit_ok = License::can( 'fa_kit' ); ?>
 							<select id="dk-icons" name="<?php echo esc_attr( $name ); ?>[icon_source]">
 								<option value="builtin" <?php selected( $settings['icon_source'], 'builtin' ); ?>><?php echo esc_html__( 'DocuKnow icons (built in)', 'docuknow' ); ?></option>
 								<option value="fa-free" <?php selected( $settings['icon_source'], 'fa-free' ); ?>><?php echo esc_html__( 'Font Awesome Free (your site loads it)', 'docuknow' ); ?></option>
-								<option value="kit" <?php selected( $settings['icon_source'], 'kit' ); ?> <?php disabled( ! $kit_ok ); ?>><?php echo esc_html( $kit_ok ? __( 'Font Awesome Kit', 'docuknow' ) : __( 'Font Awesome Kit (Pro)', 'docuknow' ) ); ?></option>
+								<option value="kit" <?php selected( $settings['icon_source'], 'kit' ); ?> ><?php echo esc_html__( 'Font Awesome Kit', 'docuknow' ); ?></option>
 							</select>
 							<p class="description"><?php echo esc_html__( 'The built-in icons need nothing else. The Font Awesome choices only use its classes; DocuKnow does not load Font Awesome for you.', 'docuknow' ); ?></p>
 						</td>
