@@ -15,8 +15,8 @@ final class Plugin {
 	 * Boot all parts. Order of the lines below is the order of patches.
 	 */
 	public static function boot(): void {
+		Migrate::run();
 		Assets::init();
-		License::init();
 		Settings::init();
 		TextOverrides::init();
 		Admin\TextPage::init();

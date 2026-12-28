@@ -18,7 +18,7 @@ $GLOBALS['terms'] = array(
 );
 $GLOBALS['posts'] = array();
 for ( $i = 1; $i <= 70; $i++ ) {
-	$GLOBALS['posts'][] = (object) array( 'ID' => $i, 'post_type' => 'dk_release', 'product' => $i <= 60 ? 'alpha' : 'alpha-pro' );
+	$GLOBALS['posts'][] = (object) array( 'ID' => $i, 'post_type' => 'docuknow_release', 'product' => $i <= 60 ? 'alpha' : 'alpha-pro' );
 }
 
 function add_filter() {} function add_action() {} function do_action() {}
@@ -40,7 +40,7 @@ function taxonomy_exists() { return true; }
 function get_terms() { return $GLOBALS['terms']; }
 function get_term_by( $f, $v ) { foreach ( $GLOBALS['terms'] as $t ) { if ( $t->slug === $v || $t->term_id === $v ) { return $t; } } return false; }
 function get_term_meta() { return ''; }
-function get_post_meta( $id, $k ) { return 'dk_version' === $k ? '1.0.' . $id : ( 'dk_changes_text' === $k ? "new: thing $id" : '2026-12-01' ); }
+function get_post_meta( $id, $k ) { return 'docuknow_version' === $k ? '1.0.' . $id : ( 'docuknow_changes_text' === $k ? "new: thing $id" : '2026-12-01' ); }
 function get_the_title( $p ) { return '1.0.' . $p->ID; }
 function get_post_time() { return '2026-12-01'; }
 function mysql2date( $f, $d ) { return date( $f, strtotime( $d ) ); }
@@ -68,7 +68,7 @@ function get_posts( $a ) {
 class WP_Query {
 	public $found_posts = 0; public $posts = array();
 	public function __construct( $a ) {
-		if ( 'dk_release' !== $a['post_type'] ) { return; }
+		if ( 'docuknow_release' !== $a['post_type'] ) { return; }
 		$all = match_posts( '', $a['tax_query'][0]['terms'][0] ?? 0, 0 );
 		$this->found_posts = count( $all ); $this->posts = $all ? array( $all[0]->ID ) : array();
 	}
@@ -85,19 +85,19 @@ function check( $name, $ok ) { global $pass, $fail; $ok ? ++$pass : ++$fail; ech
 $view = static function () { return ProductPicker::gate( 'changelog', static function ( $slug ) { return Module::component( array(), array( 'args' => array( 'product' => $slug ) ) ); } ); };
 
 $html = (string) $view();
-check( 'two products: choice first', false !== strpos( $html, 'Choose a product' ) && false !== strpos( $html, 'dk_product=alpha-pro' ) );
+check( 'two products: choice first', false !== strpos( $html, 'Choose a product' ) && false !== strpos( $html, 'docuknow_product=alpha-pro' ) );
 check( 'no releases before choosing', false === strpos( $html, 'dk-timeline' ) );
-$_GET['dk_product'] = 'alpha';
+$_GET['docuknow_product'] = 'alpha';
 $html = (string) $view();
 check( 'chosen product: every release on one page (60, over the old 50 cap)', 60 === substr_count( $html, '<article ' ) );
 check( 'only that product', false === strpos( $html, '1.0.61<' ) );
 check( 'versions are not links to single pages', false === strpos( $html, '<a href' ) );
 check( 'link back to all products', false !== strpos( $html, 'All products' ) );
 check( 'limit still shortens', 3 === substr_count( Module::component( array(), array( 'args' => array( 'limit' => 3, 'product' => 'alpha' ) ) ), '<article ' ) );
-$_GET['dk_product'] = 'nope';
+$_GET['docuknow_product'] = 'nope';
 check( 'unknown product shows the choice', false !== strpos( (string) $view(), 'Choose a product' ) );
 array_pop( $GLOBALS['terms'] );
 check( 'one product: no choice', null === $view() );
-file_put_contents( '/tmp/v15/timeline.html', ( $_GET['dk_product'] = 'alpha' ) ? Module::component( array(), array( 'args' => array( 'limit' => 3, 'product' => 'alpha' ) ) ) : '' );
+file_put_contents( '/tmp/v15/timeline.html', ( $_GET['docuknow_product'] = 'alpha' ) ? Module::component( array(), array( 'args' => array( 'limit' => 3, 'product' => 'alpha' ) ) ) : '' );
 echo "$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

@@ -91,7 +91,11 @@ final class Search {
 		}
 		$args = (array) apply_filters( 'docuknow_doc_query_args', $args );
 		$out  = array();
+		$guest = ! is_user_logged_in();
 		foreach ( get_posts( $args ) as $post ) {
+			if ( $guest && 1 === (int) get_post_meta( $post->ID, 'docuknow_internal', true ) ) {
+				continue; // Internal docs are for logged-in users only.
+			}
 			$out[] = array(
 				'id'      => (int) $post->ID,
 				'title'   => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),

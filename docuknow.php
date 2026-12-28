@@ -2,10 +2,11 @@
 /**
  * Plugin Name:       DocuKnow
  * Description:       Documentation, knowledge base, changelog and pricing tables in one plugin with one consistent look.
- * Version:           1.0.20
+ * Version:           1.0.21
  * Requires at least: 6.5
  * Requires PHP:      8.0
- * Author:            DocuKnow
+ * Author:            1HotDesigns
+ * Author URI:        https://1hotdesigns.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       docuknow
@@ -20,7 +21,7 @@ if ( defined( 'DOCUKNOW_VERSION' ) ) {
 	return;
 }
 
-define( 'DOCUKNOW_VERSION', '1.0.20' );
+define( 'DOCUKNOW_VERSION', '1.0.21' );
 define( 'DOCUKNOW_API_VERSION', 1 );
 define( 'DOCUKNOW_FILE', __FILE__ );
 define( 'DOCUKNOW_DIR', plugin_dir_path( __FILE__ ) );

@@ -4,7 +4,7 @@
  * categories, docs, releases, plans, glossary terms and an FAQ, plus a demo page for every
  * series this site can use. Data comes from templates/demo/<id>.json (no code, no remote calls).
  *
- * Everything it makes is marked with the _dk_demo meta and listed in the docuknow_demo option,
+ * Everything it makes is marked with the _docuknow_demo meta and listed in the docuknow_demo option,
  * so loading again updates in place and "Remove demo content" takes away only what it made.
  * An existing product, knowledge base or category with the same slug is reused when it holds no
  * published docs, so an old hand-made demo is repaired instead of duplicated.
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 final class DemoContent {
 
 	public const OPTION = 'docuknow_demo';
-	public const MARK   = '_dk_demo';
+	public const MARK   = '_docuknow_demo';
 	public const SET    = 'orbit-crm';
 
 	/** Shortcode tag per module, in page order. */
@@ -88,7 +88,7 @@ final class DemoContent {
 			$id = self::term( Components::TAX_KB, $row, 0, $state );
 			if ( $id ) {
 				update_term_meta( $id, Product::META, $product );
-				update_term_meta( $id, 'dk_order', (int) ( $row['order'] ?? 0 ) );
+				update_term_meta( $id, 'docuknow_order', (int) ( $row['order'] ?? 0 ) );
 				$kbs[ $row['slug'] ] = $id;
 			}
 		}
@@ -99,7 +99,7 @@ final class DemoContent {
 			$id     = self::term( Components::TAX_CAT, $row, $parent, $state );
 			if ( $id ) {
 				update_term_meta( $id, Product::META, $product );
-				update_term_meta( $id, 'dk_order', (int) ( $row['order'] ?? 0 ) );
+				update_term_meta( $id, 'docuknow_order', (int) ( $row['order'] ?? 0 ) );
 				if ( isset( $kbs[ $row['kb'] ?? '' ] ) ) {
 					update_term_meta( $id, CategoriesPage::META_KB, $kbs[ $row['kb'] ] );
 				}
@@ -119,31 +119,31 @@ final class DemoContent {
 		}
 
 		foreach ( (array) ( $data['releases'] ?? array() ) as $row ) {
-			$id = self::post( 'dk_release', $row['slug'], $row['title'], '', '', 0, $state, (string) $row['date'] . ' 09:00:00' );
+			$id = self::post( 'docuknow_release', $row['slug'], $row['title'], '', '', 0, $state, (string) $row['date'] . ' 09:00:00' );
 			if ( $id ) {
-				update_post_meta( $id, 'dk_version', sanitize_text_field( (string) $row['version'] ) );
-				update_post_meta( $id, 'dk_release_date', sanitize_text_field( (string) $row['date'] ) );
-				update_post_meta( $id, 'dk_changes_text', sanitize_textarea_field( implode( "\n", (array) $row['changes'] ) ) );
+				update_post_meta( $id, 'docuknow_version', sanitize_text_field( (string) $row['version'] ) );
+				update_post_meta( $id, 'docuknow_release_date', sanitize_text_field( (string) $row['date'] ) );
+				update_post_meta( $id, 'docuknow_changes_text', sanitize_textarea_field( implode( "\n", (array) $row['changes'] ) ) );
 				wp_set_object_terms( $id, array( $product ), Product::TAX );
 			}
 		}
 
 		foreach ( (array) ( $data['plans'] ?? array() ) as $row ) {
-			$id = self::post( 'dk_plan', $row['slug'], $row['title'], '', (string) $row['excerpt'], (int) $row['order'], $state );
+			$id = self::post( 'docuknow_plan', $row['slug'], $row['title'], '', (string) $row['excerpt'], (int) $row['order'], $state );
 			if ( $id ) {
-				update_post_meta( $id, 'dk_price_monthly', sanitize_text_field( (string) $row['monthly'] ) );
-				update_post_meta( $id, 'dk_price_yearly', sanitize_text_field( (string) $row['yearly'] ) );
-				update_post_meta( $id, 'dk_currency', sanitize_text_field( (string) $row['currency'] ) );
-				update_post_meta( $id, 'dk_features', sanitize_textarea_field( implode( "\n", (array) $row['features'] ) ) );
-				update_post_meta( $id, 'dk_cta_label', sanitize_text_field( (string) $row['cta'] ) );
-				update_post_meta( $id, 'dk_cta_url', '#' );
-				update_post_meta( $id, 'dk_featured', (int) $row['featured'] );
+				update_post_meta( $id, 'docuknow_price_monthly', sanitize_text_field( (string) $row['monthly'] ) );
+				update_post_meta( $id, 'docuknow_price_yearly', sanitize_text_field( (string) $row['yearly'] ) );
+				update_post_meta( $id, 'docuknow_currency', sanitize_text_field( (string) $row['currency'] ) );
+				update_post_meta( $id, 'docuknow_features', sanitize_textarea_field( implode( "\n", (array) $row['features'] ) ) );
+				update_post_meta( $id, 'docuknow_cta_label', sanitize_text_field( (string) $row['cta'] ) );
+				update_post_meta( $id, 'docuknow_cta_url', '#' );
+				update_post_meta( $id, 'docuknow_featured', (int) $row['featured'] );
 				wp_set_object_terms( $id, array( $product ), Product::TAX );
 			}
 		}
 
 		foreach ( (array) ( $data['glossary'] ?? array() ) as $row ) {
-			$id = self::post( 'dk_term', $row['slug'], $row['title'], '', (string) $row['definition'], 0, $state );
+			$id = self::post( 'docuknow_term', $row['slug'], $row['title'], '', (string) $row['definition'], 0, $state );
 			if ( $id ) {
 				wp_set_object_terms( $id, array( $product ), Product::TAX );
 			}
@@ -151,7 +151,7 @@ final class DemoContent {
 
 		$faq = 0;
 		if ( ! empty( $data['faq']['items'] ) ) {
-			$faq = self::post( 'dk_faq', self::SET . '-faq', (string) $data['faq']['title'], '', '', 0, $state );
+			$faq = self::post( 'docuknow_faq', self::SET . '-faq', (string) $data['faq']['title'], '', '', 0, $state );
 			if ( $faq ) {
 				$items = array();
 				foreach ( (array) $data['faq']['items'] as $item ) {
@@ -160,7 +160,7 @@ final class DemoContent {
 						'a' => wp_kses_post( (string) $item['a'] ),
 					);
 				}
-				update_post_meta( $faq, 'dk_faq_items', $items );
+				update_post_meta( $faq, 'docuknow_faq_items', $items );
 			}
 		}
 

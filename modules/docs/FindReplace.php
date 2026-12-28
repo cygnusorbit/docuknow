@@ -107,10 +107,10 @@ final class FindReplace {
 		);
 		echo '</label></div><div class="dkfr__opts">';
 		echo Ui::switch_row( 'dkfr_case', false, __( 'Match case', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
-		echo Ui::switch_row( 'dkfr_word', false, __( 'Whole words only', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'dkfr_title', true, __( 'Include doc titles', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'dkfr_code', false, __( 'Include code blocks', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'dkfr_drafts', true, __( 'Include drafts and private docs', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'dkfr_word', false, __( 'Whole words only', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
+		echo Ui::switch_row( 'dkfr_title', true, __( 'Include doc titles', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
+		echo Ui::switch_row( 'dkfr_code', false, __( 'Include code blocks', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
+		echo Ui::switch_row( 'dkfr_drafts', true, __( 'Include drafts and private docs', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
 		echo '</div><div class="dkfr__actions"><button type="button" class="dk-btn dk-btn--primary" data-dkfr-preview>' . esc_html__( 'Preview', 'docuknow' ) . '</button></div></div>';
 		echo '<div class="dkfr__out" data-dkfr-out aria-live="polite"></div>';
 		echo '</section>';

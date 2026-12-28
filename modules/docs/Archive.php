@@ -38,7 +38,7 @@ final class Archive {
 		if ( is_post_type_archive( Components::POST_TYPE ) ) {
 			return 'docs';
 		}
-		if ( is_post_type_archive( 'dk_release' ) ) {
+		if ( is_post_type_archive( 'docuknow_release' ) ) {
 			return 'releases';
 		}
 		if ( is_tax( Components::TAX_CAT ) ) {
@@ -160,13 +160,16 @@ final class Archive {
 	public static function output(): void {
 		$html = self::html();
 		if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+			// Render the theme parts first, as the block template canvas does, so scripts and styles they add reach wp_head() and wp_footer().
+			$docuknow_header = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+			$docuknow_footer = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' );
 			echo '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr( get_bloginfo( 'charset' ) ) . '" /><meta name="viewport" content="width=device-width, initial-scale=1" />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core helper.
 			wp_head();
 			echo '</head><body class="' . esc_attr( implode( ' ', get_body_class( 'dk-archive-page' ) ) ) . '">';
 			wp_body_open();
-			echo '<div class="wp-site-blocks">' . do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output.
+			echo '<div class="wp-site-blocks">' . $docuknow_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output.
 			echo '<main class="dk-archive wp-block-group">' . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes its own output.
-			echo do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output.
+			echo $docuknow_footer . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output.
 			wp_footer();
 			echo '</body></html>';
 			return;

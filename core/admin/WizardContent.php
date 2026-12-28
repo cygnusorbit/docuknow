@@ -64,7 +64,7 @@ final class WizardContent {
 			wp_set_object_terms( (int) $id, array( $term_id ), Components::TAX_CAT );
 		}
 		// P349: saved by "Proceed to Next Step", so carry on to Design.
-		Wizard::back( empty( $_POST['next'] ) ? 3 : 4, 'content_ok', array( 'dk_doc' => (string) (int) $id ) );
+		Wizard::back( empty( $_POST['next'] ) ? 3 : 4, 'content_ok', array( 'docuknow_doc' => (string) (int) $id ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ final class WizardContent {
 	 */
 	public static function render(): void {
 		echo '<h2>' . esc_html__( 'Create your content', 'docuknow' ) . '</h2><p>' . esc_html__( 'Add your first doc here. A category groups related docs.', 'docuknow' ) . '</p>';
-		$id = isset( $_GET['dk_doc'] ) ? absint( wp_unslash( $_GET['dk_doc'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+		$id = isset( $_GET['docuknow_doc'] ) ? absint( wp_unslash( $_GET['docuknow_doc'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
 		if ( $id && Components::POST_TYPE === get_post_type( $id ) && current_user_can( 'edit_post', $id ) ) {
 			echo '<p class="dkx-wizard__made"><strong>' . esc_html( get_the_title( $id ) ) . '</strong> <a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html__( 'Write its content', 'docuknow' ) . '</a></p>';
 		}

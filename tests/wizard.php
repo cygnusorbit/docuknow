@@ -39,13 +39,13 @@ function run_pages( array $post ): string {
 	return '';
 }
 $to = run_pages( array( 'page_docs' => '1', 'page_pricing' => '1' ) );
-check( 'page creation makes the chosen pages only', 2 === count( $GLOBALS['dk_pages'] ) );
+check( 'page creation makes the chosen pages only', 2 === count( $GLOBALS['docuknow_pages'] ) );
 check( 'page creation goes on to step 3', false !== strpos( $to, 'step=3' ) );
 run_pages( array( 'page_docs' => '1' ) );
-check( 'a second click makes no duplicate', 2 === count( $GLOBALS['dk_pages'] ) );
+check( 'a second click makes no duplicate', 2 === count( $GLOBALS['docuknow_pages'] ) );
 $to = run_pages( array() );
 check( 'nothing chosen stays on step 2', false !== strpos( $to, 'pages_none' ) );
 run_pages( array( 'chat_button' => '1' ) );
-check( 'chatbot switch turns on the button', 1 === $GLOBALS['dk_options']['docuknow_chatbot']['float']['on'] );
+check( 'chatbot switch turns on the button', 1 === $GLOBALS['docuknow_options']['docuknow_chatbot']['float']['on'] );
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

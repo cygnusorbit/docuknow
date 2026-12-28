@@ -15,6 +15,7 @@ namespace {
 	function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); } // phpcs:ignore
 	function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); } // phpcs:ignore
 	function __( $s ) { return $s; } // phpcs:ignore
+	function apply_filters( $tag, $v ) { return $v; } // phpcs:ignore
 
 	require dirname( __DIR__ ) . '/modules/docs/Markdown.php';
 	require dirname( __DIR__ ) . '/core/Stats.php';
@@ -47,15 +48,15 @@ namespace {
 	check( 'search referrer is not AI', '' === Stats::ai_referrer( 'https://google.com/' ) );
 	check( 'bot user agent', Stats::is_bot( 'Googlebot/2.1' ) && Stats::is_bot( '' ) && ! Stats::is_bot( 'Mozilla/5.0 Safari/605' ) );
 
-	$init = Mcp::dispatch( array( 'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize' ), false );
+	$init = Mcp::dispatch( array( 'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize' ) );
 	check( 'mcp initialize', isset( $init['result']['serverInfo']['name'] ) && 'DocuKnow' === $init['result']['serverInfo']['name'] );
-	check( 'mcp read-only tools', 6 === count( Mcp::tools( false ) ) );
-	check( 'mcp write tools only when allowed', 8 === count( Mcp::tools( true ) ) );
-	check( 'mcp notification gets no reply', null === Mcp::dispatch( array( 'jsonrpc' => '2.0', 'method' => 'notifications/initialized' ), false ) );
-	$bad = Mcp::dispatch( array( 'jsonrpc' => '2.0', 'id' => 2, 'method' => 'nope' ), false );
+	check( 'mcp read-only tools', 6 === count( Mcp::tools() ) );
+	check( 'mcp has no write tools in core', 6 === count( Mcp::tools() ) );
+	check( 'mcp notification gets no reply', null === Mcp::dispatch( array( 'jsonrpc' => '2.0', 'method' => 'notifications/initialized' ) ) );
+	$bad = Mcp::dispatch( array( 'jsonrpc' => '2.0', 'id' => 2, 'method' => 'nope' ) );
 	check( 'mcp unknown method', -32601 === $bad['error']['code'] );
-	$w = Mcp::call( 'create_doc', array( 'title' => 'x' ), false );
-	check( 'mcp write refused when off', true === $w['isError'] );
+	$w = Mcp::call( 'create_doc', array( 'title' => 'x' ) );
+	check( 'mcp write tool unknown in core', true === $w['isError'] );
 
 	echo "\n$pass passed, $fail failed\n";
 	exit( $fail ? 1 : 0 );

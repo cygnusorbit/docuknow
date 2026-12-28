@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class ProductTheme {
 
-	public const META = 'dk_series';
-	public const TAX  = 'dk_product';
+	public const META = 'docuknow_series';
+	public const TAX  = 'docuknow_product';
 
 	/**
 	 * Series of a product ('' = follow the site).

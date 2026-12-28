@@ -70,9 +70,11 @@ final class TextPage {
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Titles and text saved.', 'docuknow' ) . '</p></div>';
 		}
 		if ( ! empty( $_GET['refused'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Some entries were not saved: keep the same %s and %d marks as the original.', 'docuknow' ) . '</p></div>';
+			/* translators: 1: the text %s, 2: the text %d (marks that must stay in the wording). */
+			echo '<div class="notice notice-error inline"><p>' . esc_html( sprintf( __( 'Some entries were not saved: keep the same %1$s and %2$s marks as the original.', 'docuknow' ), '%s', '%d' ) ) . '</p></div>';
 		}
-		echo '<p class="dk-muted">' . esc_html__( 'Type your own wording next to any phrase. Leave a box empty to keep the original. Keep marks such as %s and %d: they are filled with names and numbers. A phrase used in several places changes everywhere.', 'docuknow' ) . '</p>';
+		/* translators: 1: the text %s, 2: the text %d (marks that must stay in the wording). */
+		echo '<p class="dk-muted">' . esc_html( sprintf( __( 'Type your own wording next to any phrase. Leave a box empty to keep the original. Keep marks such as %1$s and %2$s: they are filled with names and numbers. A phrase used in several places changes everywhere.', 'docuknow' ), '%s', '%d' ) ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_texts" />';
 		wp_nonce_field( 'docuknow_texts' );
 		$saved = TextOverrides::all();

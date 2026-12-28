@@ -1,7 +1,7 @@
 <?php
 /**
  * Product choice. With two or more products that have published items, a list first shows a card per
- * product, then the chosen product's items (?dk_product=slug) with a link back.
+ * product, then the chosen product's items (?docuknow_product=slug) with a link back.
  *
  * @package DocuKnow
  */
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class ProductPicker {
 
-	public const ARG = 'dk_product';
+	public const ARG = 'docuknow_product';
 
 	/** Lists that start with a product choice. */
 	public const MODULES = array( 'docs', 'kb', 'changelog', 'pricing', 'faq', 'glossary' );
@@ -73,7 +73,7 @@ final class ProductPicker {
 		if ( 'docs' === $module && ! (bool) apply_filters( 'docuknow_archive_products', true ) ) {
 			return false;
 		}
-		if ( did_action( 'wp' ) && ( is_tax( array( Components::TAX_CAT, Components::TAX_KB ) ) || is_singular( array( Components::POST_TYPE, 'dk_release' ) ) ) ) {
+		if ( did_action( 'wp' ) && ( is_tax( array( Components::TAX_CAT, Components::TAX_KB ) ) || is_singular( array( Components::POST_TYPE, 'docuknow_release' ) ) ) ) {
 			return false;
 		}
 		return true;
@@ -140,7 +140,7 @@ final class ProductPicker {
 		}
 		$types = array(
 			'docs'      => Components::POST_TYPE,
-			'changelog' => 'dk_release',
+			'changelog' => 'docuknow_release',
 			'pricing'   => Pricing::POST_TYPE,
 			'faq'       => Faq::POST_TYPE,
 			'glossary'  => Glossary::POST_TYPE,

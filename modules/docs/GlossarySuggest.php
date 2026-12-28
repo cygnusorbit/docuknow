@@ -224,7 +224,7 @@ final class GlossarySuggest {
 		);
 		$known = self::known( $product );
 		$sig   = md5( (string) wp_json_encode( array( wp_list_pluck( $posts, 'post_modified_gmt', 'ID' ), $known ) ) );
-		$key   = 'dk_gs_' . $product;
+		$key   = 'docuknow_gs_' . $product;
 		$hit   = get_transient( $key );
 		if ( is_array( $hit ) && isset( $hit['sig'], $hit['list'] ) && $hit['sig'] === $sig ) {
 			return $hit['list'];
@@ -305,7 +305,7 @@ final class GlossarySuggest {
 		}
 		$product = Product::posted();
 		if ( $product ) {
-			delete_transient( 'dk_gs_' . $product );
+			delete_transient( 'docuknow_gs_' . $product );
 		}
 		wp_send_json_success();
 	}

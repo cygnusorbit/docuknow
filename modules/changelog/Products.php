@@ -1,7 +1,7 @@
 <?php
 /**
  * The product each release belongs to, and the product image.
- * Stored as the hidden taxonomy dk_product on the release post type.
+ * Stored as the hidden taxonomy docuknow_product on the release post type.
  *
  * @package DocuKnow
  */
@@ -13,8 +13,8 @@ defined( 'ABSPATH' ) || exit;
 final class Products {
 
 	public const SHORTCODE = 'docuknow_changelog';
-	public const TAX = 'dk_product';
-	public const IMAGE_META = 'dk_image';
+	public const TAX = 'docuknow_product';
+	public const IMAGE_META = 'docuknow_image';
 
 	/**
 	 * Feature image (attachment ID) of a product, or 0.

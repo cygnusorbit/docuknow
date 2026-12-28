@@ -1,10 +1,10 @@
 === DocuKnow ===
-Contributors: docuknow
+Contributors: 1hotdesigns
 Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,9 +58,10 @@ No. The plugin makes no external requests and sends no data. Helpful votes are c
 
 = Does it use any outside service? =
 
-The plugin itself makes no outside requests. Two optional features give the visitor or you a link to a third party, and nothing is sent until someone clicks:
+The plugin itself makes no outside requests. Three features give the visitor or you a link to a third party, and nothing is sent until someone clicks:
 
 * "Open with" buttons on doc pages link to ChatGPT, Claude, Google AI Studio, Perplexity or Grok with the doc address in the prompt. They are normal links opened by the reader. Each one can be switched off in DocuKnow > Settings > Features.
+* "Share this article" links on doc pages open Facebook, X or LinkedIn with the page address, only when a visitor clicks one. They are plain links with no scripts or trackers. Switch them off in DocuKnow > Settings > Features.
 * The MCP server (off by default) lets an AI app that you connect read your public docs with a private token. It runs on your own site.
 
 = What do the daily counters store? =
@@ -77,6 +78,15 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.21 =
+* Changed: all internal names now start with "docuknow_" instead of "dk_" (post types, settings, hooks, stored data). Your existing docs, releases, plans, FAQs, glossary and statistics are moved automatically on the first load after the update. Please save Settings > Permalinks once afterwards.
+* Changed: old links that use ?dk_md or ?dk_product no longer work. Use ?docuknow_md.
+* Changed: writing to your docs from AI tools (MCP) moved to DocuKnow Pro. The MCP connection in the core plugin is read-only.
+* Fixed: browser script error on the docs, category, knowledge base and changelog pages of block themes.
+* Fixed: on phones, a glossary term near the edge no longer makes the page scroll sideways.
+* Fixed: logged-out visitors can no longer find internal docs through search when DocuKnow Pro marks them internal.
+* Fixed: the import screens check that the file uploaded without errors.
 
 = 1.0.20 =
 * New: Quick Setup creates a page for each module, shows live design previews and adds your first doc without leaving the setup.
@@ -159,40 +169,4 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 * New: Import from BetterDocs (Import / Export). Copies docs, nested categories, knowledge bases, featured images and their order. Running it again adds only new docs.
 * Fixed: imports keep backslashes in code samples.
 
-= 1.0.5 =
-* New: Series. Every module (docs, knowledge base, changelog, pricing) gets its own layout, category icon and colour from the series you pick on the Templates screen. Mint is free.
-* New: one brand colour per series; hover, soft tints and readable text shades are made from it.
-* New: slide-toggle options per series: Show Recently updated, Show releases as cards, Outlined plans.
-* New: Demo content (Import / Export): a complete Orbit CRM sample with 18 docs, releases, plans, FAQ and glossary, plus a demo page for every series. Load, update or remove it in one click.
-* New: `series` and `recent` attributes on the docs, knowledge base, changelog and pricing shortcodes.
-* Improved: every template has its own look, inspired by popular help centres, changelogs and pricing pages.
-* Improved: phones and tablets: icon search button on small screens, side lists below the content, aligned changelog badges, scrollable doc tables, Copy button clear of code.
-* Changed: the Mono look moved to DocuKnow Pro. "Template pack" in Settings is now "Default series".
-
-= 1.0.4 =
-* New: configurable stale rule (review date, or not updated or reviewed for a number of days), "Mark as reviewed" per doc, in bulk and from the editor, and an optional weekly reminder email to doc owners.
-* New: glossary terms per knowledge base, and `[docuknow_glossary kb="slug"]`.
-* New: Elementor FAQ widget.
-* Improved: headings inside docs keep DocuKnow's sizes in every theme.
-* Improved: live search shows plain text (no more `&gt;`).
-* Improved: old docs addresses redirect when the docs base changes (for example after removing another docs plugin).
-* Fixed: escaping, database placeholders and other Plugin Check findings.
-
-= 1.0.3 =
-* Front-end polish: search results page, dark mode, changelog timeline, product cards, pricing highlight
-
-= 1.0.2 =
-* New Templates screen: pick a ready-made layout for Documentation, Knowledge base, Changelog and Pricing, with live previews. Two free layouts per module.
-* Products: one shared product list now scopes docs, knowledge bases, changelog and pricing plans. Existing pricing plan groups are moved over automatically.
-* Product control added to the Gutenberg blocks and Elementor widgets.
-* Pricing plan limit on the free version is now counted per product.
-* New Settings > Features tab: switch each doc page feature on or off (breadcrumbs, read time, print, updated date, share, related docs, table of contents options, search length).
-* AI-ready docs (all optional): add .md to a doc address to get it as Markdown, a /llms.txt index, and "Open with" buttons for ChatGPT, Claude, Google AI Studio, Perplexity and Grok.
-* MCP server (off by default): lets an AI app you connect read your public docs with a private token. Internal docs are never served.
-* FAQ post type with a block and shortcode: accordion layout plus FAQPage structured data.
-* Daily counters for views, searches, searches with no result, helpful votes and visits from AI apps. Totals only, no IP address or cookie. Can be switched off. Pages served from a page cache are not counted.
-* Access roles for docs, settings and analytics (used when DocuKnow Pro is active).
-* Search hook for analytics add-ons (fires after a visitor stops typing).
-
-= 1.0.1 =
-* First Version
+Older versions: see changelog.txt in the plugin folder.

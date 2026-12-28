@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Feedback {
 
-	public const YES = 'dk_helpful_yes';
-	public const NO  = 'dk_helpful_no';
+	public const YES = 'docuknow_helpful_yes';
+	public const NO  = 'docuknow_helpful_no';
 
 	/**
 	 * Hook registration.
@@ -61,7 +61,7 @@ final class Feedback {
 			return new \WP_Error( 'docuknow_not_found', __( 'Doc not found.', 'docuknow' ), array( 'status' => 404 ) );
 		}
 		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'dk_fb_' . md5( $id . '|' . $ip . '|' . wp_salt( 'nonce' ) );
+		$key = 'docuknow_fb_' . md5( $id . '|' . $ip . '|' . wp_salt( 'nonce' ) );
 		if ( get_transient( $key ) ) {
 			return new \WP_Error( 'docuknow_voted', __( 'Thanks, you already voted.', 'docuknow' ), array( 'status' => 429 ) );
 		}

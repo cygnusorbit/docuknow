@@ -1,8 +1,8 @@
 <?php
 /**
- * Pricing and products: plans live inside the shared product (taxonomy dk_product), the same product that holds
+ * Pricing and products: plans live inside the shared product (taxonomy docuknow_product), the same product that holds
  * docs, knowledge bases, glossary terms and releases. Plans saved under the older plan-only products
- * (dk_plan_group) are moved into matching shared products once.
+ * (docuknow_plan_group) are moved into matching shared products once.
  *
  * @package DocuKnow
  */
@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 final class Products {
 
 	public const SHORTCODE = 'docuknow_pricing';
-	public const TAX       = 'dk_product';
-	public const LEGACY    = 'dk_plan_group';
+	public const TAX       = 'docuknow_product';
+	public const LEGACY    = 'docuknow_plan_group';
 	public const DONE      = 'docuknow_plan_products_v2';
 
 	/**

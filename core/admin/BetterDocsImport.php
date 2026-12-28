@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class BetterDocsImport {
 
-	private const SOURCE   = 'dk_bd_source';
+	private const SOURCE   = 'docuknow_bd_source';
 	private const BATCH    = 200;
 	private const TYPE     = 'docs';
 	private const STATUSES = array( 'publish', 'draft', 'pending', 'private', 'future' );
@@ -59,7 +59,6 @@ final class BetterDocsImport {
 					'orderby'          => 'ID',
 					'order'            => 'ASC',
 					'fields'           => 'ids',
-					'suppress_filters' => true,
 				)
 			)
 		);
@@ -166,7 +165,7 @@ final class BetterDocsImport {
 		$id = (int) $made['term_id'];
 		update_term_meta( $id, self::SOURCE, (int) $term->term_id );
 		if ( 'doc_category' === $term->taxonomy ) {
-			update_term_meta( $id, 'dk_order', absint( get_term_meta( (int) $term->term_id, 'doc_category_order', true ) ) );
+			update_term_meta( $id, 'docuknow_order', absint( get_term_meta( (int) $term->term_id, 'doc_category_order', true ) ) );
 		}
 		if ( $product ) {
 			update_term_meta( $id, Product::META, $product );
@@ -258,8 +257,8 @@ final class BetterDocsImport {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'docuknow_bd_import' );
-		$keep    = isset( $_POST['dk_bd_publish'] );
-		$product = isset( $_POST['dk_product_id'] ) ? absint( wp_unslash( $_POST['dk_product_id'] ) ) : 0;
+		$keep    = isset( $_POST['docuknow_bd_publish'] );
+		$product = isset( $_POST['docuknow_product_id'] ) ? absint( wp_unslash( $_POST['docuknow_product_id'] ) ) : 0;
 		$product = $product && term_exists( $product, Product::TAX ) ? $product : Product::current();
 		$todo    = array_values( array_diff( self::source_ids(), self::done_ids() ) );
 		$failed  = 0;
@@ -273,7 +272,7 @@ final class BetterDocsImport {
 		}
 		wp_safe_redirect(
 			add_query_arg(
-				array( 'dk_msg' => 'bd_done', 'dk_n' => $made, 'dk_bad' => $failed, 'dk_left' => count( $todo ) - $made ),
+				array( 'docuknow_msg' => 'bd_done', 'docuknow_n' => $made, 'docuknow_bad' => $failed, 'docuknow_left' => count( $todo ) - $made ),
 				admin_url( 'admin.php?page=' . ToolsPage::SLUG )
 			) . '#dk-betterdocs'
 		);
@@ -294,15 +293,15 @@ final class BetterDocsImport {
 		$left = count( array_diff( $all, self::done_ids() ) );
 		echo '<div class="dkx-card dkx-card--sec" id="dk-betterdocs"><h2>' . esc_html__( 'Import from BetterDocs', 'docuknow' ) . '</h2>';
 		if ( 'bd_done' === $msg ) {
-			$bad = isset( $_GET['dk_bad'] ) ? absint( wp_unslash( $_GET['dk_bad'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
+			$bad = isset( $_GET['docuknow_bad'] ) ? absint( wp_unslash( $_GET['docuknow_bad'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
 			/* translators: 1: docs imported, 2: categories or knowledge bases skipped. */
 			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( '%1$d docs imported. %2$d categories or knowledge bases skipped.', 'docuknow' ), $n, $bad ) ) . '</p></div>';
 		}
 		/* translators: 1: docs found, 2: docs not imported yet. */
 		echo '<p class="dkc-desc">' . esc_html( sprintf( __( '%1$d docs found, %2$d not imported yet. Categories, knowledge bases and featured images come with them. BetterDocs content is not changed.', 'docuknow' ), count( $all ), $left ) ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_bd_import" /><input type="hidden" name="dk_product_id" value="' . esc_attr( (string) Product::current() ) . '" />';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_bd_import" /><input type="hidden" name="docuknow_product_id" value="' . esc_attr( (string) Product::current() ) . '" />';
 		wp_nonce_field( 'docuknow_bd_import' );
-		echo Ui::switch_row( 'dk_bd_publish', false, __( 'Keep BetterDocs status', 'docuknow' ), __( 'Off: every imported doc is saved as a draft.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
+		echo Ui::switch_row( 'docuknow_bd_publish', false, __( 'Keep BetterDocs status', 'docuknow' ), __( 'Off: every imported doc is saved as a draft.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
 		/* translators: %d: docs per run. */
 		echo '<p class="dkc-desc">' . esc_html( sprintf( __( 'Up to %d docs per run. Run it again for the rest.', 'docuknow' ), self::BATCH ) ) . '</p>';
 		echo '<p><button type="submit" class="dk-btn dk-btn--primary"' . ( $left ? '' : ' disabled' ) . '>' . esc_html__( 'Import from BetterDocs', 'docuknow' ) . '</button></p></form></div>';

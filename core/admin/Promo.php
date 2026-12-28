@@ -117,7 +117,7 @@ final class Promo {
 	 */
 	private static function is_list_screen(): bool {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && in_array( $screen->base, array( 'edit', 'edit-tags' ), true ) && 0 === strpos( (string) $screen->post_type, 'dk_' );
+		return $screen && in_array( $screen->base, array( 'edit', 'edit-tags' ), true ) && 0 === strpos( (string) $screen->post_type, 'docuknow_' );
 	}
 
 	/**

@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Components {
 
-	public const POST_TYPE = 'dk_doc';
-	public const TAX_KB    = 'dk_kb';
-	public const TAX_CAT   = 'dk_doc_cat';
+	public const POST_TYPE = 'docuknow_doc';
+	public const TAX_KB    = 'docuknow_kb';
+	public const TAX_CAT   = 'docuknow_doc_cat';
 	private const MAX_DOCS = 300;
 
 	/**

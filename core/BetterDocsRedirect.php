@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class BetterDocsRedirect {
 
-	private const SOURCE = 'dk_bd_source';
+	private const SOURCE = 'docuknow_bd_source';
 
 	/**
 	 * Hook registration.
@@ -67,7 +67,6 @@ final class BetterDocsRedirect {
 				'post_status'      => 'any',
 				'posts_per_page'   => 1,
 				'fields'           => 'ids',
-				'suppress_filters' => true,
 			)
 		);
 		if ( ! $old ) {

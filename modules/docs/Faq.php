@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Faq {
 
-	public const POST_TYPE = 'dk_faq';
-	public const META      = 'dk_faq_items';
+	public const POST_TYPE = 'docuknow_faq';
+	public const META      = 'docuknow_faq_items';
 
 	/** @var array<int,array{q:string,a:string}> Questions printed on this page, for the schema. */
 	private static $schema = array();
@@ -110,7 +110,7 @@ final class Faq {
 	 * @param \WP_Post $post Group.
 	 */
 	public static function box( \WP_Post $post ): void {
-		wp_nonce_field( 'dk_faq_save', 'dk_faq_nonce' );
+		wp_nonce_field( 'docuknow_faq_save', 'docuknow_faq_nonce' );
 		$items = self::items( $post->ID );
 		if ( ! $items ) {
 			$items = array( array( 'q' => '', 'a' => '' ) );
@@ -122,7 +122,7 @@ final class Faq {
 		}
 		echo '</div><p><button type="button" class="button" data-dkfaq-add>' . esc_html__( 'Add question', 'docuknow' ) . '</button></p>';
 		echo '<p class="description">' . esc_html__( 'Shortcode:', 'docuknow' ) . ' <code>[docuknow_faq id="' . (int) $post->ID . '"]</code></p>';
-		echo '<template id="dkfaq-tpl">' . self::row( 9999, array( 'q' => '', 'a' => '' ) ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<template id="dkfaq-tpl">' . self::row( 9999, array( 'q' => '', 'a' => '' ) ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Faq::row() escapes every value.
 	}
 
 	/**
@@ -132,8 +132,8 @@ final class Faq {
 	 * @param array $it Item.
 	 */
 	private static function row( int $i, array $it ): string {
-		return '<div class="dkfaq__row" data-dkfaq-row><input type="text" class="widefat" name="dk_faq[' . $i . '][q]" value="' . esc_attr( $it['q'] ) . '" placeholder="' . esc_attr__( 'Question', 'docuknow' ) . '" />'
-			. '<textarea class="widefat" rows="4" name="dk_faq[' . $i . '][a]" placeholder="' . esc_attr__( 'Answer', 'docuknow' ) . '">' . esc_textarea( $it['a'] ) . '</textarea>'
+		return '<div class="dkfaq__row" data-dkfaq-row><input type="text" class="widefat" name="docuknow_faq[' . $i . '][q]" value="' . esc_attr( $it['q'] ) . '" placeholder="' . esc_attr__( 'Question', 'docuknow' ) . '" />'
+			. '<textarea class="widefat" rows="4" name="docuknow_faq[' . $i . '][a]" placeholder="' . esc_attr__( 'Answer', 'docuknow' ) . '">' . esc_textarea( $it['a'] ) . '</textarea>'
 			. '<p class="dkfaq__tools"><button type="button" class="button-link" data-dkfaq-up>' . esc_html__( 'Move up', 'docuknow' ) . '</button> <button type="button" class="button-link" data-dkfaq-down>' . esc_html__( 'Move down', 'docuknow' ) . '</button> <button type="button" class="button-link button-link-delete" data-dkfaq-del>' . esc_html__( 'Remove', 'docuknow' ) . '</button></p></div>';
 	}
 
@@ -144,13 +144,13 @@ final class Faq {
 	 * @param \WP_Post $post Post.
 	 */
 	public static function save( $id, $post ): void {
-		if ( ! isset( $_POST['dk_faq_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dk_faq_nonce'] ) ), 'dk_faq_save' ) ) {
+		if ( ! isset( $_POST['docuknow_faq_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['docuknow_faq_nonce'] ) ), 'docuknow_faq_save' ) ) {
 			return;
 		}
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', (int) $id ) ) {
 			return;
 		}
-		$rows = isset( $_POST['dk_faq'] ) && is_array( $_POST['dk_faq'] ) ? wp_unslash( $_POST['dk_faq'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in clean().
+		$rows = isset( $_POST['docuknow_faq'] ) && is_array( $_POST['docuknow_faq'] ) ? wp_unslash( $_POST['docuknow_faq'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in clean().
 		update_post_meta( (int) $id, self::META, self::clean( array_values( $rows ) ) );
 	}
 
@@ -175,8 +175,8 @@ final class Faq {
 	 */
 	public static function columns( $cols ): array {
 		$cols = (array) $cols;
-		$cols['dk_count'] = __( 'Questions', 'docuknow' );
-		$cols['dk_code']  = __( 'Shortcode', 'docuknow' );
+		$cols['docuknow_count'] = __( 'Questions', 'docuknow' );
+		$cols['docuknow_code']  = __( 'Shortcode', 'docuknow' );
 		return $cols;
 	}
 
@@ -187,9 +187,9 @@ final class Faq {
 	 * @param int    $id  Post id.
 	 */
 	public static function column( $col, $id ): void {
-		if ( 'dk_count' === $col ) {
+		if ( 'docuknow_count' === $col ) {
 			echo (int) count( self::items( (int) $id ) );
-		} elseif ( 'dk_code' === $col ) {
+		} elseif ( 'docuknow_code' === $col ) {
 			echo '<code>[docuknow_faq id="' . (int) $id . '"]</code>';
 		}
 	}

@@ -210,8 +210,8 @@ final class Features {
 	public static function taxonomy_slug( $args, $taxonomy ): array {
 		$args = (array) $args;
 		$map  = array(
-			'dk_doc_cat' => 'slug_cat',
-			'dk_kb'      => 'slug_kb',
+			'docuknow_doc_cat' => 'slug_cat',
+			'docuknow_kb'      => 'slug_kb',
 		);
 		if ( isset( $map[ $taxonomy ] ) ) {
 			$slug = (string) self::get( $map[ $taxonomy ] );

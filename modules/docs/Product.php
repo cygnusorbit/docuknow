@@ -1,7 +1,7 @@
 <?php
 /**
  * The product that Documentation, Categories, Knowledge Bases and Glossary content belongs to.
- * Shares the hidden taxonomy dk_product with the Changelog, so one product holds its releases, docs,
+ * Shares the hidden taxonomy docuknow_product with the Changelog, so one product holds its releases, docs,
  * categories, knowledge bases and glossary terms.
  *
  * @package DocuKnow
@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Product {
 
-	public const TAX   = 'dk_product';
-	public const META  = 'dk_product';
+	public const TAX   = 'docuknow_product';
+	public const META  = 'docuknow_product';
 	public const ADOPT = 'docuknow_docs_products_v';
 	public const USER  = 'docuknow_current_product';
 	public const SLUG  = 'docuknow-products';
@@ -271,10 +271,10 @@ final class Product {
 	 * @param bool     $update  Whether this is an update.
 	 */
 	public static function preset( $post_id, $post, $update ): void {
-		if ( $update || Components::POST_TYPE !== $post->post_type || 'auto-draft' !== $post->post_status || ! isset( $_GET['dk_product'] ) || ! current_user_can( 'edit_post', $post_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presets a term on a new auto-draft only.
+		if ( $update || Components::POST_TYPE !== $post->post_type || 'auto-draft' !== $post->post_status || ! isset( $_GET['docuknow_product'] ) || ! current_user_can( 'edit_post', $post_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presets a term on a new auto-draft only.
 			return;
 		}
-		$product = self::valid( absint( wp_unslash( $_GET['dk_product'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$product = self::valid( absint( wp_unslash( $_GET['docuknow_product'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( $product ) {
 			wp_set_object_terms( $post_id, array( $product ), self::TAX );
 		}
@@ -530,7 +530,7 @@ final class Product {
 	 * @param int $product Product ID.
 	 */
 	public static function multi_form( int $product ): void {
-		$made = isset( $_GET['dk_made'] ) ? absint( wp_unslash( $_GET['dk_made'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- message only.
+		$made = isset( $_GET['docuknow_made'] ) ? absint( wp_unslash( $_GET['docuknow_made'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- message only.
 		if ( $made ) {
 			/* translators: %d: number of docs created. */
 			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( _n( '%d doc added.', '%d docs added.', $made, 'docuknow' ), $made ) ) . '</p></div>';
@@ -599,7 +599,7 @@ final class Product {
 				array(
 					'page'    => Board::SLUG,
 					'product' => $product ? $product : '',
-					'dk_made' => $made,
+					'docuknow_made' => $made,
 				),
 				admin_url( 'admin.php' )
 			)

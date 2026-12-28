@@ -16,7 +16,7 @@ final class Hierarchy {
 	private const MAX_DEPTH = 8;
 
 	/**
-	 * Saved category order (dk_order), then name. 0 (no category) goes last.
+	 * Saved category order (docuknow_order), then name. 0 (no category) goes last.
 	 *
 	 * @param int $a Term id.
 	 * @param int $b Term id.
@@ -25,7 +25,7 @@ final class Hierarchy {
 		if ( ! $a || ! $b ) {
 			return ( $a ? 0 : 1 ) <=> ( $b ? 0 : 1 );
 		}
-		$order = (int) get_term_meta( $a, 'dk_order', true ) <=> (int) get_term_meta( $b, 'dk_order', true );
+		$order = (int) get_term_meta( $a, 'docuknow_order', true ) <=> (int) get_term_meta( $b, 'docuknow_order', true );
 		if ( $order ) {
 			return $order;
 		}

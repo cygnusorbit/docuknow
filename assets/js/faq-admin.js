@@ -7,8 +7,8 @@
 	function renumber() {
 		var rows = wrap.querySelectorAll( '[data-dkfaq-row]' );
 		Array.prototype.forEach.call( rows, function ( row, i ) {
-			row.querySelector( 'input' ).name = 'dk_faq[' + i + '][q]';
-			row.querySelector( 'textarea' ).name = 'dk_faq[' + i + '][a]';
+			row.querySelector( 'input' ).name = 'docuknow_faq[' + i + '][q]';
+			row.querySelector( 'textarea' ).name = 'docuknow_faq[' + i + '][a]';
 		} );
 	}
 

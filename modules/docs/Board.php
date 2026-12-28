@@ -114,7 +114,7 @@ final class Board {
 	 */
 	public static function parent_file( $parent ): string {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $screen && ( 0 === strpos( (string) $screen->post_type, 'dk_' ) || 0 === strpos( (string) $screen->taxonomy, 'dk_' ) ) ) {
+		if ( $screen && ( 0 === strpos( (string) $screen->post_type, 'docuknow_' ) || 0 === strpos( (string) $screen->taxonomy, 'docuknow_' ) ) ) {
 			return Menu::SLUG;
 		}
 		return (string) $parent;
@@ -141,15 +141,15 @@ final class Board {
 			return self::SLUG;
 		}
 		$screens = array(
-			'dk_term'    => GlossaryPage::SLUG,
-			'dk_faq'     => FaqPage::SLUG,
-			'dk_release' => 'docuknow-changelog',
-			'dk_plan'    => 'docuknow-pricing',
+			'docuknow_term'    => GlossaryPage::SLUG,
+			'docuknow_faq'     => FaqPage::SLUG,
+			'docuknow_release' => 'docuknow-changelog',
+			'docuknow_plan'    => 'docuknow-pricing',
 		);
 		if ( isset( $screens[ $screen->post_type ] ) && ( 'edit' === $screen->base || 'post' === $screen->base ) ) {
 			return $screens[ $screen->post_type ];
 		}
-		if ( 0 === strpos( (string) $screen->post_type, 'dk_' ) && ( 'edit' === $screen->base || 'post' === $screen->base ) ) {
+		if ( 0 === strpos( (string) $screen->post_type, 'docuknow_' ) && ( 'edit' === $screen->base || 'post' === $screen->base ) ) {
 			return 'edit.php?post_type=' . $screen->post_type;
 		}
 		return $file;
@@ -159,8 +159,8 @@ final class Board {
 	 * Order field on the add form.
 	 */
 	public static function order_field_add(): void {
-		wp_nonce_field( 'docuknow_cat_order', 'dk_order_nonce' );
-		echo '<div class="form-field"><label for="dk-order">' . esc_html__( 'Order', 'docuknow' ) . '</label><input type="number" name="dk_order" id="dk-order" value="0" min="0" step="1" /><p>' . esc_html__( 'Lower numbers come first on the Documentation board.', 'docuknow' ) . '</p></div>';
+		wp_nonce_field( 'docuknow_cat_order', 'docuknow_order_nonce' );
+		echo '<div class="form-field"><label for="dk-order">' . esc_html__( 'Order', 'docuknow' ) . '</label><input type="number" name="docuknow_order" id="dk-order" value="0" min="0" step="1" /><p>' . esc_html__( 'Lower numbers come first on the Documentation board.', 'docuknow' ) . '</p></div>';
 	}
 
 	/**
@@ -169,8 +169,8 @@ final class Board {
 	 * @param \WP_Term $term Term.
 	 */
 	public static function order_field_edit( $term ): void {
-		wp_nonce_field( 'docuknow_cat_order', 'dk_order_nonce' );
-		echo '<tr class="form-field"><th scope="row"><label for="dk-order">' . esc_html__( 'Order', 'docuknow' ) . '</label></th><td><input type="number" name="dk_order" id="dk-order" value="' . esc_attr( (string) self::order_of( (int) $term->term_id ) ) . '" min="0" step="1" /><p class="description">' . esc_html__( 'Lower numbers come first on the Documentation board.', 'docuknow' ) . '</p></td></tr>';
+		wp_nonce_field( 'docuknow_cat_order', 'docuknow_order_nonce' );
+		echo '<tr class="form-field"><th scope="row"><label for="dk-order">' . esc_html__( 'Order', 'docuknow' ) . '</label></th><td><input type="number" name="docuknow_order" id="dk-order" value="' . esc_attr( (string) self::order_of( (int) $term->term_id ) ) . '" min="0" step="1" /><p class="description">' . esc_html__( 'Lower numbers come first on the Documentation board.', 'docuknow' ) . '</p></td></tr>';
 	}
 
 	/**
@@ -179,10 +179,10 @@ final class Board {
 	 * @param int $term_id Term ID.
 	 */
 	public static function save_order( $term_id ): void {
-		if ( ! isset( $_POST['dk_order_nonce'], $_POST['dk_order'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dk_order_nonce'] ) ), 'docuknow_cat_order' ) || ! current_user_can( 'manage_categories' ) ) {
+		if ( ! isset( $_POST['docuknow_order_nonce'], $_POST['docuknow_order'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['docuknow_order_nonce'] ) ), 'docuknow_cat_order' ) || ! current_user_can( 'manage_categories' ) ) {
 			return;
 		}
-		update_term_meta( (int) $term_id, 'dk_order', absint( wp_unslash( $_POST['dk_order'] ) ) );
+		update_term_meta( (int) $term_id, 'docuknow_order', absint( wp_unslash( $_POST['docuknow_order'] ) ) );
 	}
 
 	/**
@@ -191,7 +191,7 @@ final class Board {
 	 * @param int $term_id Term ID.
 	 */
 	public static function order_of( int $term_id ): int {
-		return (int) get_term_meta( $term_id, 'dk_order', true );
+		return (int) get_term_meta( $term_id, 'docuknow_order', true );
 	}
 
 	/**
@@ -201,7 +201,7 @@ final class Board {
 	 */
 	public static function order_column( $columns ): array {
 		$columns = (array) $columns;
-		$columns['dk_order'] = __( 'Order', 'docuknow' );
+		$columns['docuknow_order'] = __( 'Order', 'docuknow' );
 		return $columns;
 	}
 
@@ -213,7 +213,7 @@ final class Board {
 	 * @param int    $term_id Term ID.
 	 */
 	public static function order_cell( $content, $column, $term_id ): string {
-		return 'dk_order' === $column ? (string) self::order_of( (int) $term_id ) : (string) $content;
+		return 'docuknow_order' === $column ? (string) self::order_of( (int) $term_id ) : (string) $content;
 	}
 
 	/**
@@ -224,10 +224,10 @@ final class Board {
 	 * @param bool     $update  Whether this is an update.
 	 */
 	public static function preset_category( $post_id, $post, $update ): void {
-		if ( $update || Components::POST_TYPE !== $post->post_type || 'auto-draft' !== $post->post_status || ! isset( $_GET['dk_cat'] ) || ! current_user_can( 'edit_post', $post_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presets a term on a new auto-draft only.
+		if ( $update || Components::POST_TYPE !== $post->post_type || 'auto-draft' !== $post->post_status || ! isset( $_GET['docuknow_cat'] ) || ! current_user_can( 'edit_post', $post_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presets a term on a new auto-draft only.
 			return;
 		}
-		$term = absint( wp_unslash( $_GET['dk_cat'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$term = absint( wp_unslash( $_GET['docuknow_cat'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( $term && term_exists( $term, Components::TAX_CAT ) ) {
 			wp_set_object_terms( $post_id, array( $term ), Components::TAX_CAT );
 		}
@@ -289,7 +289,7 @@ final class Board {
 		$per    = isset( $_GET['per'] ) ? absint( wp_unslash( $_GET['per'] ) ) : 20;
 		$per    = in_array( $per, array( 10, 20, 50, 100 ), true ) ? $per : 20;
 		$paged  = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
-		$msg    = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : '';
+		$msg    = isset( $_GET['docuknow_msg'] ) ? sanitize_key( wp_unslash( $_GET['docuknow_msg'] ) ) : '';
 		// phpcs:enable
 		$product = Product::current();
 		if ( ! in_array( $order, array( 'date', 'title', 'modified', 'author' ), true ) ) {
@@ -385,7 +385,7 @@ final class Board {
 				? '<a href="' . esc_url( wp_nonce_url( admin_url( 'post.php?post=' . $doc->ID . '&action=untrash' ), 'untrash-post_' . $doc->ID ) ) . '">' . esc_html__( 'Restore', 'docuknow' ) . '</a><a href="' . esc_url( (string) get_delete_post_link( $doc->ID, '', true ) ) . '">' . esc_html__( 'Delete permanently', 'docuknow' ) . '</a>'
 				: '<a href="' . esc_url( (string) $edit ) . '">' . esc_html__( 'Edit', 'docuknow' ) . '</a><a href="' . esc_url( (string) $view ) . '">' . esc_html__( 'View', 'docuknow' ) . '</a>' . ( $trash ? '<a href="' . esc_url( $trash ) . '">' . esc_html__( 'Trash', 'docuknow' ) . '</a>' : '' );
 			echo '<tr><td class="dkt-check"><input type="checkbox" name="docs[]" value="' . esc_attr( (string) $doc->ID ) . '" aria-label="' . esc_attr( get_the_title( $doc ) ) . '" /></td>';
-			echo '<td>' . ( $is_trash ? '<span class="dkt-title">' : '<a class="dkt-title" href="' . esc_url( (string) $edit ) . '">' ) . esc_html( get_the_title( $doc ) ?: __( '(no title)', 'docuknow' ) ) . ( $is_trash ? '</span>' : '</a>' ) . ( 'publish' === $doc->post_status ? '' : ' ' . Ui::tag( $doc->post_status ) ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<td>' . ( $is_trash ? '<span class="dkt-title">' : '<a class="dkt-title" href="' . esc_url( (string) $edit ) . '">' ) . esc_html( get_the_title( $doc ) ?: __( '(no title)', 'docuknow' ) ) . ( $is_trash ? '</span>' : '</a>' ) . ( 'publish' === $doc->post_status ? '' : ' ' . Ui::tag( $doc->post_status ) ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values escaped inline; Ui::tag() and Icons::get() return escaped markup.
 			echo '<td>' . esc_html( (string) get_the_author_meta( 'display_name', (int) $doc->post_author ) ) . '</td>';
 			echo '<td>' . ( is_string( $cats ) && $cats ? wp_kses_post( $cats ) : '&mdash;' ) . '</td><td>' . ( is_string( $kbs ) && $kbs ? wp_kses_post( $kbs ) : '&mdash;' ) . '</td>';
 			echo '<td>' . esc_html( (string) $yes ) . ' / ' . esc_html( (string) $no ) . '</td>';
@@ -433,7 +433,7 @@ final class Board {
 				wp_update_post( array( 'ID' => $id, 'post_status' => $action ) );
 			}
 		}
-		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'product' => Product::posted() ? Product::posted() : '', 'dk_msg' => 'done' ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'product' => Product::posted() ? Product::posted() : '', 'docuknow_msg' => 'done' ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -486,7 +486,7 @@ final class Board {
 				$grid
 					? array( '', admin_url( 'admin.php?page=' . self::SLUG . '&product=' . $product ), false, 'list', __( 'Table view', 'docuknow' ) )
 					: array( '', admin_url( 'admin.php?page=' . self::SLUG . '&mode=grid&product=' . $product ), false, 'grid', __( 'Board view', 'docuknow' ) ),
-				array( __( 'Add New Doc', 'docuknow' ), admin_url( 'post-new.php?post_type=' . Components::POST_TYPE . '&dk_product=' . $product ), true, 'plus' ),
+				array( __( 'Add New Doc', 'docuknow' ), admin_url( 'post-new.php?post_type=' . Components::POST_TYPE . '&docuknow_product=' . $product ), true, 'plus' ),
 			)
 		);
 		echo Product::crumb( $product, self::SLUG, 'docs' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Product::crumb().
@@ -506,7 +506,7 @@ final class Board {
 				$edit = get_edit_post_link( $doc, 'raw' );
 				echo '<li class="dkb-doc" draggable="true" tabindex="0" data-dkb-doc="' . esc_attr( (string) $doc->ID ) . '"><span class="dkb-doc__grip" aria-hidden="true">&#8942;&#8942;</span><a href="' . esc_url( (string) $edit ) . '">' . esc_html( get_the_title( $doc ) ?: __( '(no title)', 'docuknow' ) ) . '</a>' . ( 'publish' === $doc->post_status ? '' : Ui::tag( $doc->post_status ) ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ui::tag() escapes.
 			}
-			echo '</ul><footer class="dkb-col__foot"><a class="dk-btn dk-btn--outline" href="' . esc_url( admin_url( 'post-new.php?post_type=' . Components::POST_TYPE . ( $term_id ? '&dk_cat=' . $term_id : '' ) . '&dk_product=' . $product ) ) . '">' . Icons::get( 'plus' ) . esc_html__( 'Add New Doc', 'docuknow' ) . '</a></footer></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+			echo '</ul><footer class="dkb-col__foot"><a class="dk-btn dk-btn--outline" href="' . esc_url( admin_url( 'post-new.php?post_type=' . Components::POST_TYPE . ( $term_id ? '&docuknow_cat=' . $term_id : '' ) . '&docuknow_product=' . $product ) ) . '">' . Icons::get( 'plus' ) . esc_html__( 'Add New Doc', 'docuknow' ) . '</a></footer></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 		}
 		echo '</div>';
 		Ui::close();

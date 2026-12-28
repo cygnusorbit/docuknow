@@ -86,8 +86,8 @@ final class Content {
 			'posts_per_page'      => 40,
 			'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- internal docs must stay out.
 				'relation' => 'OR',
-				array( 'key' => 'dk_internal', 'compare' => 'NOT EXISTS' ),
-				array( 'key' => 'dk_internal', 'value' => '1', 'compare' => '!=' ),
+				array( 'key' => 'docuknow_internal', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => 'docuknow_internal', 'value' => '1', 'compare' => '!=' ),
 			),
 		);
 		$args  = (array) apply_filters( 'docuknow_doc_query_args', $args );

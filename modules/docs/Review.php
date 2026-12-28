@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Review {
 
-	public const OWNER = 'dk_owner';
-	public const DATE  = 'dk_review_date';
+	public const OWNER = 'docuknow_owner';
+	public const DATE  = 'docuknow_review_date';
 	private const NONCE = 'docuknow_review';
 
 	/**
@@ -102,18 +102,18 @@ final class Review {
 		wp_nonce_field( self::NONCE, self::NONCE . '_nonce' );
 		$owner = (int) get_post_meta( $post->ID, self::OWNER, true );
 		$date  = (string) get_post_meta( $post->ID, self::DATE, true );
-		echo '<p><label for="dk_owner">' . esc_html__( 'Owner', 'docuknow' ) . '</label><br />';
+		echo '<p><label for="docuknow_owner">' . esc_html__( 'Owner', 'docuknow' ) . '</label><br />';
 		wp_dropdown_users(
 			array(
-				'name'             => 'dk_owner',
-				'id'               => 'dk_owner',
+				'name'             => 'docuknow_owner',
+				'id'               => 'docuknow_owner',
 				'selected'         => $owner,
 				'show_option_none' => __( 'None', 'docuknow' ),
 				'capability'       => 'edit_posts',
 			)
 		);
-		echo '</p><p><label for="dk_review_date">' . esc_html__( 'Review by', 'docuknow' ) . '</label><br />';
-		echo '<input type="date" id="dk_review_date" name="dk_review_date" value="' . esc_attr( $date ) . '" /></p>';
+		echo '</p><p><label for="docuknow_review_date">' . esc_html__( 'Review by', 'docuknow' ) . '</label><br />';
+		echo '<input type="date" id="docuknow_review_date" name="docuknow_review_date" value="' . esc_attr( $date ) . '" /></p>';
 		$counts = Feedback::counts( $post->ID );
 		echo '<p class="description">' . esc_html(
 			sprintf(
@@ -146,8 +146,8 @@ final class Review {
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$owner = isset( $_POST['dk_owner'] ) ? absint( wp_unslash( $_POST['dk_owner'] ) ) : 0;
-		$date  = isset( $_POST['dk_review_date'] ) ? self::clean_date( sanitize_text_field( wp_unslash( $_POST['dk_review_date'] ) ) ) : '';
+		$owner = isset( $_POST['docuknow_owner'] ) ? absint( wp_unslash( $_POST['docuknow_owner'] ) ) : 0;
+		$date  = isset( $_POST['docuknow_review_date'] ) ? self::clean_date( sanitize_text_field( wp_unslash( $_POST['docuknow_review_date'] ) ) ) : '';
 		update_post_meta( $post_id, self::OWNER, $owner );
 		update_post_meta( $post_id, self::DATE, $date );
 	}

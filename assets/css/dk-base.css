@@ -389,14 +389,25 @@
 	font-size: var(--dk-fs-sm);
 	font-weight: normal;
 	line-height: 1.4;
-	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.15s;
+	display: none; /* P365: an invisible but displayed tooltip still widened the page on phones. */
 }
 
 .dk-term:hover::after,
 .dk-term:focus::after {
-	opacity: 1;
+	display: block;
+}
+
+@media (max-width: 600px) {
+	.dk-term::after {
+		position: fixed;
+		left: 12px;
+		right: 12px;
+		bottom: 12px;
+		width: auto;
+		max-width: none;
+		margin: 0;
+	}
 }
 
 .dk-downloads {
@@ -821,7 +832,7 @@
 }
 
 /* Centre column: title, updated line, share */
-.single-dk_doc .wp-block-post-title {
+.single-docuknow_doc .wp-block-post-title {
 	font-size: 30px;
 	font-weight: var(--dk-fw-semibold, 600);
 	letter-spacing: 0.02em;
@@ -1104,11 +1115,11 @@ main:has(.entry-content > .dk.alignwide) .wp-block-post-title {
 .dk-doc__content table { display: block; max-width: 100%; overflow-x: auto; }
 
 /* P133 doc full width: the doc template fills the page width; the theme's content cap is lifted for it. */
-.single-dk_doc .entry-content,
-.single-dk_doc .wp-block-post-content { max-width: none; }
+.single-docuknow_doc .entry-content,
+.single-docuknow_doc .wp-block-post-content { max-width: none; }
 /* P134 theme wide width: the doc follows the active theme's wide size (same column as the page title and header). */
-.single-dk_doc .entry-content > .dk-doc,
-.single-dk_doc .wp-block-post-content > .dk-doc { max-width: var(--wp--style--global--wide-size, 1340px); width: 100%; margin-left: auto; margin-right: auto; }
+.single-docuknow_doc .entry-content > .dk-doc,
+.single-docuknow_doc .wp-block-post-content > .dk-doc { max-width: var(--wp--style--global--wide-size, 1340px); width: 100%; margin-left: auto; margin-right: auto; }
 
 /* P135 fonts: heading font and weight come from Frontend Design; unset values inherit from the theme. */
 :where(body:not(.dk-theme-type)) .dk h1, :where(body:not(.dk-theme-type)) .dk h2, :where(body:not(.dk-theme-type)) .dk h3, :where(body:not(.dk-theme-type)) .dk h4, :where(body:not(.dk-theme-type)) .dk h5, :where(body:not(.dk-theme-type)) .dk h6, :where(body:not(.dk-theme-type)) .dk .dk-toc__title, :where(body:not(.dk-theme-type)) .dk .dk-related__title { font-family: var(--dk-font-heading, inherit); }

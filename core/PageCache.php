@@ -42,7 +42,7 @@ final class PageCache {
 	 * @param string $key     Meta key.
 	 */
 	public static function term_meta( $meta_id, $term_id, $key ): void {
-		if ( 'dk_order' === $key || 'dk_series' === $key ) {
+		if ( 'docuknow_order' === $key || 'docuknow_series' === $key ) {
 			self::queue();
 		}
 	}

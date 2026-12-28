@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Attachments {
 
-	public const META   = 'dk_attachments';
+	public const META   = 'docuknow_attachments';
 	private const NONCE = 'docuknow_attachments';
 	private const MAX   = 20;
 
@@ -75,7 +75,7 @@ final class Attachments {
 		wp_nonce_field( self::NONCE, self::NONCE . '_nonce' );
 		$ids = self::ids( $post->ID );
 		echo '<div data-dk-attach>';
-		echo '<input type="hidden" name="dk_attachments" value="' . esc_attr( implode( ',', $ids ) ) . '" />';
+		echo '<input type="hidden" name="docuknow_attachments" value="' . esc_attr( implode( ',', $ids ) ) . '" />';
 		echo '<ul class="dk-attach__list">';
 		foreach ( $ids as $id ) {
 			echo '<li>' . esc_html( get_the_title( $id ) ) . '</li>';
@@ -114,7 +114,7 @@ final class Attachments {
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$raw = isset( $_POST['dk_attachments'] ) ? sanitize_text_field( wp_unslash( $_POST['dk_attachments'] ) ) : '';
+		$raw = isset( $_POST['docuknow_attachments'] ) ? sanitize_text_field( wp_unslash( $_POST['docuknow_attachments'] ) ) : '';
 		$ids = self::clean( $raw );
 		if ( $ids ) {
 			update_post_meta( $post_id, self::META, $ids );

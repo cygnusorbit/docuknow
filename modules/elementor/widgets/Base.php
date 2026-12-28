@@ -71,7 +71,7 @@ abstract class Base extends \Elementor\Widget_Base {
 			)
 		);
 		$this->add_control(
-			'dk_note',
+			'docuknow_note',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => esc_html__( 'Colors, fonts and layout come from DocuKnow, Settings, Design, so every page stays uniform.', 'docuknow' ),
@@ -90,7 +90,7 @@ abstract class Base extends \Elementor\Widget_Base {
 		$options = array( '' => esc_html__( 'Automatic', 'docuknow' ) );
 		$terms   = get_terms(
 			array(
-				'taxonomy'   => 'dk_product',
+				'taxonomy'   => 'docuknow_product',
 				'hide_empty' => false,
 				'orderby'    => 'name',
 			)
@@ -112,7 +112,7 @@ abstract class Base extends \Elementor\Widget_Base {
 		$options = array( '' => esc_html__( 'All knowledge bases', 'docuknow' ) );
 		$terms   = get_terms(
 			array(
-				'taxonomy'   => 'dk_kb',
+				'taxonomy'   => 'docuknow_kb',
 				'hide_empty' => false,
 			)
 		);

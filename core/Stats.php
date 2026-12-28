@@ -70,7 +70,7 @@ final class Stats {
 	 */
 	public static function table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'dk_stats';
+		return $wpdb->prefix . 'docuknow_stats';
 	}
 
 	/**
@@ -172,7 +172,7 @@ final class Stats {
 		self::bump( 'view', $id );
 		if ( Features::on( 'stats_unique' ) ) {
 			$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-			$key = 'dk_u_' . substr( hash_hmac( 'sha256', $ip . '|' . $ua . '|' . $id . '|' . gmdate( 'Y-m-d' ), wp_salt( 'nonce' ) ), 0, 32 );
+			$key = 'docuknow_u_' . substr( hash_hmac( 'sha256', $ip . '|' . $ua . '|' . $id . '|' . gmdate( 'Y-m-d' ), wp_salt( 'nonce' ) ), 0, 32 );
 			if ( false === get_transient( $key ) ) {
 				set_transient( $key, 1, DAY_IN_SECONDS );
 				self::bump( 'uview', $id );

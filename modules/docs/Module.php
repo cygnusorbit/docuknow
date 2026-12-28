@@ -1,6 +1,6 @@
 <?php
 /**
- * Docs module: post type "dk_doc", knowledge base and category taxonomies, optional cross-module link fields,
+ * Docs module: post type "docuknow_doc", knowledge base and category taxonomies, optional cross-module link fields,
  * components, shortcode and block.
  *
  * @package DocuKnow
@@ -192,7 +192,7 @@ final class Module {
 	private static function register_meta(): void {
 		register_post_meta(
 			Components::POST_TYPE,
-			'dk_linked_release',
+			'docuknow_linked_release',
 			array(
 				'type'              => 'integer',
 				'single'            => true,
@@ -206,7 +206,7 @@ final class Module {
 		);
 		register_term_meta(
 			Components::TAX_KB,
-			'dk_linked_to',
+			'docuknow_linked_to',
 			array(
 				'type'              => 'string',
 				'single'            => true,

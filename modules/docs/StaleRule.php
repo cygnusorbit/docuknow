@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 final class StaleRule {
 
 	public const OPTION   = 'docuknow_stale';
-	public const REVIEWED = 'dk_reviewed_at';
+	public const REVIEWED = 'docuknow_reviewed_at';
 	public const HOOK     = 'docuknow_stale_remind';
 	private const NONCE   = 'docuknow_stale';
 	private const LIMIT   = 200;
@@ -173,7 +173,7 @@ final class StaleRule {
 	 */
 	public static function mark( int $post_id ): void {
 		update_post_meta( $post_id, self::REVIEWED, time() );
-		update_post_meta( $post_id, 'dk_reviewed_by', get_current_user_id() );
+		update_post_meta( $post_id, 'docuknow_reviewed_by', get_current_user_id() );
 		$review = (string) get_post_meta( $post_id, Review::DATE, true );
 		if ( Review::valid_date( $review ) && $review <= wp_date( 'Y-m-d' ) ) {
 			update_post_meta( $post_id, Review::DATE, wp_date( 'Y-m-d', time() + self::get()['age_days'] * DAY_IN_SECONDS ) );
@@ -199,7 +199,7 @@ final class StaleRule {
 			);
 			update_option( self::OPTION, $s, false );
 			self::schedule( $s['remind_on'] );
-			wp_safe_redirect( add_query_arg( 'dk_msg', 'rule', admin_url( 'admin.php?page=docuknow-stale' ) ) );
+			wp_safe_redirect( add_query_arg( 'docuknow_msg', 'rule', admin_url( 'admin.php?page=docuknow-stale' ) ) );
 			exit;
 		}
 		$one  = isset( $_POST['one'] ) ? absint( $_POST['one'] ) : 0;
@@ -211,7 +211,7 @@ final class StaleRule {
 				++$done;
 			}
 		}
-		wp_safe_redirect( add_query_arg( array( 'dk_msg' => 'reviewed', 'dk_n' => $done ), admin_url( 'admin.php?page=docuknow-stale' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'docuknow_msg' => 'reviewed', 'docuknow_n' => $done ), admin_url( 'admin.php?page=docuknow-stale' ) ) );
 		exit;
 	}
 
@@ -272,12 +272,12 @@ final class StaleRule {
 	 */
 	public static function box_row( $post ): void {
 		$at = (int) get_post_meta( $post->ID, self::REVIEWED, true );
-		$by = get_userdata( (int) get_post_meta( $post->ID, 'dk_reviewed_by', true ) );
+		$by = get_userdata( (int) get_post_meta( $post->ID, 'docuknow_reviewed_by', true ) );
 		if ( $at ) {
 			/* translators: 1: date, 2: user name. */
 			echo '<p class="description">' . esc_html( sprintf( __( 'Last reviewed %1$s by %2$s', 'docuknow' ), wp_date( get_option( 'date_format' ), $at ), $by ? $by->display_name : '—' ) ) . '</p>';
 		}
-		echo '<p><label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="dk_mark_reviewed" value="1" /> <span class="dk-switch-row__label">' . esc_html__( 'Mark as reviewed when I save', 'docuknow' ) . '</span></label></p>';
+		echo '<p><label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="docuknow_mark_reviewed" value="1" /> <span class="dk-switch-row__label">' . esc_html__( 'Mark as reviewed when I save', 'docuknow' ) . '</span></label></p>';
 	}
 
 	/**
@@ -286,7 +286,7 @@ final class StaleRule {
 	 * @param int $post_id Doc.
 	 */
 	public static function save_box( int $post_id ): void {
-		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || empty( $_POST['dk_mark_reviewed'] ) ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || empty( $_POST['docuknow_mark_reviewed'] ) ) {
 			return;
 		}
 		$nonce = isset( $_POST['docuknow_review_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['docuknow_review_nonce'] ) ) : '';
@@ -307,13 +307,13 @@ final class StaleRule {
 		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
 		$s    = self::get();
 		$docs = self::docs();
-		$msg  = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only message.
+		$msg  = isset( $_GET['docuknow_msg'] ) ? sanitize_key( wp_unslash( $_GET['docuknow_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only message.
 		\DocuKnow\Core\Admin\Ui::open( __( 'Settings', 'docuknow' ) );
 		echo '<div class="dkx-settings">' . \DocuKnow\Core\Admin\Ui::nav( 'stale' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( 'rule' === $msg ) {
 			echo '<div class="notice notice-success"><p>' . esc_html__( 'Stale rule saved.', 'docuknow' ) . '</p></div>';
 		} elseif ( 'reviewed' === $msg ) {
-			$n = isset( $_GET['dk_n'] ) ? absint( $_GET['dk_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$n = isset( $_GET['docuknow_n'] ) ? absint( $_GET['docuknow_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			/* translators: %d: number of docs. */
 			echo '<div class="notice notice-success"><p>' . esc_html( sprintf( _n( '%d doc marked as reviewed.', '%d docs marked as reviewed.', $n, 'docuknow' ), $n ) ) . '</p></div>';
 		}
@@ -323,7 +323,7 @@ final class StaleRule {
 			echo '<p class="dkc-desc">' . esc_html__( 'A doc is always stale when its review date has passed. You can also treat docs as stale when nobody has edited them or marked them as reviewed for a while.', 'docuknow' ) . '</p>';
 			echo \DocuKnow\Core\Admin\Ui::switch_row( 'age_on', $s['age_on'], __( 'Also stale when not updated or reviewed for', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::switch_row().
 			echo '<label class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Days', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Also how far "Mark as reviewed" moves a passed review date.', 'docuknow' ) . '</span></span><input class="dkf-input" type="number" name="age_days" min="7" max="1095" value="' . esc_attr( (string) $s['age_days'] ) . '" /></label>';
-			echo \DocuKnow\Core\Admin\Ui::switch_row( 'remind_on', $s['remind_on'], __( 'Email a weekly reminder to each doc owner', 'docuknow' ), __( 'Docs without an owner go to the address below, or to the site admin email.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo \DocuKnow\Core\Admin\Ui::switch_row( 'remind_on', $s['remind_on'], __( 'Email a weekly reminder to each doc owner', 'docuknow' ), __( 'Docs without an owner go to the address below, or to the site admin email.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
 			echo '<label class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Send docs without an owner to', 'docuknow' ) . '</span></span><input class="dkf-input" type="email" name="remind_to" value="' . esc_attr( $s['remind_to'] ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email' ) ) . '" /></label>';
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save rule', 'docuknow' ) . '</button></p></form></section>';
 		}

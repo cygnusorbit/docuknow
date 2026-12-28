@@ -86,16 +86,16 @@ final class Sources {
 		}
 		$plans = array();
 		foreach ( self::posts( Pricing::POST_TYPE, 50, array( 'menu_order' => 'ASC', 'ID' => 'ASC' ) ) as $post ) {
-			$currency = (string) get_post_meta( $post->ID, 'dk_currency', true );
+			$currency = (string) get_post_meta( $post->ID, 'docuknow_currency', true );
 			$products = wp_get_object_terms( $post->ID, Product::TAX, array( 'fields' => 'names' ) );
 			$plans[]  = array(
 				'name'     => self::title( $post ),
 				'product'  => is_array( $products ) && $products ? html_entity_decode( (string) $products[0], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '',
 				'currency' => '' !== $currency ? $currency : '$',
-				'monthly'  => (string) get_post_meta( $post->ID, 'dk_price_monthly', true ),
-				'yearly'   => (string) get_post_meta( $post->ID, 'dk_price_yearly', true ),
+				'monthly'  => (string) get_post_meta( $post->ID, 'docuknow_price_monthly', true ),
+				'yearly'   => (string) get_post_meta( $post->ID, 'docuknow_price_yearly', true ),
 				'about'    => Matcher::plain( (string) $post->post_excerpt ),
-				'features' => Plans::features( (string) get_post_meta( $post->ID, 'dk_features', true ) ),
+				'features' => Plans::features( (string) get_post_meta( $post->ID, 'docuknow_features', true ) ),
 			);
 		}
 		$answer = self::pricing_answer(

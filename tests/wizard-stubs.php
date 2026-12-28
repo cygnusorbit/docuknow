@@ -9,8 +9,8 @@ namespace DocuKnow\Modules\Chatbot {
 }
 
 namespace {
-	$GLOBALS['dk_pages']   = array();
-	$GLOBALS['dk_options'] = array();
+	$GLOBALS['docuknow_pages']   = array();
+	$GLOBALS['docuknow_options'] = array();
 
 	class Redirected extends Exception {}
 
@@ -18,18 +18,18 @@ namespace {
 	function check_admin_referer() { return true; }
 	function current_user_can() { return true; }
 	function get_posts( $args ) {
-		return array_values( array_filter( $GLOBALS['dk_pages'], static function ( $p ) use ( $args ) {
+		return array_values( array_filter( $GLOBALS['docuknow_pages'], static function ( $p ) use ( $args ) {
 			return false !== strpos( $p->post_content, $args['s'] );
 		} ) );
 	}
 	function wp_insert_post( $data ) {
-		$data['ID'] = count( $GLOBALS['dk_pages'] ) + 1;
-		$GLOBALS['dk_pages'][] = (object) $data;
+		$data['ID'] = count( $GLOBALS['docuknow_pages'] ) + 1;
+		$GLOBALS['docuknow_pages'][] = (object) $data;
 		return $data['ID'];
 	}
 	function is_wp_error() { return false; }
-	function get_option( $name, $default = false ) { return $GLOBALS['dk_options'][ $name ] ?? $default; }
-	function update_option( $name, $value ) { $GLOBALS['dk_options'][ $name ] = $value; return true; }
+	function get_option( $name, $default = false ) { return $GLOBALS['docuknow_options'][ $name ] ?? $default; }
+	function update_option( $name, $value ) { $GLOBALS['docuknow_options'][ $name ] = $value; return true; }
 	function admin_url( $path = '' ) { return $path; }
 	function add_query_arg( $args, $url ) { return $url . '?' . http_build_query( $args ); }
 	function wp_safe_redirect( $url ) { throw new Redirected( $url ); }

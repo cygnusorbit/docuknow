@@ -4,7 +4,7 @@
  *
  * A module definition:
  *   id (a-z, 0-9, underscore), name, api (must equal DOCUKNOW_API_VERSION), min_core (version string),
- *   init (callable, runs on 'init'), file (optional plugin file, used to deactivate an incompatible add-on).
+ *   init (callable, runs on 'init').
  *
  * @package DocuKnow
  */
@@ -20,15 +20,11 @@ final class Modules {
 	/** @var array<string,array> */
 	private static array $defs = array();
 
-	/** @var string[] Plugin files to deactivate. */
-	private static array $deactivate = array();
-
 	/**
 	 * Hook registration.
 	 */
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'run' ), 5 );
-		add_action( 'admin_init', array( self::class, 'deactivate_incompatible' ) );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 	}
 
@@ -71,9 +67,6 @@ final class Modules {
 		}
 		if ( null !== $reason ) {
 			self::report( (string) ( $def['name'] ?? ( $def['id'] ?? 'unknown' ) ), $reason );
-			if ( ! empty( $def['file'] ) && is_string( $def['file'] ) ) {
-				self::$deactivate[] = $def['file'];
-			}
 			return false;
 		}
 		self::$defs[ $def['id'] ] = $def;
@@ -123,22 +116,6 @@ final class Modules {
 			'reason' => $reason,
 		);
 		set_transient( self::NOTICE, $list, HOUR_IN_SECONDS );
-	}
-
-	/**
-	 * Deactivate add-on plugins that failed the version check.
-	 */
-	public static function deactivate_incompatible(): void {
-		if ( ! self::$deactivate || ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		if ( ! function_exists( 'deactivate_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-		foreach ( array_unique( self::$deactivate ) as $file ) {
-			deactivate_plugins( plugin_basename( $file ) );
-		}
-		self::$deactivate = array();
 	}
 
 	/**

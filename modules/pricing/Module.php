@@ -1,6 +1,6 @@
 <?php
 /**
- * Pricing module: plans (post type dk_plan), monthly/yearly switch, shortcode and block.
+ * Pricing module: plans (post type docuknow_plan), monthly/yearly switch, shortcode and block.
  *
  * @package DocuKnow
  */
@@ -17,9 +17,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Module {
 
-	public const POST_TYPE = 'dk_plan';
+	public const POST_TYPE = 'docuknow_plan';
 	private const NONCE    = 'docuknow_plan';
-	private const FIELDS   = array( 'dk_price_monthly', 'dk_price_yearly', 'dk_currency', 'dk_features', 'dk_cta_label', 'dk_cta_url', 'dk_featured' );
+	private const FIELDS   = array( 'docuknow_price_monthly', 'docuknow_price_yearly', 'docuknow_currency', 'docuknow_features', 'docuknow_cta_label', 'docuknow_cta_url', 'docuknow_featured' );
 
 	/**
 	 * Add the module to the registry.
@@ -81,13 +81,13 @@ final class Module {
 			return current_user_can( 'edit_posts' );
 		};
 		$defs = array(
-			'dk_price_monthly' => array( 'string', array( Plans::class, 'clean_price' ) ),
-			'dk_price_yearly'  => array( 'string', array( Plans::class, 'clean_price' ) ),
-			'dk_currency'      => array( 'string', array( Plans::class, 'clean_currency' ) ),
-			'dk_features'      => array( 'string', 'sanitize_textarea_field' ),
-			'dk_cta_label'     => array( 'string', 'sanitize_text_field' ),
-			'dk_cta_url'       => array( 'string', 'esc_url_raw' ),
-			'dk_featured'      => array( 'integer', 'absint' ),
+			'docuknow_price_monthly' => array( 'string', array( Plans::class, 'clean_price' ) ),
+			'docuknow_price_yearly'  => array( 'string', array( Plans::class, 'clean_price' ) ),
+			'docuknow_currency'      => array( 'string', array( Plans::class, 'clean_currency' ) ),
+			'docuknow_features'      => array( 'string', 'sanitize_textarea_field' ),
+			'docuknow_cta_label'     => array( 'string', 'sanitize_text_field' ),
+			'docuknow_cta_url'       => array( 'string', 'esc_url_raw' ),
+			'docuknow_featured'      => array( 'integer', 'absint' ),
 		);
 		foreach ( $defs as $key => $def ) {
 			register_post_meta(
@@ -136,13 +136,13 @@ final class Module {
 		$v = static function ( string $key ) use ( $post ): string {
 			return (string) get_post_meta( $post->ID, $key, true );
 		};
-		echo '<p><label>' . esc_html__( 'Currency symbol', 'docuknow' ) . '<br /><input type="text" name="dk_currency" size="4" value="' . esc_attr( '' !== $v( 'dk_currency' ) ? $v( 'dk_currency' ) : '$' ) . '" /></label></p>';
-		echo '<p><label>' . esc_html__( 'Monthly price', 'docuknow' ) . '<br /><input type="text" name="dk_price_monthly" value="' . esc_attr( $v( 'dk_price_monthly' ) ) . '" /></label> ';
-		echo '<label>' . esc_html__( 'Yearly price', 'docuknow' ) . '<br /><input type="text" name="dk_price_yearly" value="' . esc_attr( $v( 'dk_price_yearly' ) ) . '" /></label></p>';
-		echo '<p><label>' . esc_html__( 'Features (one per line, start a line with - for a feature the plan does not include)', 'docuknow' ) . '<br /><textarea class="large-text" rows="7" name="dk_features">' . esc_textarea( $v( 'dk_features' ) ) . '</textarea></label></p>';
-		echo '<p><label>' . esc_html__( 'Button label', 'docuknow' ) . '<br /><input type="text" name="dk_cta_label" value="' . esc_attr( $v( 'dk_cta_label' ) ) . '" /></label> ';
-		echo '<label>' . esc_html__( 'Button link', 'docuknow' ) . '<br /><input type="url" class="regular-text" name="dk_cta_url" value="' . esc_attr( $v( 'dk_cta_url' ) ) . '" /></label></p>';
-		echo '<label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="dk_featured" value="1"' . checked( (int) $v( 'dk_featured' ), 1, false ) . ' /> <span class="dk-switch-row__label">' . esc_html__( 'Highlight this plan', 'docuknow' ) . '</span></label>';
+		echo '<p><label>' . esc_html__( 'Currency symbol', 'docuknow' ) . '<br /><input type="text" name="docuknow_currency" size="4" value="' . esc_attr( '' !== $v( 'docuknow_currency' ) ? $v( 'docuknow_currency' ) : '$' ) . '" /></label></p>';
+		echo '<p><label>' . esc_html__( 'Monthly price', 'docuknow' ) . '<br /><input type="text" name="docuknow_price_monthly" value="' . esc_attr( $v( 'docuknow_price_monthly' ) ) . '" /></label> ';
+		echo '<label>' . esc_html__( 'Yearly price', 'docuknow' ) . '<br /><input type="text" name="docuknow_price_yearly" value="' . esc_attr( $v( 'docuknow_price_yearly' ) ) . '" /></label></p>';
+		echo '<p><label>' . esc_html__( 'Features (one per line, start a line with - for a feature the plan does not include)', 'docuknow' ) . '<br /><textarea class="large-text" rows="7" name="docuknow_features">' . esc_textarea( $v( 'docuknow_features' ) ) . '</textarea></label></p>';
+		echo '<p><label>' . esc_html__( 'Button label', 'docuknow' ) . '<br /><input type="text" name="docuknow_cta_label" value="' . esc_attr( $v( 'docuknow_cta_label' ) ) . '" /></label> ';
+		echo '<label>' . esc_html__( 'Button link', 'docuknow' ) . '<br /><input type="url" class="regular-text" name="docuknow_cta_url" value="' . esc_attr( $v( 'docuknow_cta_url' ) ) . '" /></label></p>';
+		echo '<label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="docuknow_featured" value="1"' . checked( (int) $v( 'docuknow_featured' ), 1, false ) . ' /> <span class="dk-switch-row__label">' . esc_html__( 'Highlight this plan', 'docuknow' ) . '</span></label>';
 	}
 
 	/**
@@ -161,13 +161,13 @@ final class Module {
 		$get = static function ( string $key ): string {
 			return isset( $_POST[ $key ] ) ? wp_unslash( (string) $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked above; each value is sanitized below.
 		};
-		update_post_meta( $post_id, 'dk_currency', Plans::clean_currency( sanitize_text_field( $get( 'dk_currency' ) ) ) );
-		update_post_meta( $post_id, 'dk_price_monthly', Plans::clean_price( sanitize_text_field( $get( 'dk_price_monthly' ) ) ) );
-		update_post_meta( $post_id, 'dk_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'dk_price_yearly' ) ) ) );
-		update_post_meta( $post_id, 'dk_features', sanitize_textarea_field( $get( 'dk_features' ) ) );
-		update_post_meta( $post_id, 'dk_cta_label', sanitize_text_field( $get( 'dk_cta_label' ) ) );
-		update_post_meta( $post_id, 'dk_cta_url', esc_url_raw( $get( 'dk_cta_url' ) ) );
-		update_post_meta( $post_id, 'dk_featured', '1' === $get( 'dk_featured' ) ? 1 : 0 );
+		update_post_meta( $post_id, 'docuknow_currency', Plans::clean_currency( sanitize_text_field( $get( 'docuknow_currency' ) ) ) );
+		update_post_meta( $post_id, 'docuknow_price_monthly', Plans::clean_price( sanitize_text_field( $get( 'docuknow_price_monthly' ) ) ) );
+		update_post_meta( $post_id, 'docuknow_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'docuknow_price_yearly' ) ) ) );
+		update_post_meta( $post_id, 'docuknow_features', sanitize_textarea_field( $get( 'docuknow_features' ) ) );
+		update_post_meta( $post_id, 'docuknow_cta_label', sanitize_text_field( $get( 'docuknow_cta_label' ) ) );
+		update_post_meta( $post_id, 'docuknow_cta_url', esc_url_raw( $get( 'docuknow_cta_url' ) ) );
+		update_post_meta( $post_id, 'docuknow_featured', '1' === $get( 'docuknow_featured' ) ? 1 : 0 );
 	}
 
 	/**
@@ -265,11 +265,11 @@ final class Module {
 		$has_yearly = false;
 		$cards      = '';
 		foreach ( $plans as $post ) {
-			$m        = (string) get_post_meta( $post->ID, 'dk_price_monthly', true );
-			$y        = (string) get_post_meta( $post->ID, 'dk_price_yearly', true );
-			$cur      = (string) get_post_meta( $post->ID, 'dk_currency', true );
+			$m        = (string) get_post_meta( $post->ID, 'docuknow_price_monthly', true );
+			$y        = (string) get_post_meta( $post->ID, 'docuknow_price_yearly', true );
+			$cur      = (string) get_post_meta( $post->ID, 'docuknow_currency', true );
 			$cur      = '' !== $cur ? $cur : '$';
-			$featured = (int) get_post_meta( $post->ID, 'dk_featured', true ) === 1;
+			$featured = (int) get_post_meta( $post->ID, 'docuknow_featured', true ) === 1;
 			$has_yearly = $has_yearly || '' !== $y;
 			$saving   = Plans::saving( $m, $y );
 			$cards   .= '<div class="dk-plan dk-card' . ( $featured ? ' dk-plan--featured' : '' ) . '"><div class="dk-card__body">';
@@ -288,12 +288,12 @@ final class Module {
 				$cards .= '<p class="dk-muted">' . esc_html( $excerpt ) . '</p>';
 			}
 			$cards .= '<ul class="dk-features">';
-			foreach ( Plans::features( (string) get_post_meta( $post->ID, 'dk_features', true ) ) as $f ) {
+			foreach ( Plans::features( (string) get_post_meta( $post->ID, 'docuknow_features', true ) ) as $f ) {
 				$cards .= '<li class="' . ( $f['included'] ? 'is-in' : 'is-out' ) . '">' . ( $f['included'] ? Icons::get( 'check' ) : Icons::get( 'x' ) ) . esc_html( $f['text'] ) . '</li>';
 			}
 			$cards .= '</ul>';
-			$url    = (string) get_post_meta( $post->ID, 'dk_cta_url', true );
-			$label  = (string) get_post_meta( $post->ID, 'dk_cta_label', true );
+			$url    = (string) get_post_meta( $post->ID, 'docuknow_cta_url', true );
+			$label  = (string) get_post_meta( $post->ID, 'docuknow_cta_label', true );
 			if ( '' !== $url && '' !== $label ) {
 				$cards .= '<a class="dk-btn ' . ( $featured ? 'dk-btn--primary' : 'dk-btn--outline' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 			}

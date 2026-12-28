@@ -1,6 +1,6 @@
 <?php
 /**
- * Changelog module: releases (post type dk_release) with version, date and a typed change list.
+ * Changelog module: releases (post type docuknow_release) with version, date and a typed change list.
  * Shortcode [docuknow_changelog limit="10"], block docuknow/changelog, RSS feed /feed/docuknow-changelog.
  *
  * @package DocuKnow
@@ -18,10 +18,10 @@ defined( 'ABSPATH' ) || exit;
 
 final class Module {
 
-	public const POST_TYPE = 'dk_release';
-	public const VERSION   = 'dk_version';
-	public const DATE      = 'dk_release_date';
-	public const CHANGES   = 'dk_changes_text';
+	public const POST_TYPE = 'docuknow_release';
+	public const VERSION   = 'docuknow_version';
+	public const DATE      = 'docuknow_release_date';
+	public const CHANGES   = 'docuknow_changes_text';
 	private const NONCE    = 'docuknow_release';
 
 	/**
@@ -150,10 +150,10 @@ final class Module {
 	public static function render_box( \WP_Post $post ): void {
 		wp_nonce_field( self::NONCE, self::NONCE . '_nonce' );
 		$date = (string) get_post_meta( $post->ID, self::DATE, true );
-		echo '<p><label for="dk_version">' . esc_html__( 'Version', 'docuknow' ) . '</label><br /><input type="text" id="dk_version" name="dk_version" value="' . esc_attr( (string) get_post_meta( $post->ID, self::VERSION, true ) ) . '" placeholder="1.2.0" /></p>';
-		echo '<p><label for="dk_release_date">' . esc_html__( 'Release date', 'docuknow' ) . '</label><br /><input type="date" id="dk_release_date" name="dk_release_date" value="' . esc_attr( $date ) . '" /></p>';
-		echo '<p><label for="dk_changes_text">' . esc_html__( 'Changes (one per line: new, improved, fixed, security or removed, then a colon)', 'docuknow' ) . '</label><br />';
-		echo '<textarea class="large-text" rows="8" id="dk_changes_text" name="dk_changes_text" placeholder="new: Added dark mode&#10;fixed: Search no longer hangs">' . esc_textarea( (string) get_post_meta( $post->ID, self::CHANGES, true ) ) . '</textarea></p>';
+		echo '<p><label for="docuknow_version">' . esc_html__( 'Version', 'docuknow' ) . '</label><br /><input type="text" id="docuknow_version" name="docuknow_version" value="' . esc_attr( (string) get_post_meta( $post->ID, self::VERSION, true ) ) . '" placeholder="1.2.0" /></p>';
+		echo '<p><label for="docuknow_release_date">' . esc_html__( 'Release date', 'docuknow' ) . '</label><br /><input type="date" id="docuknow_release_date" name="docuknow_release_date" value="' . esc_attr( $date ) . '" /></p>';
+		echo '<p><label for="docuknow_changes_text">' . esc_html__( 'Changes (one per line: new, improved, fixed, security or removed, then a colon)', 'docuknow' ) . '</label><br />';
+		echo '<textarea class="large-text" rows="8" id="docuknow_changes_text" name="docuknow_changes_text" placeholder="new: Added dark mode&#10;fixed: Search no longer hangs">' . esc_textarea( (string) get_post_meta( $post->ID, self::CHANGES, true ) ) . '</textarea></p>';
 	}
 
 	/**
@@ -169,9 +169,9 @@ final class Module {
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$version = isset( $_POST['dk_version'] ) ? Parser::clean_version( sanitize_text_field( wp_unslash( $_POST['dk_version'] ) ) ) : '';
-		$date    = isset( $_POST['dk_release_date'] ) ? Review::clean_date( sanitize_text_field( wp_unslash( $_POST['dk_release_date'] ) ) ) : '';
-		$changes = isset( $_POST['dk_changes_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['dk_changes_text'] ) ) : '';
+		$version = isset( $_POST['docuknow_version'] ) ? Parser::clean_version( sanitize_text_field( wp_unslash( $_POST['docuknow_version'] ) ) ) : '';
+		$date    = isset( $_POST['docuknow_release_date'] ) ? Review::clean_date( sanitize_text_field( wp_unslash( $_POST['docuknow_release_date'] ) ) ) : '';
+		$changes = isset( $_POST['docuknow_changes_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['docuknow_changes_text'] ) ) : '';
 		if ( '' === $date ) {
 			$date = (string) get_post_time( 'Y-m-d', false, $post_id );
 		}

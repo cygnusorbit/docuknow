@@ -105,7 +105,7 @@ final class FaqGroup extends \Elementor\Widget_Base {
 			)
 		);
 		$this->add_control(
-			'dk_note',
+			'docuknow_note',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => esc_html__( 'Questions are edited in DocuKnow, FAQs. Colors and fonts come from DocuKnow, Settings, Design.', 'docuknow' ),

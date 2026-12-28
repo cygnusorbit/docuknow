@@ -87,18 +87,18 @@ final class McpPage {
 		$st   = Mcp::state();
 		if ( 'save' === $do ) {
 			$st['on']    = empty( $_POST['on'] ) ? 0 : 1;
-			$st['write'] = empty( $_POST['write'] ) ? 0 : 1;
 			Mcp::save( $st );
+			do_action( 'docuknow_mcp_save' );
 			$args['m'] = 'saved';
 		} elseif ( 'create' === $do ) {
 			$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 			$new  = Mcp::create_client( $name );
-			set_transient( 'dk_mcp_new_' . get_current_user_id(), $new, 120 );
+			set_transient( 'docuknow_mcp_new_' . get_current_user_id(), $new, 120 );
 			$args['m'] = 'token';
 		} elseif ( 'rotate' === $do ) {
 			$token = Mcp::rotate_client( $cid );
 			if ( '' !== $token ) {
-				set_transient( 'dk_mcp_new_' . get_current_user_id(), array( 'id' => $cid, 'token' => $token ), 120 );
+				set_transient( 'docuknow_mcp_new_' . get_current_user_id(), array( 'id' => $cid, 'token' => $token ), 120 );
 				$args['m'] = 'token';
 			}
 		} elseif ( 'revoke' === $do ) {
@@ -119,8 +119,8 @@ final class McpPage {
 		if ( ! Mcp::state()['on'] ) {
 			return 'off';
 		}
-		$tools = count( Mcp::tools( false ) );
-		$res   = wp_remote_post( Mcp::endpoint(), array( 'timeout' => 10, 'sslverify' => false, 'body' => '{}', 'headers' => array( 'Content-Type' => 'application/json' ) ) );
+		$tools = count( Mcp::tools() );
+		$res   = wp_remote_post( Mcp::endpoint(), array( 'timeout' => 10, 'body' => '{}', 'headers' => array( 'Content-Type' => 'application/json' ) ) );
 		if ( is_wp_error( $res ) ) {
 			return 'err-' . $tools;
 		}
@@ -137,9 +137,9 @@ final class McpPage {
 		}
 		$st  = Mcp::state();
 		$m   = isset( $_GET['m'] ) ? sanitize_key( wp_unslash( $_GET['m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- notice only.
-		$new = 'token' === $m ? get_transient( 'dk_mcp_new_' . get_current_user_id() ) : false;
+		$new = 'token' === $m ? get_transient( 'docuknow_mcp_new_' . get_current_user_id() ) : false;
 		if ( $new ) {
-			delete_transient( 'dk_mcp_new_' . get_current_user_id() );
+			delete_transient( 'docuknow_mcp_new_' . get_current_user_id() );
 		}
 		Ui::open( __( 'Settings', 'docuknow' ) );
 		echo '<div class="dkx-settings">' . Ui::nav( 'mcp' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
@@ -167,11 +167,11 @@ final class McpPage {
 		echo '<section class="dkx-card dkx-panel dkx-card--sec"><h2>' . esc_html__( 'MCP server', 'docuknow' ) . '</h2><p class="dkc-desc">' . esc_html__( 'Lets AI apps such as Claude and ChatGPT read your public docs through a private connection. Internal, private and password-protected docs are never shared.', 'docuknow' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="save" />';
 		wp_nonce_field( self::NONCE );
-		echo Ui::switch_row( 'on', (bool) $st['on'], __( 'Enable MCP server', 'docuknow' ), __( 'Off by default. Nothing is reachable until you switch this on and make a connection.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'write', (bool) $st['write'], __( 'Allow write access', 'docuknow' ), __( 'Lets connected apps create draft docs and edit existing ones. Leave off for read-only.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'on', (bool) $st['on'], __( 'Enable MCP server', 'docuknow' ), __( 'Off by default. Nothing is reachable until you switch this on and make a connection.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::switch_row().
+		do_action( 'docuknow_mcp_settings' );
 		echo '<p class="dkx-card__actions dkm-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'docuknow' ) . '</button></p></form>';
 		echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Server address', 'docuknow' ) . '</span></span><input type="text" class="dkf-input dkm-code" readonly value="' . esc_attr( Mcp::endpoint() ) . '" onclick="this.select()" /></div>';
-		echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Connection test', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Checks the address answers and lists the tools.', 'docuknow' ) . '</span></span>' . self::btn( 'test', __( 'Run test', 'docuknow' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html__( 'Connection test', 'docuknow' ) . '</span><span class="dkx-row__help">' . esc_html__( 'Checks the address answers and lists the tools.', 'docuknow' ) . '</span></span>' . self::btn( 'test', __( 'Run test', 'docuknow' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside McpPage::btn().
 		echo '</section>';
 
 		echo '<section class="dkx-card dkx-panel dkx-card--sec"><h2>' . esc_html__( 'Connected apps', 'docuknow' ) . '</h2>';
@@ -181,8 +181,8 @@ final class McpPage {
 		foreach ( $st['clients'] as $id => $c ) {
 			$last = ! empty( $c['last'] ) ? sprintf( /* translators: %s: time ago. */ __( 'Last used %s ago', 'docuknow' ), human_time_diff( (int) $c['last'] ) ) : __( 'Never used', 'docuknow' );
 			echo '<div class="dkf-field"><span class="dkf-field__text"><span class="dkx-row__label">' . esc_html( (string) $c['name'] ) . '</span><span class="dkx-row__help">' . esc_html( $last ) . '</span></span><span class="dkm-actions">'
-				. self::btn( 'rotate', __( 'Rotate token', 'docuknow' ), (string) $id, '', __( 'The old token stops working. Continue?', 'docuknow' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				. self::btn( 'revoke', __( 'Revoke', 'docuknow' ), (string) $id, 'button-link-delete', __( 'Remove this connection?', 'docuknow' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				. self::btn( 'rotate', __( 'Rotate token', 'docuknow' ), (string) $id, '', __( 'The old token stops working. Continue?', 'docuknow' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside McpPage::btn().
+				. self::btn( 'revoke', __( 'Revoke', 'docuknow' ), (string) $id, 'button-link-delete', __( 'Remove this connection?', 'docuknow' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside McpPage::btn().
 				. '</span></div>';
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="dkf-field"><input type="hidden" name="action" value="' . esc_attr( self::ACT ) . '" /><input type="hidden" name="do" value="create" />';

@@ -122,22 +122,22 @@ final class ToolsPage {
 		}
 		check_admin_referer( 'docuknow_import' );
 		$back    = add_query_arg( 'ie', 'import', admin_url( 'admin.php?page=' . self::SLUG ) );
-		$file    = isset( $_FILES['dk_file'] ) && is_array( $_FILES['dk_file'] ) ? $_FILES['dk_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
+		$file    = isset( $_FILES['docuknow_file'] ) && is_array( $_FILES['docuknow_file'] ) ? $_FILES['docuknow_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
 		$tmp     = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 		$name    = isset( $file['name'] ) ? sanitize_file_name( (string) $file['name'] ) : '';
 		$ext     = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 		$size    = isset( $file['size'] ) ? (int) $file['size'] : 0;
-		if ( '' === $tmp || ! is_uploaded_file( $tmp ) || ! in_array( $ext, array( 'csv', 'xml' ), true ) || $size < 1 || $size > self::MAX_BYTES ) {
-			wp_safe_redirect( add_query_arg( 'dk_msg', 'bad_file', $back ) );
+		if ( UPLOAD_ERR_OK !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) || '' === $tmp || ! is_uploaded_file( $tmp ) || ! in_array( $ext, array( 'csv', 'xml' ), true ) || $size < 1 || $size > self::MAX_BYTES ) {
+			wp_safe_redirect( add_query_arg( 'docuknow_msg', 'bad_file', $back ) );
 			exit;
 		}
 		$text = (string) file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- uploaded temp file, size limited.
 		$type    = DataSets::key( isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : 'docs' );
 		$set     = DataSets::all()[ $type ];
 		$rows    = 'xml' === $ext ? Transfer::from_xml( $text, $set['columns'], $set['tag'] ) : Transfer::from_csv( $text, $set['columns'] );
-		$publish = isset( $_POST['dk_publish'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['dk_publish'] ) );
+		$publish = isset( $_POST['docuknow_publish'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['docuknow_publish'] ) );
 		$made    = DataSets::insert( $type, $rows, $publish );
-		wp_safe_redirect( add_query_arg( array( 'dk_msg' => 'imported', 'dk_n' => $made ), $back ) );
+		wp_safe_redirect( add_query_arg( array( 'docuknow_msg' => 'imported', 'docuknow_n' => $made ), $back ) );
 		exit;
 	}
 
@@ -233,21 +233,21 @@ final class ToolsPage {
 		}
 		check_admin_referer( 'docuknow_import_settings' );
 		$back = add_query_arg( 'ie', 'import', admin_url( 'admin.php?page=' . self::SLUG ) );
-		$file = isset( $_FILES['dk_file'] ) && is_array( $_FILES['dk_file'] ) ? $_FILES['dk_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
+		$file = isset( $_FILES['docuknow_file'] ) && is_array( $_FILES['docuknow_file'] ) ? $_FILES['docuknow_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
 		$tmp  = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 		$ext  = isset( $file['name'] ) ? strtolower( pathinfo( sanitize_file_name( (string) $file['name'] ), PATHINFO_EXTENSION ) ) : '';
 		$size = isset( $file['size'] ) ? (int) $file['size'] : 0;
-		if ( '' === $tmp || ! is_uploaded_file( $tmp ) || 'json' !== $ext || $size < 1 || $size > 262144 ) {
-			wp_safe_redirect( add_query_arg( 'dk_msg', 'bad_settings', $back ) );
+		if ( UPLOAD_ERR_OK !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) || '' === $tmp || ! is_uploaded_file( $tmp ) || 'json' !== $ext || $size < 1 || $size > 262144 ) {
+			wp_safe_redirect( add_query_arg( 'docuknow_msg', 'bad_settings', $back ) );
 			exit;
 		}
 		$data = json_decode( (string) file_get_contents( $tmp ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- uploaded temp file, size limited.
 		if ( ! is_array( $data ) || empty( $data['docuknow_settings'] ) || ! isset( $data['settings'] ) || ! is_array( $data['settings'] ) ) {
-			wp_safe_redirect( add_query_arg( 'dk_msg', 'bad_settings', $back ) );
+			wp_safe_redirect( add_query_arg( 'docuknow_msg', 'bad_settings', $back ) );
 			exit;
 		}
 		update_option( Settings::OPTION, Settings::sanitize( $data['settings'] ) );
-		wp_safe_redirect( add_query_arg( 'dk_msg', 'settings_in', $back ) );
+		wp_safe_redirect( add_query_arg( 'docuknow_msg', 'settings_in', $back ) );
 		exit;
 	}
 
@@ -303,7 +303,7 @@ final class ToolsPage {
 	 * @param string $label  Prompt.
 	 */
 	private static function drop( string $accept, string $label ): string {
-		return '<label class="dkx-drop"><input type="file" name="dk_file" accept="' . esc_attr( $accept ) . '" required data-ie-file />' . Icons::get( 'plus' ) . '<span data-ie-filename>' . esc_html( $label ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
+		return '<label class="dkx-drop"><input type="file" name="docuknow_file" accept="' . esc_attr( $accept ) . '" required data-ie-file />' . Icons::get( 'plus' ) . '<span data-ie-filename>' . esc_html( $label ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
 	}
 
 	/**
@@ -345,8 +345,8 @@ final class ToolsPage {
 			return;
 		}
 		Assets::enqueue();
-		$msg  = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
-		$n    = isset( $_GET['dk_n'] ) ? absint( wp_unslash( $_GET['dk_n'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$msg  = isset( $_GET['docuknow_msg'] ) ? sanitize_key( wp_unslash( $_GET['docuknow_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
+		$n    = isset( $_GET['docuknow_n'] ) ? absint( wp_unslash( $_GET['docuknow_n'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$post = admin_url( 'admin-post.php' );
 		Ui::open( __( 'Settings', 'docuknow' ) );
 		echo '<div class="dkx-settings">' . Ui::nav( 'tools' ) . '<div class="dkx-main dk-admin"><div class="dkx-card dkx-card--sec dkx-ie" data-ie-root>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
@@ -373,7 +373,7 @@ final class ToolsPage {
 		$sample = '<a href="' . esc_url( add_query_arg( array( 'action' => 'docuknow_sample_csv', 'type' => 'docs' ), $post ) ) . '" data-ie-sample="' . esc_url( add_query_arg( 'action', 'docuknow_sample_csv', $post ) ) . '">' . esc_html__( 'Download sample csv file', 'docuknow' ) . '</a>';
 		echo self::row( __( 'Select Data Type', 'docuknow' ), __( 'Choose what the file contains.', 'docuknow' ), self::type_select( 'type' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in row().
 		echo '<div class="dkx-ierow"><div class="dkx-ierow__text"><strong>' . esc_html__( 'Import File', 'docuknow' ) . '</strong><span>' . esc_html__( 'Upload a .csv or .xml file.', 'docuknow' ) . ' ' . $sample . '</span></div><div class="dkx-ierow__ctl">' . self::drop( '.csv,.xml', __( 'Click to upload', 'docuknow' ) ) . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped where it is built.
-		echo Ui::switch_row( 'dk_publish', false, __( 'Publish imported items', 'docuknow' ), __( 'Off: everything is saved as a draft. Does not apply to knowledge bases and categories.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
+		echo Ui::switch_row( 'docuknow_publish', false, __( 'Publish imported items', 'docuknow' ), __( 'Off: everything is saved as a draft. Does not apply to knowledge bases and categories.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
 		echo '<p class="dkc-desc">' . esc_html( sprintf( /* translators: %d: row limit. */ __( 'Up to %d rows per file. Download the sample file to see the columns for each data type. The free limits for knowledge bases and pricing plans still apply.', 'docuknow' ), Transfer::MAX_ROWS ) ) . '</p>';
 		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Import', 'docuknow' ) . '</button></p></form></div>';
 		echo '<div data-ie-panel="iset" data-ie-in="import" hidden><form method="post" enctype="multipart/form-data" action="' . esc_url( $post ) . '"><input type="hidden" name="action" value="docuknow_import_settings" />';
@@ -441,7 +441,7 @@ final class ToolsPage {
 		if ( $loaded ) {
 			echo '<form method="post" action="' . esc_url( $post ) . '" class="dkx-demo__remove"><input type="hidden" name="action" value="docuknow_demo_remove" />';
 			wp_nonce_field( 'docuknow_demo_remove' );
-			echo Ui::switch_row( 'dk_demo_confirm', false, __( 'Yes, remove the demo', 'docuknow' ), __( 'Its posts and pages go to the trash; its knowledge bases, categories and product are deleted.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
+			echo Ui::switch_row( 'docuknow_demo_confirm', false, __( 'Yes, remove the demo', 'docuknow' ), __( 'Its posts and pages go to the trash; its knowledge bases, categories and product are deleted.', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
 			echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Remove demo content', 'docuknow' ) . '</button></p></form>';
 		}
 		echo '</div>';
@@ -467,7 +467,7 @@ final class ToolsPage {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'docuknow_demo_remove' );
-		if ( empty( $_POST['dk_demo_confirm'] ) ) {
+		if ( empty( $_POST['docuknow_demo_confirm'] ) ) {
 			self::demo_back( 'demo_confirm', 0 );
 		}
 		self::demo_back( 'demo_removed', DemoContent::remove() );
@@ -480,7 +480,7 @@ final class ToolsPage {
 	 * @param int    $n   Count.
 	 */
 	private static function demo_back( string $msg, int $n ): void {
-		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'dk_msg' => $msg, 'dk_n' => $n ), admin_url( 'admin.php' ) ) . '#dk-demo' );
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'docuknow_msg' => $msg, 'docuknow_n' => $n ), admin_url( 'admin.php' ) ) . '#dk-demo' );
 		exit;
 	}
 }

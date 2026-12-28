@@ -129,13 +129,13 @@ final class PricingPage {
 			$meta = static function ( string $key ) use ( $post ): string {
 				return (string) get_post_meta( $post->ID, $key, true );
 			};
-			$cur      = $meta( 'dk_currency' );
-			$monthly  = $meta( 'dk_price_monthly' );
-			$yearly   = $meta( 'dk_price_yearly' );
-			$featured = '1' === $meta( 'dk_featured' );
+			$cur      = $meta( 'docuknow_currency' );
+			$monthly  = $meta( 'docuknow_price_monthly' );
+			$yearly   = $meta( 'docuknow_price_yearly' );
+			$featured = '1' === $meta( 'docuknow_featured' );
 			$live     = 'publish' === $post->post_status;
 			$price    = '' !== $monthly ? $cur . $monthly . ' / ' . __( 'mo', 'docuknow' ) : ( '' !== $yearly ? $cur . $yearly . ' / ' . __( 'yr', 'docuknow' ) : __( 'Free', 'docuknow' ) );
-			echo '<tr data-dkc-row="' . esc_attr( (string) $post->ID ) . '" data-hay="' . esc_attr( $post->post_title . ' ' . $post->post_excerpt ) . '" data-f-product="' . esc_attr( (string) $product->term_id ) . '" data-f-name="' . esc_attr( $post->post_title ) . '" data-f-excerpt="' . esc_attr( $post->post_excerpt ) . '" data-f-currency="' . esc_attr( $cur ) . '" data-f-monthly="' . esc_attr( $monthly ) . '" data-f-yearly="' . esc_attr( $yearly ) . '" data-f-features="' . esc_attr( $meta( 'dk_features' ) ) . '" data-f-cta_label="' . esc_attr( $meta( 'dk_cta_label' ) ) . '" data-f-cta_url="' . esc_attr( $meta( 'dk_cta_url' ) ) . '" data-f-order="' . esc_attr( (string) $post->menu_order ) . '" data-f-featured="' . ( $featured ? '1' : '0' ) . '" data-f-on="' . ( $live ? '1' : '0' ) . '">';
+			echo '<tr data-dkc-row="' . esc_attr( (string) $post->ID ) . '" data-hay="' . esc_attr( $post->post_title . ' ' . $post->post_excerpt ) . '" data-f-product="' . esc_attr( (string) $product->term_id ) . '" data-f-name="' . esc_attr( $post->post_title ) . '" data-f-excerpt="' . esc_attr( $post->post_excerpt ) . '" data-f-currency="' . esc_attr( $cur ) . '" data-f-monthly="' . esc_attr( $monthly ) . '" data-f-yearly="' . esc_attr( $yearly ) . '" data-f-features="' . esc_attr( $meta( 'docuknow_features' ) ) . '" data-f-cta_label="' . esc_attr( $meta( 'docuknow_cta_label' ) ) . '" data-f-cta_url="' . esc_attr( $meta( 'docuknow_cta_url' ) ) . '" data-f-order="' . esc_attr( (string) $post->menu_order ) . '" data-f-featured="' . ( $featured ? '1' : '0' ) . '" data-f-on="' . ( $live ? '1' : '0' ) . '">';
 			echo '<td class="dkt-check"><input type="checkbox" data-dkc-check value="' . esc_attr( (string) $post->ID ) . '" aria-label="' . esc_attr( $post->post_title ) . '" /></td>';
 			echo '<td><strong class="dkt-title">' . esc_html( $post->post_title ) . '</strong><br /><span class="dkc-desc">' . ( '' !== trim( $post->post_excerpt ) ? esc_html( wp_trim_words( wp_strip_all_tags( $post->post_excerpt ), 14 ) ) : '<em>' . esc_html__( 'No description', 'docuknow' ) . '</em>' ) . '</span></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both branches escaped.
 			echo '<td><span class="dkx-tag dkx-tag--muted">' . esc_html( $price ) . '</span></td>';
@@ -205,13 +205,13 @@ final class PricingPage {
 		}
 		$pid = (int) $result;
 		wp_set_object_terms( $pid, array( $product ), Products::TAX );
-		update_post_meta( $pid, 'dk_currency', Plans::clean_currency( sanitize_text_field( $get( 'currency' ) ) ) );
-		update_post_meta( $pid, 'dk_price_monthly', Plans::clean_price( sanitize_text_field( $get( 'monthly' ) ) ) );
-		update_post_meta( $pid, 'dk_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'yearly' ) ) ) );
-		update_post_meta( $pid, 'dk_features', sanitize_textarea_field( $get( 'features' ) ) );
-		update_post_meta( $pid, 'dk_cta_label', sanitize_text_field( $get( 'cta_label' ) ) );
-		update_post_meta( $pid, 'dk_cta_url', esc_url_raw( $get( 'cta_url' ) ) );
-		update_post_meta( $pid, 'dk_featured', '' !== $get( 'featured' ) ? 1 : 0 );
+		update_post_meta( $pid, 'docuknow_currency', Plans::clean_currency( sanitize_text_field( $get( 'currency' ) ) ) );
+		update_post_meta( $pid, 'docuknow_price_monthly', Plans::clean_price( sanitize_text_field( $get( 'monthly' ) ) ) );
+		update_post_meta( $pid, 'docuknow_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'yearly' ) ) ) );
+		update_post_meta( $pid, 'docuknow_features', sanitize_textarea_field( $get( 'features' ) ) );
+		update_post_meta( $pid, 'docuknow_cta_label', sanitize_text_field( $get( 'cta_label' ) ) );
+		update_post_meta( $pid, 'docuknow_cta_url', esc_url_raw( $get( 'cta_url' ) ) );
+		update_post_meta( $pid, 'docuknow_featured', '' !== $get( 'featured' ) ? 1 : 0 );
 		wp_send_json_success( array() );
 	}
 
@@ -241,7 +241,7 @@ final class PricingPage {
 			wp_send_json_error( null, 403 );
 		}
 		if ( 'featured' === $field ) {
-			update_post_meta( $id, 'dk_featured', $on ? 1 : 0 );
+			update_post_meta( $id, 'docuknow_featured', $on ? 1 : 0 );
 			wp_send_json_success();
 		}
 		wp_update_post(

@@ -57,8 +57,8 @@ final class Settings {
 	 */
 	private static function default_questions( array $sources ): array {
 		$defaults = array(
-			'pricing'   => array( 'dk_plan', __( 'What are your prices?', 'docuknow' ) ),
-			'changelog' => array( 'dk_release', __( "What's new?", 'docuknow' ) ),
+			'pricing'   => array( 'docuknow_plan', __( 'What are your prices?', 'docuknow' ) ),
+			'changelog' => array( 'docuknow_release', __( "What's new?", 'docuknow' ) ),
 		);
 		$out      = array();
 		foreach ( $defaults as $source => $row ) {
@@ -167,12 +167,12 @@ final class Settings {
 		wp_nonce_field( 'docuknow_chatbot' );
 		echo '<section class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Basic chatbot (no AI)', 'docuknow' ) . '</h2><p class="description">' . esc_html__( 'Answers visitor questions from your published content. No AI, no API key. Add it to a page with this shortcode:', 'docuknow' ) . ' <code>[docuknow_chatbot]</code></p>';
 		echo Ui::switch_row( 'on', $s['on'], __( 'Turn the chatbot on', 'docuknow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in switch_row().
-		echo self::save_button() . '</section>';
+		echo self::save_button() . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in save_button().
 		self::sources_card( $s['sources'] );
 		echo '<section class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Quick questions', 'docuknow' ) . '</h2><p class="description">' . esc_html__( 'Shown as buttons above the question box. One per line, up to 8.', 'docuknow' ) . '</p>';
-		echo '<label class="screen-reader-text" for="dkcb-questions">' . esc_html__( 'Quick questions', 'docuknow' ) . '</label><textarea id="dkcb-questions" name="questions" rows="6" style="width:100%">' . esc_textarea( implode( "\n", $s['questions'] ) ) . '</textarea>' . self::save_button() . '</section>';
+		echo '<label class="screen-reader-text" for="dkcb-questions">' . esc_html__( 'Quick questions', 'docuknow' ) . '</label><textarea id="dkcb-questions" name="questions" rows="6" style="width:100%">' . esc_textarea( implode( "\n", $s['questions'] ) ) . '</textarea>' . self::save_button() . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- save_button() escapes its own output.
 		echo '</form>';
-		do_action( self::HOOK );
+		do_action( 'docuknow_chatbot_settings' );
 		echo '</div></div>';
 		Ui::close();
 	}

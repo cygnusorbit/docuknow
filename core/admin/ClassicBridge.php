@@ -19,13 +19,13 @@ final class ClassicBridge {
 	 * @var array<string,string>
 	 */
 	private const SCREENS = array(
-		'dk_doc'     => 'docuknow-docs',
-		'dk_term'    => 'docuknow-glossary',
-		'dk_faq'     => 'docuknow-faqs',
-		'dk_release' => 'docuknow-changelog',
-		'dk_plan'    => 'docuknow-pricing',
-		'dk_doc_cat' => 'docuknow-categories',
-		'dk_kb'      => 'docuknow-kbs',
+		'docuknow_doc'     => 'docuknow-docs',
+		'docuknow_term'    => 'docuknow-glossary',
+		'docuknow_faq'     => 'docuknow-faqs',
+		'docuknow_release' => 'docuknow-changelog',
+		'docuknow_plan'    => 'docuknow-pricing',
+		'docuknow_doc_cat' => 'docuknow-categories',
+		'docuknow_kb'      => 'docuknow-kbs',
 	);
 
 	/**
@@ -45,7 +45,7 @@ final class ClassicBridge {
 		if ( ! $screen ) {
 			return;
 		}
-		$faq_form = 'post' === (string) $screen->base && 'dk_faq' === (string) $screen->post_type; // @dk-bridge-faq
+		$faq_form = 'post' === (string) $screen->base && 'docuknow_faq' === (string) $screen->post_type; // @dk-bridge-faq
 		if ( ! $faq_form && ! in_array( (string) $screen->base, array( 'edit', 'edit-tags' ), true ) ) {
 			return;
 		}

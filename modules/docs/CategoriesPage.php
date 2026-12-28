@@ -19,7 +19,7 @@ final class CategoriesPage {
 
 	public const SLUG    = 'docuknow-categories';
 	public const KB_SLUG = 'docuknow-kbs';
-	public const META_KB = 'dk_kb';
+	public const META_KB = 'docuknow_kb';
 
 	/**
 	 * Which list the current request works on: 'kb' or 'cat'.
@@ -89,7 +89,7 @@ final class CategoriesPage {
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'docuknow_cats' ),
 				'mode'      => $kb ? 'kb' : 'cat',
-				'presetKb'  => isset( $_GET['dk_kb'] ) ? absint( wp_unslash( $_GET['dk_kb'] ) ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects a field.
+				'presetKb'  => isset( $_GET['docuknow_kb'] ) ? absint( wp_unslash( $_GET['docuknow_kb'] ) ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects a field.
 				'confirm'   => $kb ? __( 'Delete the selected knowledge bases? Their categories and documentations stay.', 'docuknow' ) : __( 'Delete the selected categories? Documentations in them stay, but lose the category.', 'docuknow' ),
 				'error'     => __( 'Could not save the change.', 'docuknow' ),
 				'addTitle'  => $kb ? __( 'Add New Knowledge Base', 'docuknow' ) : __( 'Add New Category', 'docuknow' ),
@@ -238,7 +238,7 @@ final class CategoriesPage {
 				echo '<td>' . ( $kb_obj instanceof \WP_Term ? '<span class="dkx-tag dkx-tag--muted">' . esc_html( $kb_obj->name ) . '</span>' : '&mdash;' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inline.
 			}
 			echo '<td class="dkc-num">' . esc_html( (string) $t->count ) . '</td>';
-			$plus = $kb ? '<a class="dkc-icon" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&product=' . $product . '&dk_kb=' . $tid ) ) . '" title="' . esc_attr__( 'Add category to this knowledge base', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Add category to this knowledge base', 'docuknow' ) . '">' . Icons::get( 'plus' ) . '</a>' : '<button type="button" class="dkc-icon" data-dkc-sub title="' . esc_attr__( 'Add sub category', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Add sub category', 'docuknow' ) . '">' . Icons::get( 'plus' ) . '</button>';
+			$plus = $kb ? '<a class="dkc-icon" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&product=' . $product . '&docuknow_kb=' . $tid ) ) . '" title="' . esc_attr__( 'Add category to this knowledge base', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Add category to this knowledge base', 'docuknow' ) . '">' . Icons::get( 'plus' ) . '</a>' : '<button type="button" class="dkc-icon" data-dkc-sub title="' . esc_attr__( 'Add sub category', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Add sub category', 'docuknow' ) . '">' . Icons::get( 'plus' ) . '</button>';
 			echo '<td class="dkt-act"><span class="dkc-actions">' . $plus . '<button type="button" class="dkc-icon" data-dkc-edit title="' . esc_attr__( 'Edit', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Edit', 'docuknow' ) . '">' . Icons::get( 'edit' ) . '</button><button type="button" class="dkc-icon dkc-icon--danger" data-dkc-del title="' . esc_attr__( 'Delete', 'docuknow' ) . '" aria-label="' . esc_attr__( 'Delete', 'docuknow' ) . '">' . Icons::get( 'trash' ) . '</button></span></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inline; Icons builds its own markup.
 		}
 		echo '</tbody></table></div></div>';
@@ -304,7 +304,7 @@ final class CategoriesPage {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
 		$term_id = (int) $result['term_id'];
-		update_term_meta( $term_id, 'dk_order', $order );
+		update_term_meta( $term_id, 'docuknow_order', $order );
 		$prod = Product::posted();
 		if ( $prod ) {
 			update_term_meta( $term_id, Product::META, $prod );
@@ -364,7 +364,7 @@ final class CategoriesPage {
 		$ids = isset( $_POST['ids'] ) ? array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_POST['ids'] ) ) ) ) : array();
 		$pos = 0;
 		foreach ( array_slice( array_filter( $ids ), 0, 300 ) as $id ) {
-			update_term_meta( $id, 'dk_order', $pos );
+			update_term_meta( $id, 'docuknow_order', $pos );
 			$pos += 10;
 		}
 		wp_send_json_success();

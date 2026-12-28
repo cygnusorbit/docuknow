@@ -56,7 +56,7 @@ final class Bot {
 			return new \WP_Error( 'docuknow_chat_q', __( 'Ask a short question.', 'docuknow' ), array( 'status' => 400 ) );
 		}
 		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'dk_chat_rl_' . md5( wp_salt() . $ip );
+		$key = 'docuknow_chat_rl_' . md5( wp_salt() . $ip );
 		$n   = (int) get_transient( $key );
 		if ( $n >= 30 ) {
 			return new \WP_Error( 'docuknow_chat_rate', __( 'Too many questions. Please wait a few minutes.', 'docuknow' ), array( 'status' => 429 ) );

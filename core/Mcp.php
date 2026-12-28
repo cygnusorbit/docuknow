@@ -1,7 +1,7 @@
 <?php
 /**
  * MCP server (Model Context Protocol over HTTP, JSON-RPC 2.0) so AI apps can read the docs.
- * Off by default. Read-only unless "write access" is switched on. Tokens are stored as hashes.
+ * Off by default. Read-only; other plugins can add tools with filters. Tokens are stored as hashes.
  *
  * @package DocuKnow
  */
@@ -28,14 +28,13 @@ final class Mcp {
 	/**
 	 * Saved state.
 	 *
-	 * @return array{on:int,write:int,clients:array<string,array<string,mixed>>}
+	 * @return array{on:int,clients:array<string,array<string,mixed>>}
 	 */
 	public static function state(): array {
 		$s = get_option( self::OPTION, array() );
 		$s = is_array( $s ) ? $s : array();
 		return array(
 			'on'      => empty( $s['on'] ) ? 0 : 1,
-			'write'   => empty( $s['write'] ) ? 0 : 1,
 			'clients' => isset( $s['clients'] ) && is_array( $s['clients'] ) ? $s['clients'] : array(),
 		);
 	}
@@ -192,7 +191,7 @@ final class Mcp {
 		$batch = isset( $rpc[0] );
 		$out   = array();
 		foreach ( $batch ? $rpc : array( $rpc ) as $msg ) {
-			$one = is_array( $msg ) ? self::dispatch( $msg, (bool) $st['write'] ) : self::error( null, -32600, 'Invalid request' );
+			$one = is_array( $msg ) ? self::dispatch( $msg ) : self::error( null, -32600, 'Invalid request' );
 			if ( null !== $one ) {
 				$out[] = $one;
 			}
@@ -218,9 +217,8 @@ final class Mcp {
 	 * Run one JSON-RPC message. Returns null for notifications.
 	 *
 	 * @param array $m     Message.
-	 * @param bool  $write Whether write tools are allowed.
 	 */
-	public static function dispatch( array $m, bool $write ): ?array {
+	public static function dispatch( array $m ): ?array {
 		$method = isset( $m['method'] ) ? (string) $m['method'] : '';
 		$has_id = array_key_exists( 'id', $m );
 		$id     = $has_id ? $m['id'] : null;
@@ -243,12 +241,12 @@ final class Mcp {
 				$res = new \stdClass();
 				break;
 			case 'tools/list':
-				$res = array( 'tools' => self::tools( $write ) );
+				$res = array( 'tools' => self::tools() );
 				break;
 			case 'tools/call':
 				$name = isset( $params['name'] ) ? (string) $params['name'] : '';
 				$args = isset( $params['arguments'] ) && is_array( $params['arguments'] ) ? $params['arguments'] : array();
-				$res  = self::call( $name, $args, $write );
+				$res  = self::call( $name, $args );
 				break;
 			default:
 				return self::error( $id, -32601, 'Method not found' );
@@ -257,11 +255,9 @@ final class Mcp {
 	}
 
 	/**
-	 * Tool descriptions.
-	 *
-	 * @param bool $write Include write tools.
+	 * Tool descriptions. Other plugins can add tools with the docuknow_mcp_tools filter.
 	 */
-	public static function tools( bool $write ): array {
+	public static function tools(): array {
 		$obj = static function ( array $props = array(), array $req = array() ): array {
 			return array( 'type' => 'object', 'properties' => $props ? $props : new \stdClass(), 'required' => $req );
 		};
@@ -275,11 +271,7 @@ final class Mcp {
 			array( 'name' => 'list_knowledge_bases', 'description' => 'List knowledge bases.', 'inputSchema' => $obj() ),
 			array( 'name' => 'get_site_info', 'description' => 'Site name, docs address and the public doc count.', 'inputSchema' => $obj() ),
 		);
-		if ( $write ) {
-			$t[] = array( 'name' => 'create_doc', 'description' => 'Create a draft doc (never published by this tool).', 'inputSchema' => $obj( array( 'title' => $str, 'content' => $str, 'category' => $str ), array( 'title' ) ) );
-			$t[] = array( 'name' => 'update_doc', 'description' => 'Change the title or content of an existing doc. Keeps its status.', 'inputSchema' => $obj( array( 'id' => $int, 'title' => $str, 'content' => $str ), array( 'id' ) ) );
-		}
-		return $t;
+		return (array) apply_filters( 'docuknow_mcp_tools', $t );
 	}
 
 	/**
@@ -288,7 +280,7 @@ final class Mcp {
 	 * @param mixed $data  Data (array is JSON encoded, string used as is).
 	 * @param bool  $error Whether this is an error.
 	 */
-	private static function result( $data, bool $error = false ): array {
+	public static function result( $data, bool $error = false ): array {
 		$text = is_string( $data ) ? $data : (string) wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 		return array( 'content' => array( array( 'type' => 'text', 'text' => $text ) ), 'isError' => $error );
 	}
@@ -298,9 +290,8 @@ final class Mcp {
 	 *
 	 * @param string $name  Tool.
 	 * @param array  $a     Arguments.
-	 * @param bool   $write Write allowed.
 	 */
-	public static function call( string $name, array $a, bool $write ): array {
+	public static function call( string $name, array $a ): array {
 		switch ( $name ) {
 			case 'search_docs':
 				$q = isset( $a['query'] ) ? sanitize_text_field( (string) $a['query'] ) : '';
@@ -332,11 +323,16 @@ final class Mcp {
 			case 'get_site_info':
 				$n = wp_count_posts( Components::POST_TYPE );
 				return self::result( array( 'name' => get_bloginfo( 'name' ), 'docs_url' => (string) get_post_type_archive_link( Components::POST_TYPE ), 'public_docs' => isset( $n->publish ) ? (int) $n->publish : 0, 'write_access' => $write ) );
-			case 'create_doc':
-			case 'update_doc':
-				return $write ? self::write_tool( $name, $a ) : self::result( 'Write access is off for this site.', true );
 		}
-		return self::result( 'Unknown tool.', true );
+		/**
+		 * Lets another plugin answer a tool call it added. Return the array from Mcp::result(), or null.
+		 *
+		 * @param array|null $res  Result.
+		 * @param string     $name Tool name.
+		 * @param array      $a    Arguments.
+		 */
+		$res = apply_filters( 'docuknow_mcp_call', null, $name, $a );
+		return is_array( $res ) ? $res : self::result( 'Unknown tool.', true );
 	}
 
 	/**
@@ -383,8 +379,8 @@ final class Mcp {
 					'ignore_sticky_posts' => true,
 					'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- hides internal docs; capped result size.
 						'relation' => 'OR',
-						array( 'key' => 'dk_internal', 'compare' => 'NOT EXISTS' ),
-						array( 'key' => 'dk_internal', 'value' => '1', 'compare' => '!=' ),
+						array( 'key' => 'docuknow_internal', 'compare' => 'NOT EXISTS' ),
+						array( 'key' => 'docuknow_internal', 'value' => '1', 'compare' => '!=' ),
 					),
 				),
 				$args
@@ -414,41 +410,5 @@ final class Mcp {
 			}
 		}
 		return $out;
-	}
-
-	/**
-	 * Create or update a doc. New docs are always drafts.
-	 *
-	 * @param string $name Tool.
-	 * @param array  $a    Arguments.
-	 */
-	private static function write_tool( string $name, array $a ): array {
-		if ( 'create_doc' === $name ) {
-			$title = isset( $a['title'] ) ? sanitize_text_field( (string) $a['title'] ) : '';
-			if ( '' === $title ) {
-				return self::result( 'title is required', true );
-			}
-			$id = wp_insert_post( array( 'post_type' => Components::POST_TYPE, 'post_status' => 'draft', 'post_title' => $title, 'post_content' => isset( $a['content'] ) ? wp_kses_post( (string) $a['content'] ) : '' ), true );
-			if ( is_wp_error( $id ) ) {
-				return self::result( $id->get_error_message(), true );
-			}
-			if ( ! empty( $a['category'] ) ) {
-				wp_set_object_terms( (int) $id, sanitize_title( (string) $a['category'] ), Components::TAX_CAT );
-			}
-			return self::result( array( 'id' => (int) $id, 'status' => 'draft' ) );
-		}
-		$post = get_post( (int) ( $a['id'] ?? 0 ) );
-		if ( ! $post || Components::POST_TYPE !== $post->post_type ) {
-			return self::result( 'Doc not found.', true );
-		}
-		$upd = array( 'ID' => $post->ID );
-		if ( isset( $a['title'] ) ) {
-			$upd['post_title'] = sanitize_text_field( (string) $a['title'] );
-		}
-		if ( isset( $a['content'] ) ) {
-			$upd['post_content'] = wp_kses_post( (string) $a['content'] );
-		}
-		$r = wp_update_post( $upd, true );
-		return is_wp_error( $r ) ? self::result( $r->get_error_message(), true ) : self::result( array( 'id' => $post->ID, 'status' => $post->post_status ) );
 	}
 }

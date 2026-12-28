@@ -82,7 +82,7 @@ final class Ui {
 	 */
 	public static function enqueue( $hook ): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		$ours   = $screen && ( 0 === strpos( (string) $screen->post_type, 'dk_' ) || 0 === strpos( (string) $screen->taxonomy, 'dk_' ) );
+		$ours   = $screen && ( 0 === strpos( (string) $screen->post_type, 'docuknow_' ) || 0 === strpos( (string) $screen->taxonomy, 'docuknow_' ) );
 		if ( $ours || false !== strpos( (string) $hook, 'docuknow' ) ) {
 			wp_enqueue_style( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/css/admin-toast.css', array(), Assets::ver( 'assets/css/admin-toast.css' ) );
 			wp_enqueue_script( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/js/admin-toast.js', array(), Assets::ver( 'assets/js/admin-toast.js' ), true );
@@ -169,7 +169,7 @@ final class Ui {
 				$vars .= '--dk-color-primary-hover:' . $design['colors']['color-primary'] . ';--dk-color-primary-hover:color-mix(in srgb,' . $design['colors']['color-primary'] . ' 88%,#000);';
 			}
 		}
-		return '' === $vars ? '' : 'body[class*="post-type-dk_"],body[class*="taxonomy-dk_"],.dk-toasts{' . $vars . '}';
+		return '' === $vars ? '' : 'body[class*="post-type-docuknow_"],body[class*="taxonomy-docuknow_"],.dk-toasts{' . $vars . '}';
 	}
 
 	/**
@@ -264,7 +264,7 @@ final class Ui {
 	 * Stat card: icon box, number, label.
 	 */
 	public static function stat( string $label, int $value, string $icon ): string {
-		return '<div class="dkx-card dkx-stat"><div class="dkx-stat__text"><strong class="dkx-stat__n">' . esc_html( number_format_i18n( $value ) ) . '</strong><span class="dkx-stat__l">' . esc_html( $label ) . '</span></div><span class="dkx-stat__icon">' . Icons::get( $icon ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return '<div class="dkx-card dkx-stat"><div class="dkx-stat__text"><strong class="dkx-stat__n">' . esc_html( number_format_i18n( $value ) ) . '</strong><span class="dkx-stat__l">' . esc_html( $label ) . '</span></div><span class="dkx-stat__icon">' . Icons::get( $icon ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- label and number escaped inline; Icons::get() returns fixed markup.
 	}
 
 	/**

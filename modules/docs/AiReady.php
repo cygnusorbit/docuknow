@@ -36,7 +36,7 @@ final class AiReady {
 		if ( ! $post || Components::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password ) {
 			return false;
 		}
-		if ( 1 === (int) get_post_meta( $post->ID, 'dk_internal', true ) ) {
+		if ( 1 === (int) get_post_meta( $post->ID, 'docuknow_internal', true ) ) {
 			return false;
 		}
 		return (bool) apply_filters( 'docuknow_doc_markdown_allowed', true, $post );
@@ -50,7 +50,7 @@ final class AiReady {
 	public static function md_url( \WP_Post $post ): string {
 		$link = (string) get_permalink( $post );
 		if ( '' === $link || false !== strpos( $link, '?' ) ) {
-			return add_query_arg( 'dk_md', '1', $link );
+			return add_query_arg( 'docuknow_md', '1', $link );
 		}
 		return untrailingslashit( $link ) . '.md';
 	}
@@ -118,7 +118,7 @@ final class AiReady {
 			$id    = ( did_action( 'wp' ) && is_singular( Components::POST_TYPE ) ) ? (int) get_queried_object_id() : 0;
 			$found = $id > 0 ? array( $id ) : get_posts( array( 'post_type' => Components::POST_TYPE, 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
 			$id    = $found ? (int) $found[0] : 0;
-		} elseif ( did_action( 'wp' ) && isset( $_GET['dk_md'] ) && is_singular( Components::POST_TYPE ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+		} elseif ( did_action( 'wp' ) && isset( $_GET['docuknow_md'] ) && is_singular( Components::POST_TYPE ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
 			$id = (int) get_queried_object_id();
 		}
 		if ( $id < 1 ) {

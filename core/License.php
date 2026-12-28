@@ -1,7 +1,6 @@
 <?php
 /**
- * Licensing gate. The Pro plugin turns it on through the 'docuknow_is_pro' filter.
- * Freemius loads only when its SDK folder exists and core/freemius-config.php holds real ids.
+ * Licensing gate. The Pro plugin turns it on through the 'docuknow_is_pro' filter. Core makes no license checks of its own.
  *
  * @package DocuKnow
  */
@@ -16,26 +15,6 @@ final class License {
 	 * Features that need Pro. None: everything in the free plugin works fully; Pro adds its own.
 	 */
 	public const PRO_FEATURES = array();
-
-	/**
-	 * Load Freemius if it is installed and configured. Does nothing otherwise.
-	 */
-	public static function init(): void {
-		$sdk    = DOCUKNOW_DIR . 'vendor/freemius/start.php';
-		$config = DOCUKNOW_DIR . 'core/freemius-config.php';
-		if ( ! is_readable( $sdk ) || ! is_readable( $config ) ) {
-			return;
-		}
-		$settings = include $config;
-		if ( ! is_array( $settings ) || empty( $settings['id'] ) || empty( $settings['public_key'] ) ) {
-			return;
-		}
-		require_once $sdk;
-		if ( function_exists( 'fs_dynamic_init' ) ) {
-			$fs = fs_dynamic_init( $settings );
-			do_action( 'docuknow_freemius_loaded', $fs );
-		}
-	}
 
 	/**
 	 * Whether Pro is active (license valid).

@@ -1,6 +1,6 @@
 <?php
 /**
- * Glossary: terms (post type dk_term) get a tooltip on their first mention in a doc.
+ * Glossary: terms (post type docuknow_term) get a tooltip on their first mention in a doc.
  *
  * @package DocuKnow
  */
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Glossary {
 
-	public const POST_TYPE = 'dk_term';
+	public const POST_TYPE = 'docuknow_term';
 	private const MAX_TERMS = 200;
 
 	/**

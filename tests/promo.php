@@ -35,6 +35,7 @@ namespace {
 
 	require DOCUKNOW_DIR . 'core/Icons.php';
 	require DOCUKNOW_DIR . 'core/License.php';
+	add_filter( 'docuknow_promo_config', function ( $c ) { $c['enabled'] = true; return $c; } ); // The shipped default is off; the tests need it on.
 	require DOCUKNOW_DIR . 'core/admin/Promo.php';
 
 	$pass = 0; $fail = 0;
@@ -44,14 +45,14 @@ namespace {
 		ob_start(); \DocuKnow\Core\Admin\Promo::list_bar(); return ob_get_clean();
 	}
 
-	ok( false !== strpos( out( 'edit', 'dk_doc' ), 'dkp-list' ), 'free: bar on the docs list' );
-	ok( false !== strpos( out( 'edit-tags', 'dk_doc' ), 'dkp-list' ), 'free: bar on a DocuKnow taxonomy list' );
+	ok( false !== strpos( out( 'edit', 'docuknow_doc' ), 'dkp-list' ), 'free: bar on the docs list' );
+	ok( false !== strpos( out( 'edit-tags', 'docuknow_doc' ), 'dkp-list' ), 'free: bar on a DocuKnow taxonomy list' );
 	ok( '' === out( 'edit', 'post' ), 'no bar on the Posts list' );
-	ok( '' === out( 'post', 'dk_doc' ), 'no bar in the editor' );
+	ok( '' === out( 'post', 'docuknow_doc' ), 'no bar in the editor' );
 	$GLOBALS['meta']['docuknow_promo_closed_header_text'] = time();
-	ok( '' === out( 'edit', 'dk_doc' ), 'closed bar stays closed' );
+	ok( '' === out( 'edit', 'docuknow_doc' ), 'closed bar stays closed' );
 	$GLOBALS['meta']['docuknow_promo_closed_header_text'] = time() - 15 * DAY_IN_SECONDS;
-	ok( '' !== out( 'edit', 'dk_doc' ), 'closed bar returns after 14 days' );
+	ok( '' !== out( 'edit', 'docuknow_doc' ), 'closed bar returns after 14 days' );
 	$GLOBALS['meta'] = array();
 
 	$pro = dirname( __DIR__, 2 ) . '/docuknow-pro/includes/';
@@ -59,9 +60,9 @@ namespace {
 		require $pro . 'License.php';
 		require $pro . 'Pro.php';
 		add_filter( 'docuknow_is_pro', array( 'DocuKnowPro\\Pro', 'is_pro' ) );
-		ok( '' !== out( 'edit', 'dk_doc' ), 'Pro installed, no license: bar shows' );
+		ok( '' !== out( 'edit', 'docuknow_doc' ), 'Pro installed, no license: bar shows' );
 		\DocuKnowPro\Keylion::$valid = true;
-		ok( '' === out( 'edit', 'dk_doc' ), 'Pro licensed: no bar' );
+		ok( '' === out( 'edit', 'docuknow_doc' ), 'Pro licensed: no bar' );
 	} else {
 		echo "skipped: license cases (no docuknow-pro folder)\n";
 	}

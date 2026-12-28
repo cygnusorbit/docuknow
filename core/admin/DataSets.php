@@ -206,13 +206,13 @@ final class DataSets {
 					'title'      => (string) $post->post_title,
 					'product'    => self::term_names( $post->ID, PlanProducts::TAX ),
 					'excerpt'    => (string) $post->post_excerpt,
-					'currency'   => $meta( 'dk_currency' ),
-					'monthly'    => $meta( 'dk_price_monthly' ),
-					'yearly'     => $meta( 'dk_price_yearly' ),
-					'features'   => $meta( 'dk_features' ),
-					'cta_label'  => $meta( 'dk_cta_label' ),
-					'cta_url'    => $meta( 'dk_cta_url' ),
-					'featured'   => $meta( 'dk_featured' ) ? '1' : '0',
+					'currency'   => $meta( 'docuknow_currency' ),
+					'monthly'    => $meta( 'docuknow_price_monthly' ),
+					'yearly'     => $meta( 'docuknow_price_yearly' ),
+					'features'   => $meta( 'docuknow_features' ),
+					'cta_label'  => $meta( 'docuknow_cta_label' ),
+					'cta_url'    => $meta( 'docuknow_cta_url' ),
+					'featured'   => $meta( 'docuknow_featured' ) ? '1' : '0',
 					'status'     => $status,
 					'menu_order' => (string) (int) $post->menu_order,
 				);
@@ -281,13 +281,13 @@ final class DataSets {
 			update_post_meta( $id, Changelog::CHANGES, wp_slash( sanitize_textarea_field( (string) ( $row['changes'] ?? '' ) ) ) );
 		} elseif ( 'pricing' === $key ) {
 			wp_set_object_terms( $id, array( apply_filters( 'docuknow_import_product', \DocuKnow\Modules\Docs\Product::current(), $product ) ), PlanProducts::TAX );
-			update_post_meta( $id, 'dk_currency', Plans::clean_currency( sanitize_text_field( (string) ( $row['currency'] ?? '' ) ) ) );
-			update_post_meta( $id, 'dk_price_monthly', Plans::clean_price( sanitize_text_field( (string) ( $row['monthly'] ?? '' ) ) ) );
-			update_post_meta( $id, 'dk_price_yearly', Plans::clean_price( sanitize_text_field( (string) ( $row['yearly'] ?? '' ) ) ) );
-			update_post_meta( $id, 'dk_features', wp_slash( sanitize_textarea_field( (string) ( $row['features'] ?? '' ) ) ) );
-			update_post_meta( $id, 'dk_cta_label', sanitize_text_field( (string) ( $row['cta_label'] ?? '' ) ) );
-			update_post_meta( $id, 'dk_cta_url', esc_url_raw( (string) ( $row['cta_url'] ?? '' ) ) );
-			update_post_meta( $id, 'dk_featured', ! empty( $row['featured'] ) && '0' !== $row['featured'] ? 1 : 0 );
+			update_post_meta( $id, 'docuknow_currency', Plans::clean_currency( sanitize_text_field( (string) ( $row['currency'] ?? '' ) ) ) );
+			update_post_meta( $id, 'docuknow_price_monthly', Plans::clean_price( sanitize_text_field( (string) ( $row['monthly'] ?? '' ) ) ) );
+			update_post_meta( $id, 'docuknow_price_yearly', Plans::clean_price( sanitize_text_field( (string) ( $row['yearly'] ?? '' ) ) ) );
+			update_post_meta( $id, 'docuknow_features', wp_slash( sanitize_textarea_field( (string) ( $row['features'] ?? '' ) ) ) );
+			update_post_meta( $id, 'docuknow_cta_label', sanitize_text_field( (string) ( $row['cta_label'] ?? '' ) ) );
+			update_post_meta( $id, 'docuknow_cta_url', esc_url_raw( (string) ( $row['cta_url'] ?? '' ) ) );
+			update_post_meta( $id, 'docuknow_featured', ! empty( $row['featured'] ) && '0' !== $row['featured'] ? 1 : 0 );
 		}
 		return true;
 	}

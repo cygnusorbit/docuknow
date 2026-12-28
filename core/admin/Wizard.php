@@ -57,7 +57,7 @@ final class Wizard {
 	 * @param array<string,string> $extra More query values.
 	 */
 	public static function back( int $step, string $msg, array $extra = array() ): void {
-		wp_safe_redirect( add_query_arg( array_merge( array( 'page' => self::SLUG, 'step' => $step, 'dk_msg' => $msg ), $extra ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array_merge( array( 'page' => self::SLUG, 'step' => $step, 'docuknow_msg' => $msg ), $extra ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -99,7 +99,7 @@ final class Wizard {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow' ) );
 		}
 		$step  = isset( $_GET['step'] ) ? max( 1, min( 5, absint( wp_unslash( $_GET['step'] ) ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
-		$msg   = isset( $_GET['dk_msg'] ) ? sanitize_key( wp_unslash( $_GET['dk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$msg   = isset( $_GET['docuknow_msg'] ) ? sanitize_key( wp_unslash( $_GET['docuknow_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$steps = array(
 			1 => __( 'Getting Started', 'docuknow' ),
 			2 => __( 'Setup Pages', 'docuknow' ),
@@ -127,8 +127,8 @@ final class Wizard {
 		echo '</section><section class="dkx-step" data-dkx-step="5"><h2>' . esc_html__( 'You are all set', 'docuknow' ) . '</h2>';
 		WizardPages::links();
 		echo '<div class="dkx-actions">';
-		echo Ui::button( __( 'Open Dashboard', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::SLUG ), true, 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::button( __( 'Open Settings', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::THEME ), false, 'cog' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::button( __( 'Open Dashboard', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::SLUG ), true, 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::button().
+		echo Ui::button( __( 'Open Settings', 'docuknow' ), admin_url( 'admin.php?page=' . Menu::THEME ), false, 'cog' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::button().
 		echo '</div></section>';
 
 		echo '<div class="dkx-wizard__nav"><button type="button" class="dk-btn dk-btn--outline" data-dkx-prev>' . esc_html__( 'Back', 'docuknow' ) . '</button><button type="button" class="dk-btn dk-btn--primary" data-dkx-next>' . esc_html__( 'Proceed to Next Step', 'docuknow' ) . '</button></div>';
