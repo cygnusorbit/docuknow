@@ -1,6 +1,6 @@
 <?php
 /**
- * Series: a named look (Mint, Hero, Mono, Ocean, Slate...) that bundles, for every module, its own
+ * Series: a named look (Grape, Hero, Mono, Ocean, Slate...) that bundles, for every module, its own
  * layout template, category icon and colours. A series is a pack whose manifest has a "series" block:
  *
  *   "series": { "order": 1, "icon": "folder",
@@ -68,7 +68,7 @@ final class Series {
 	public static function shortcode_open( $out, $tag, $attr ) {
 		$module = self::SHORTCODES[ (string) $tag ] ?? '';
 		$id     = is_array( $attr ) && isset( $attr['series'] ) ? sanitize_key( (string) $attr['series'] ) : '';
-		$id     = 'mint' === $id ? self::BASE : $id;
+		$id     = in_array( $id, array( 'grape', 'mint' ), true ) ? self::BASE : $id; // 'mint' is the old name of Grape.
 		$series = '' === $id ? null : self::get( $id );
 		if ( false !== $out ) {
 			return $out; // Another plugin answered: WordPress skips do_shortcode_tag, so open no scope.
@@ -192,7 +192,7 @@ final class Series {
 	}
 
 	/**
-	 * Series id used by a module. Falls back to the site default pack, then to Mint.
+	 * Series id used by a module. Falls back to the site default pack, then to Grape.
 	 *
 	 * @param string $module Module id.
 	 */

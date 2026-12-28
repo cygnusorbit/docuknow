@@ -1,7 +1,7 @@
 = DocuKnow changelog: older versions =
 
 = 1.0.5 =
-* New: Series. Every module (docs, knowledge base, changelog, pricing) gets its own layout, category icon and colour from the series you pick on the Templates screen. Mint is free.
+* New: Series. Every module (docs, knowledge base, changelog, pricing) gets its own layout, category icon and colour from the series you pick on the Templates screen. Grape is free.
 * New: one brand colour per series; hover, soft tints and readable text shades are made from it.
 * New: slide-toggle options per series: Show Recently updated, Show releases as cards, Outlined plans.
 * New: Demo content (Import / Export): a complete Orbit CRM sample with 18 docs, releases, plans, FAQ and glossary, plus a demo page for every series. Load, update or remove it in one click.

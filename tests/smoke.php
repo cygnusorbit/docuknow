@@ -225,7 +225,7 @@ foreach ( array( DOCUKNOW_DIR . 'pro/templates/pro', dirname( DOCUKNOW_DIR ) . '
 	}
 }
 check( 'mono is a Pro series now, not in the free plugin', ! is_dir( DOCUKNOW_DIR . 'templates/free/mono' ) );
-check( 'default pack is the Mint series', 'Mint' === $loaded['pack']['name'] && 'classic' === $loaded['pack']['series']['layouts']['docs'] && 'with-recent' === $loaded['pack']['series']['variants']['docs']['recent'] );
+check( 'default pack is the Grape series', 'Grape' === $loaded['pack']['name'] && 'classic' === $loaded['pack']['series']['layouts']['docs'] && 'with-recent' === $loaded['pack']['series']['variants']['docs']['recent'] );
 if ( '' !== $pro_packs ) {
 	$loaded = Packs::load_dir( $pro_packs . '/mono' );
 	check( 'mono pack loads', $loaded['ok'], implode( '; ', $loaded['errors'] ) );
@@ -507,12 +507,12 @@ $pal = Color::palette( '#fde047' );
 check( 'colour: light brand gets dark text on buttons', '#111827' === $pal['color-primary-foreground'] );
 check( 'colour: link text stays readable on white', Color::contrast( $pal['color-link'], '#ffffff' ) >= 4.5 );
 check( 'colour: palette has soft tints', isset( $pal['color-accent'], $pal['color-badge-primary-bg'], $pal['color-muted'] ) );
-check( 'series: mint is the default for every module', 'default' === Series::for_module( 'docs' ) && 'default' === Series::for_module( 'pricing' ) );
-check( 'series: mint docs use the classic layout', 'classic' === Series::template_id( 'docs' ) );
+check( 'series: grape is the default for every module', 'default' === Series::for_module( 'docs' ) && 'default' === Series::for_module( 'pricing' ) );
+check( 'series: grape docs use the classic layout', 'classic' === Series::template_id( 'docs' ) );
 check( 'series: docs offer the recent switch, changelog the cards switch', isset( Series::flags( 'docs', 'default' )['recent'] ) && isset( Series::flags( 'changelog', 'default' )['cards'] ) && ! isset( Series::flags( 'changelog', 'default' )['recent'] ) );
-check( 'series: recent is off for mint by default', false === Series::flag( 'docs', 'recent' ) );
+check( 'series: recent is off for grape by default', false === Series::flag( 'docs', 'recent' ) );
 $GLOBALS['docuknow_options'][ Series::OPTIONS ] = array( 'docs' => array( 'default' => array( 'recent' => true ) ), 'changelog' => array( 'default' => array( 'cards' => true ) ) );
-check( 'series: recent switch swaps in the mint variant', 'with-recent' === Series::template_id( 'docs' ) );
+check( 'series: recent switch swaps in the grape variant', 'with-recent' === Series::template_id( 'docs' ) );
 check( 'series: cards switch swaps in release cards', 'cards' === Series::template_id( 'changelog' ) );
 check( 'series: switches are kept per series', true === Series::with_preview( 'docs', 'ocean', static function () { return 'with-recent' !== Series::template_id( 'docs' ); } ) );
 $GLOBALS['docuknow_options'] = array();
@@ -539,14 +539,14 @@ if ( '' !== $pro_packs ) {
 
 /* ---- Series shortcode attribute (P225) ---- */
 Series::reset();
-Series::shortcode_open( false, 'docuknow_docs', array( 'series' => 'mint', 'recent' => 'yes' ) );
-check( 'shortcode series: mint alias and recent flag apply inside the shortcode', 'default' === Series::for_module( 'docs' ) && 'with-recent' === Series::template_id( 'docs' ) );
+Series::shortcode_open( false, 'docuknow_docs', array( 'series' => 'grape', 'recent' => 'yes' ) );
+check( 'shortcode series: grape alias and recent flag apply inside the shortcode', 'default' === Series::for_module( 'docs' ) && 'with-recent' === Series::template_id( 'docs' ) );
 $wrapped = Series::shortcode_close( '<div>x</div>', 'docuknow_docs', array() );
 check( 'shortcode series: output is scoped with its own colours', 0 === strpos( $wrapped, '<div class="dk-series-scope" id="dk-ss-' ) && false !== strpos( $wrapped, ' .dk{--dk-' ) );
 check( 'shortcode series: the site series comes back after the shortcode', 'classic' === Series::template_id( 'docs' ) );
-Series::shortcode_open( false, 'gallery', array( 'series' => 'mint' ) );
+Series::shortcode_open( false, 'gallery', array( 'series' => 'grape' ) );
 check( 'shortcode series: other shortcodes are left alone', '<p>g</p>' === Series::shortcode_close( '<p>g</p>', 'gallery', array() ) );
-check( 'shortcode series: a short-circuited shortcode opens nothing', 'done' === Series::shortcode_open( 'done', 'docuknow_docs', array( 'series' => 'mint' ) ) && 'classic' === Series::template_id( 'docs' ) );
+check( 'shortcode series: a short-circuited shortcode opens nothing', 'done' === Series::shortcode_open( 'done', 'docuknow_docs', array( 'series' => 'grape' ) ) && 'classic' === Series::template_id( 'docs' ) );
 
 /* ---- Demo content data (P225) ---- */
 $demo = json_decode( file_get_contents( DOCUKNOW_DIR . 'templates/demo/orbit-crm.json' ), true );

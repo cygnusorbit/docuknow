@@ -1,6 +1,6 @@
 <?php
 /**
- * Templates screen. One tab per module; each tab shows every Series (Mint free; Hero, Mono, Ocean,
+ * Templates screen. One tab per module; each tab shows every Series (Grape free; Hero, Mono, Ocean,
  * Slate with Pro) as a live scaled preview in that series' own colours. Below the cards: the slide
  * toggles of the series in use, and the brand colour of every series (shared by all modules).
  *

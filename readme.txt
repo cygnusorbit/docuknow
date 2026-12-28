@@ -4,7 +4,7 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.21
+Stable tag: 1.0.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 
 **Pricing** - plans side by side with a monthly and yearly switch. Publish as many plans as you like.
 
-**Series** - the free Mint series gives every module (docs, knowledge base, changelog, pricing) its own layout, icons and colours, with slide toggles such as Show Recently updated and one brand colour you can change.
+**Series** - the free Grape series gives every module (docs, knowledge base, changelog, pricing) its own layout, icons and colours, with slide toggles such as Show Recently updated and one brand colour you can change.
 
 **Theme** - a design system you can edit: density, font, colors with a contrast check, a live preview and a simple layout editor.
 
@@ -78,6 +78,11 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 6. Settings, Frontend Design: fonts, category boxes and colors in one place.
 
 == Changelog ==
+
+= 1.0.22 =
+* Changed: the free series is now called Grape (it was Mint). Shortcodes with series="mint" keep working.
+* Changed: the plugin icon files no longer carry hidden embedded metadata.
+* Fixed: Settings > Import / Export: the "Open the demo pages" and "Update demo content" buttons now line up.
 
 = 1.0.21 =
 * Changed: all internal names now start with "docuknow_" instead of "dk_" (post types, settings, hooks, stored data). Your existing docs, releases, plans, FAQs, glossary and statistics are moved automatically on the first load after the update. Please save Settings > Permalinks once afterwards.

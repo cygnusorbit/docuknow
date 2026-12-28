@@ -56,6 +56,7 @@
 .dkx-ie form > p:last-child{margin:16px 0 0}
 .dkx-demo__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
 .dkx-demo__actions p,.dkx-demo__actions form{margin:0}
+/* P368 */.dkx .dkx-demo .dkx-demo__actions>p,.dkx .dkx-demo .dkx-demo__actions>form,.dkx .dkx-demo .dkx-demo__actions>form>p{margin:0}
 .dkx-demo .dk-btn{box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center}
 .dkx-demo__remove{margin:20px 0 0;padding:8px 0 0;border-top:1px solid var(--dk-color-border,#e2e8f0)}
 .dkx-demo .dkx-demo__remove > .dkx-card__actions{padding-top:16px;border-top:0}

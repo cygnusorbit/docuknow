@@ -21,7 +21,7 @@ check( 'plain shortcode', WizardPages::has_tag( 'a [docuknow_docs] b', 'docuknow
 check( 'short product form', WizardPages::has_tag( '[docuknow_docs="app"]', 'docuknow_docs' ) );
 check( 'with attributes', WizardPages::has_tag( '[docuknow_kb product="app"]', 'docuknow_kb' ) );
 check( 'longer tag is not a match', ! WizardPages::has_tag( '[docuknow_docs_extra]', 'docuknow_docs' ) );
-check( 'demo series page is not a match', ! WizardPages::has_tag( '[docuknow_kb product="app" series="mint"]', 'docuknow_kb' ) );
+check( 'demo series page is not a match', ! WizardPages::has_tag( '[docuknow_kb product="app" series="grape"]', 'docuknow_kb' ) );
 check( 'other module is not a match', ! WizardPages::has_tag( '[docuknow_pricing]', 'docuknow_changelog' ) );
 $html = WizardDesign::inert_preview( '<form role="search"><input type="search" name="s" required/><button>Go</button></form>' );
 check( 'preview has no form', false === strpos( $html, '<form' ) && false === strpos( $html, '</form' ) );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template gallery for the front end: [docuknow_template_demo] shows every series (Mint, Hero, Mono,
+ * Template gallery for the front end: [docuknow_template_demo] shows every series (Grape, Hero, Mono,
  * Ocean, Slate...) of every module, one after another, each in its own colours, so a site owner can
  * compare them on a real page with the real theme.
  * Only people who can manage options see it, unless the docuknow_demo_public filter says otherwise.
