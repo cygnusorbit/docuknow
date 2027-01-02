@@ -86,6 +86,7 @@ final class Glossary {
 				array(
 					'post_type'      => self::POST_TYPE,
 					'post_status'    => 'publish',
+					'has_password'   => false,
 					'posts_per_page' => self::MAX_TERMS,
 					'no_found_rows'  => true,
 					'orderby'        => 'title',
@@ -128,6 +129,7 @@ final class Glossary {
 				array(
 					'post_type'      => self::POST_TYPE,
 					'post_status'    => 'publish',
+					'has_password'   => false,
 					'posts_per_page' => self::MAX_TERMS,
 					'no_found_rows'  => true,
 					'orderby'        => 'title',

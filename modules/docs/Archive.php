@@ -138,6 +138,7 @@ final class Archive {
 			$cat   = is_array( $terms ) && $terms ? $terms[0]->name : '';
 			$text  = '' !== trim( (string) $post->post_excerpt ) ? (string) $post->post_excerpt : excerpt_remove_blocks( strip_shortcodes( (string) $post->post_content ) );
 			$text  = wp_trim_words( wp_strip_all_tags( (string) preg_replace( '/<\/?(p|h[1-6]|li|div|br|td|th|tr|blockquote|pre)\b[^>]*>/i', ' ', $text ) ), 28 );
+			$text  = post_password_required( $post ) ? '' : $text;
 			$html .= '<li class="dk-card dk-result"><a class="dk-result__link" href="' . esc_url( (string) get_permalink( $post ) ) . '">'
 				. ( '' !== $cat ? '<span class="dk-result__cat">' . Icons::get( 'folder' ) . esc_html( $cat ) . '</span>' : '' )
 				. '<h3 class="dk-result__title">' . esc_html( get_the_title( $post ) ) . '</h3>'

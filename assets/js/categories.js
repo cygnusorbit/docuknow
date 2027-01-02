@@ -5,10 +5,10 @@
 	'use strict';
 
 	var root = document.querySelector( '[data-dkc]' );
-	if ( ! root || ! window.dkCats ) {
+	if ( ! root || ! window.docuknowCats ) {
 		return;
 	}
-	var cfg = window.dkCats;
+	var cfg = window.docuknowCats;
 	cfg.presetKb = parseInt( cfg.presetKb, 10 ) || 0;
 	var body = root.querySelector( '[data-dkc-body]' );
 	var panel = root.querySelector( '[data-dkc-panel]' );

@@ -75,7 +75,8 @@ final class WizardDesign {
 			$id  = (string) $id;
 			$box = 'dkw-p-' . $id;
 			// P351: "for" names the radio. Without it a click goes to the preview's search box, the first field inside.
-			echo '<label class="dkt-card dkx-look" for="' . esc_attr( 'dkw-r-' . $id ) . '"><style>' . Series::preview_css( $id, '#' . $box ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from sanitized tokens only.
+			Series::scope_css( $id, '#' . $box );
+			echo '<label class="dkt-card dkx-look" for="' . esc_attr( 'dkw-r-' . $id ) . '">';
 			echo '<span class="dkt-prev" id="' . esc_attr( $box ) . '" aria-hidden="true" inert><span class="dkt-prev__in">';
 			$html = Series::with_preview(
 				'docs',

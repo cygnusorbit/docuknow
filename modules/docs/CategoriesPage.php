@@ -84,7 +84,7 @@ final class CategoriesPage {
 		wp_enqueue_script( 'docuknow-categories', DOCUKNOW_URL . 'assets/js/categories.js', array(), Assets::ver( 'assets/js/categories.js' ), true );
 		wp_localize_script(
 			'docuknow-categories',
-			'dkCats',
+			'docuknowCats',
 			array(
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'docuknow_cats' ),

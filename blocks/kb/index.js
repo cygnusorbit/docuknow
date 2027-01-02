@@ -15,7 +15,7 @@
 					el(
 						wp.components.PanelBody,
 						{ title: __( 'Knowledge bases settings', 'docuknow' ) },
-						window.dkBlockProduct ? window.dkBlockProduct( props ) : null
+						window.docuknowBlockProduct ? window.docuknowBlockProduct( props ) : null
 					)
 				),
 				el( wp.serverSideRender, { block: 'docuknow/kb', attributes: props.attributes } )

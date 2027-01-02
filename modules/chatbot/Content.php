@@ -53,7 +53,7 @@ final class Content {
 	 */
 	private static function faqs( array $terms ): array {
 		$out = array();
-		foreach ( get_posts( array( 'post_type' => Faq::POST_TYPE, 'post_status' => 'publish', 'posts_per_page' => 200, 'no_found_rows' => true ) ) as $group ) {
+		foreach ( get_posts( array( 'post_type' => Faq::POST_TYPE, 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 200, 'no_found_rows' => true ) ) as $group ) {
 			foreach ( Faq::items( (int) $group->ID ) as $item ) {
 				$answer = Matcher::plain( $item['a'] );
 				$score  = Matcher::score( $terms, '', $item['q'], $answer );

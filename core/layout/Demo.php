@@ -74,7 +74,7 @@ final class Demo {
 				$tpl  = (string) ( $one['series']['layouts'][ $module ] ?? '' );
 				$out .= ' <code>' . esc_html( $module . '/' . sanitize_title( (string) $one['name'] ) ) . '</code> <span class="dk-muted">' . esc_html( '' !== $one['series']['tagline'] ? $one['series']['tagline'] : (string) $one['description'] ) . '</span></p>';
 				if ( Series::usable( $one ) && '' !== $tpl ) {
-					$out .= '<style>' . Series::preview_css( $id, '#' . $box ) . '</style>';
+					Series::scope_css( $id, '#' . $box );
 					$out .= Series::with_preview(
 						$module,
 						$id,
@@ -82,8 +82,6 @@ final class Demo {
 							return Renderer::module( $module, array(), true );
 						}
 					);
-				} else {
-					$out .= '<p class="dk-muted">' . esc_html__( 'This series needs DocuKnow Pro.', 'docuknow' ) . '</p>';
 				}
 				$out .= '</div>';
 			}

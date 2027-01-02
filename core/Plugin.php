@@ -24,7 +24,6 @@ final class Plugin {
 		Series::init();
 		Modules::init();
 		Admin\Menu::init();
-		Admin\Promo::init();
 		Admin\TemplatesPage::init();
 		\DocuKnow\Modules\Docs\Module::register();
 		\DocuKnow\Modules\Changelog\Module::register();

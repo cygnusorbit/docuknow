@@ -117,7 +117,8 @@ final class Series {
 		static $count = 0;
 		++$count;
 		$box = 'dk-ss-' . $count;
-		return '<div class="dk-series-scope" id="' . $box . '"><style>' . self::preview_css( $scope['id'], '#' . $box ) . '</style>' . (string) $output . '</div>';
+		self::scope_css( $scope['id'], '#' . $box );
+		return '<div class="dk-series-scope" id="' . $box . '">' . (string) $output . '</div>';
 	}
 
 	/**
@@ -183,7 +184,7 @@ final class Series {
 	}
 
 	/**
-	 * Whether this site may use a series (Pro ones need the Pro license).
+	 * Whether a series can be used. Every registered series can.
 	 *
 	 * @param array $series Series.
 	 */
@@ -589,6 +590,21 @@ final class Series {
 			}
 		}
 		return $selector . ' .dk{' . $decl . '}';
+	}
+
+	/**
+	 * Add the colours of one series, limited to one wrapper, to the page styles (wp_add_inline_style).
+	 *
+	 * @param string $id       Series id.
+	 * @param string $selector CSS selector of the wrapper around the module.
+	 */
+	public static function scope_css( string $id, string $selector ): void {
+		$handle = 'docuknow-series-scope';
+		if ( ! wp_style_is( $handle, 'registered' ) ) {
+			wp_register_style( $handle, false, array(), DOCUKNOW_VERSION );
+		}
+		wp_enqueue_style( $handle );
+		wp_add_inline_style( $handle, self::preview_css( $id, $selector ) );
 	}
 
 	/**

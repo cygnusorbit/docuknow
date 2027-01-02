@@ -40,6 +40,13 @@ function sanitize_html_class( $s ) { return preg_replace( '/[^A-Za-z0-9_\-]/', '
 function wp_strip_all_tags( $s ) { return trim( strip_tags( (string) $s ) ); } // phpcs:ignore
 function set_transient( $k, $v ) { $GLOBALS['docuknow_transients'][ $k ] = $v; } // phpcs:ignore
 
+// Style functions, collected for the scoped-colour test.
+if ( ! function_exists( 'wp_style_is' ) ) {
+	function wp_style_is( $h, $s = 'enqueued' ) { return ! empty( $GLOBALS['dk_style_reg'] ); }
+	function wp_register_style( $h, $src, $deps = array(), $ver = false ) { $GLOBALS['dk_style_reg'] = true; return true; }
+	function wp_enqueue_style( $h ) {}
+	function wp_add_inline_style( $h, $css ) { $GLOBALS['dk_inline_css'] = ( $GLOBALS['dk_inline_css'] ?? '' ) . $css; return true; }
+}
 require DOCUKNOW_DIR . 'core/Autoloader.php';
 \DocuKnow\Core\Autoloader::register( DOCUKNOW_DIR );
 
@@ -542,7 +549,7 @@ Series::reset();
 Series::shortcode_open( false, 'docuknow_docs', array( 'series' => 'grape', 'recent' => 'yes' ) );
 check( 'shortcode series: grape alias and recent flag apply inside the shortcode', 'default' === Series::for_module( 'docs' ) && 'with-recent' === Series::template_id( 'docs' ) );
 $wrapped = Series::shortcode_close( '<div>x</div>', 'docuknow_docs', array() );
-check( 'shortcode series: output is scoped with its own colours', 0 === strpos( $wrapped, '<div class="dk-series-scope" id="dk-ss-' ) && false !== strpos( $wrapped, ' .dk{--dk-' ) );
+check( 'shortcode series: output is scoped and its colours go to wp_add_inline_style', 0 === strpos( $wrapped, '<div class="dk-series-scope" id="dk-ss-' ) && false === strpos( $wrapped, '<style' ) && false !== strpos( (string) ( $GLOBALS['dk_inline_css'] ?? '' ), ' .dk{--dk-' ) );
 check( 'shortcode series: the site series comes back after the shortcode', 'classic' === Series::template_id( 'docs' ) );
 Series::shortcode_open( false, 'gallery', array( 'series' => 'grape' ) );
 check( 'shortcode series: other shortcodes are left alone', '<p>g</p>' === Series::shortcode_close( '<p>g</p>', 'gallery', array() ) );

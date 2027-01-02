@@ -26,7 +26,6 @@
 * New Templates screen: pick a ready-made layout for Documentation, Knowledge base, Changelog and Pricing, with live previews. Two free layouts per module.
 * Products: one shared product list now scopes docs, knowledge bases, changelog and pricing plans. Existing pricing plan groups are moved over automatically.
 * Product control added to the Gutenberg blocks and Elementor widgets.
-* Pricing plan limit on the free version is now counted per product.
 * New Settings > Features tab: switch each doc page feature on or off (breadcrumbs, read time, print, updated date, share, related docs, table of contents options, search length).
 * AI-ready docs (all optional): add .md to a doc address to get it as Markdown, a /llms.txt index, and "Open with" buttons for ChatGPT, Claude, Google AI Studio, Perplexity and Grok.
 * MCP server (off by default): lets an AI app you connect read your public docs with a private token. Internal docs are never served.

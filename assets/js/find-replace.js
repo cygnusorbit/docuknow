@@ -5,10 +5,10 @@
 	'use strict';
 
 	var panel = document.getElementById( 'dk-find-replace' );
-	if ( ! panel || ! window.dkFr ) {
+	if ( ! panel || ! window.docuknowFr ) {
 		return;
 	}
-	var cfg = window.dkFr;
+	var cfg = window.docuknowFr;
 	var t = cfg.i18n;
 	var out = panel.querySelector( '[data-dkfr-out]' );
 	var previewBtn = panel.querySelector( '[data-dkfr-preview]' );

@@ -142,9 +142,25 @@ final class Mcp {
 			array(
 				'methods'             => array( 'POST', 'GET', 'DELETE' ),
 				'callback'            => array( self::class, 'http' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( self::class, 'permit' ),
 			)
 		);
+	}
+
+	/**
+	 * Only connections with a valid token, and only while the server is switched on.
+	 *
+	 * @param \WP_REST_Request $r Request.
+	 * @return true|\WP_Error
+	 */
+	public static function permit( \WP_REST_Request $r ) {
+		if ( ! self::state()['on'] ) {
+			return new \WP_Error( 'docuknow_mcp_off', __( 'MCP is switched off on this site.', 'docuknow' ), array( 'status' => 404 ) );
+		}
+		if ( '' === self::find_client( self::token( $r ) ) ) {
+			return new \WP_Error( 'docuknow_mcp_token', __( 'A valid token is required.', 'docuknow' ), array( 'status' => 401 ) );
+		}
+		return true;
 	}
 
 	/**
@@ -154,6 +170,11 @@ final class Mcp {
 	 */
 	private static function token( \WP_REST_Request $r ): string {
 		$h = (string) $r->get_header( 'authorization' );
+		if ( '' === $h && function_exists( 'getallheaders' ) ) {
+			// Apache keeps this header from PHP when the site uses Plain permalinks.
+			$all = array_change_key_case( (array) getallheaders(), CASE_LOWER );
+			$h   = isset( $all['authorization'] ) ? sanitize_text_field( (string) $all['authorization'] ) : '';
+		}
 		if ( preg_match( '/^Bearer\s+(\S+)$/i', $h, $m ) ) {
 			return $m[1];
 		}

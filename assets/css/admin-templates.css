@@ -57,10 +57,6 @@
 	box-shadow: 0 0 0 1px var(--dk-color-primary);
 }
 
-.dkt-card.is-locked .dkt-prev {
-	opacity: 0.55;
-}
-
 .dkt-prev {
 	position: relative;
 	aspect-ratio: 720 / 667;
@@ -95,11 +91,6 @@
 
 .dkt-meta form {
 	margin-top: auto;
-}
-
-.dkt-card--promo {
-	justify-content: center;
-	border-style: dashed;
 }
 
 /* Series (P221) */

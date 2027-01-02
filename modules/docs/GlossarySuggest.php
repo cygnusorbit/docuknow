@@ -213,6 +213,7 @@ final class GlossarySuggest {
 			array(
 				'post_type'              => Components::POST_TYPE,
 				'post_status'            => 'publish',
+				'has_password'           => false,
 				'posts_per_page'         => self::MAX_DOCS,
 				'no_found_rows'          => true,
 				'update_post_term_cache' => false,

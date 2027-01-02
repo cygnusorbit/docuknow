@@ -5,7 +5,7 @@
 ( function () {
 	'use strict';
 
-	var cfg = window.dkChanges;
+	var cfg = window.docuknowChanges;
 	var form = document.querySelector( '[data-dkc-form]' );
 	var area = form ? form.querySelector( 'textarea[name="changes"]' ) : null;
 	if ( ! cfg || ! area ) {

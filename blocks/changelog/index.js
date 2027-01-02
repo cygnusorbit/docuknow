@@ -15,7 +15,7 @@
 					el(
 						wp.components.PanelBody,
 						{ title: __( 'Changelog settings', 'docuknow' ) },
-						window.dkBlockProduct ? window.dkBlockProduct( props ) : null,
+						window.docuknowBlockProduct ? window.docuknowBlockProduct( props ) : null,
 						el( wp.components.RangeControl, {
 							label: __( 'Releases to show (0 = all)', 'docuknow' ),
 							min: 0,

@@ -38,7 +38,7 @@ final class Dashboard {
 		$docs     = self::counts( 'docuknow_doc' );
 		$releases = self::counts( 'docuknow_release' );
 		$plans    = self::counts( 'docuknow_plan' );
-		$recent   = get_posts( array( 'post_type' => 'docuknow_doc', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
+		$recent   = get_posts( array( 'post_type' => 'docuknow_doc', 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'author' => \DocuKnow\Core\Caps::list_author(), 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
 		$news     = get_posts( array( 'post_type' => 'docuknow_release', 'post_status' => 'publish', 'posts_per_page' => 4 ) );
 		$theme    = admin_url( 'admin.php?page=' . Menu::THEME );
 
@@ -55,7 +55,6 @@ final class Dashboard {
 		echo Ui::stat( __( 'Releases', 'docuknow' ), $releases['all'], 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::stat().
 		echo Ui::stat( __( 'Price Table Plans', 'docuknow' ), $plans['all'], 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Ui::stat().
 		echo '</div>';
-		Promo::banner();
 		echo '<div class="dkx-cols"><div class="dkx-col">';
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( 'Welcome to DocuKnow', 'docuknow' ) . '</h2><p>' . esc_html__( 'Write documentation, build a knowledge base, publish a changelog and show pricing, all with one design. Pick a look in Settings, then add your first doc.', 'docuknow' ) . '</p>';

@@ -65,7 +65,13 @@ final class FloatButton {
 		check_admin_referer( 'docuknow_chat_float' );
 		$option          = get_option( Settings::OPTION, array() );
 		$option          = is_array( $option ) ? $option : array();
-		$option['float'] = self::sanitize( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned field by field.
+		$post            = array();
+		foreach ( array( 'on', 'bubble', 'bubble_text', 'shape', 'size', 'icon', 'image', 'theme_color', 'color', 'position', 'x', 'y' ) as $field ) {
+			if ( isset( $_POST[ 'float_' . $field ] ) ) {
+				$post[ 'float_' . $field ] = sanitize_text_field( wp_unslash( $_POST[ 'float_' . $field ] ) );
+			}
+		}
+		$option['float'] = self::sanitize( $post );
 		update_option( Settings::OPTION, $option, false );
 		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'saved' => 1 ), admin_url( 'admin.php' ) ) );
 		exit;

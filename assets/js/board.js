@@ -6,7 +6,7 @@
 	'use strict';
 
 	var board = document.querySelector( '[data-dkb]' );
-	if ( ! board || ! window.dkBoard ) {
+	if ( ! board || ! window.docuknowBoard ) {
 		return;
 	}
 	var dragged = null;
@@ -27,12 +27,12 @@
 		var col = li.closest( '.dkb-col' );
 		var body = new window.FormData();
 		body.append( 'action', 'docuknow_board_move' );
-		body.append( 'nonce', window.dkBoard.nonce );
+		body.append( 'nonce', window.docuknowBoard.nonce );
 		body.append( 'doc', li.getAttribute( 'data-dkb-doc' ) );
 		body.append( 'term', col.getAttribute( 'data-dkb-term' ) );
 		body.append( 'order', ids( col.querySelector( '[data-dkb-list-box]' ) ) );
 		counts();
-		window.fetch( window.dkBoard.ajax, { method: 'POST', credentials: 'same-origin', body: body } )
+		window.fetch( window.docuknowBoard.ajax, { method: 'POST', credentials: 'same-origin', body: body } )
 			.then( function ( r ) {
 				return r.json();
 			} )
@@ -42,7 +42,7 @@
 				}
 			} )
 			.catch( function () {
-				window.alert( window.dkBoard.error );
+				window.alert( window.docuknowBoard.error );
 				window.location.reload();
 			} );
 	}

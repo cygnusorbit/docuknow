@@ -47,7 +47,7 @@ final class FindReplace {
 		wp_enqueue_script( 'docuknow-find-replace', DOCUKNOW_URL . 'assets/js/find-replace.js', array(), Assets::ver( 'assets/js/find-replace.js' ), true );
 		wp_localize_script(
 			'docuknow-find-replace',
-			'dkFr',
+			'docuknowFr',
 			array(
 				'ajax'    => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( self::NONCE ),
@@ -98,6 +98,8 @@ final class FindReplace {
 				'name'            => 'cat',
 				'id'              => 'dkfr-cat',
 				'show_option_all' => __( 'All categories', 'docuknow' ),
+				'show_option_none' => $ids ? '' : __( 'All categories', 'docuknow' ),
+				'option_none_value' => '0',
 				'hide_empty'      => 0,
 				'hierarchical'    => true,
 				'orderby'         => 'name',
@@ -127,10 +129,8 @@ final class FindReplace {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'docuknow' ) ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- plain text that is matched, never printed as HTML.
-		$find    = isset( $_POST['find'] ) ? wp_check_invalid_utf8( (string) wp_unslash( $_POST['find'] ) ) : '';
-		$replace = isset( $_POST['replace'] ) ? wp_check_invalid_utf8( (string) wp_unslash( $_POST['replace'] ) ) : '';
-		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$find    = isset( $_POST['find'] ) ? sanitize_textarea_field( wp_unslash( $_POST['find'] ) ) : '';
+		$replace = isset( $_POST['replace'] ) ? sanitize_textarea_field( wp_unslash( $_POST['replace'] ) ) : '';
 		if ( '' === trim( $find ) || mb_strlen( $find ) > 200 || mb_strlen( $replace ) > 500 ) {
 			wp_send_json_error( array( 'message' => __( 'Enter the word or phrase to find (up to 200 characters).', 'docuknow' ) ), 400 );
 		}

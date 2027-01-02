@@ -5,10 +5,10 @@
 	'use strict';
 
 	var root = document.querySelector( '[data-dkc]' );
-	if ( ! root || ! window.dkFaqs ) {
+	if ( ! root || ! window.docuknowFaqs ) {
 		return;
 	}
-	var cfg = window.dkFaqs;
+	var cfg = window.docuknowFaqs;
 	var body = root.querySelector( '[data-dkc-body]' );
 	var panel = root.querySelector( '[data-dkc-panel]' );
 	var overlay = root.querySelector( '[data-dkc-overlay]' );
@@ -196,14 +196,18 @@
 		var items = Array.prototype.map.call( list.querySelectorAll( '[data-dkfq-item]' ), function ( box ) {
 			return { q: box.querySelector( '[data-dkfq-q]' ).value, a: box.querySelector( '[data-dkfq-a]' ).value };
 		} );
-		post( {
+		var data = {
 			action: 'docuknow_faq_save',
 			id: form.elements.id.value,
 			name: form.elements.name.value,
 			product: form.elements.product ? form.elements.product.value : '',
-			items: JSON.stringify( items ),
 			on: form.elements.on.checked ? '1' : ''
-		} ).then( function ( res ) {
+		};
+		items.forEach( function ( it, i ) {
+			data[ 'items[' + i + '][q]' ] = it.q;
+			data[ 'items[' + i + '][a]' ] = it.a;
+		} );
+		post( data ).then( function ( res ) {
 			if ( res && res.success ) {
 				if ( window.history && window.history.replaceState ) {
 					window.history.replaceState( null, '', cfg.listUrl );

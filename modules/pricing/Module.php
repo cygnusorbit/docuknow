@@ -60,6 +60,7 @@ final class Module {
 			)
 		);
 		self::register_meta();
+		add_filter( 'rest_prepare_' . self::POST_TYPE, array( \DocuKnow\Core\Caps::class, 'rest_protect' ), 10, 2 );
 		Products::register();
 		Registry::register( 'pricing.plans', array( self::class, 'component' ) );
 		add_shortcode( 'docuknow_pricing', array( self::class, 'shortcode' ) );
@@ -159,14 +160,14 @@ final class Module {
 			return;
 		}
 		$get = static function ( string $key ): string {
-			return isset( $_POST[ $key ] ) ? wp_unslash( (string) $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked above; each value is sanitized below.
+			return isset( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 		};
 		update_post_meta( $post_id, 'docuknow_currency', Plans::clean_currency( sanitize_text_field( $get( 'docuknow_currency' ) ) ) );
 		update_post_meta( $post_id, 'docuknow_price_monthly', Plans::clean_price( sanitize_text_field( $get( 'docuknow_price_monthly' ) ) ) );
 		update_post_meta( $post_id, 'docuknow_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'docuknow_price_yearly' ) ) ) );
 		update_post_meta( $post_id, 'docuknow_features', sanitize_textarea_field( $get( 'docuknow_features' ) ) );
 		update_post_meta( $post_id, 'docuknow_cta_label', sanitize_text_field( $get( 'docuknow_cta_label' ) ) );
-		update_post_meta( $post_id, 'docuknow_cta_url', esc_url_raw( $get( 'docuknow_cta_url' ) ) );
+		update_post_meta( $post_id, 'docuknow_cta_url', isset( $_POST['docuknow_cta_url'] ) ? esc_url_raw( wp_unslash( $_POST['docuknow_cta_url'] ) ) : '' );
 		update_post_meta( $post_id, 'docuknow_featured', '1' === $get( 'docuknow_featured' ) ? 1 : 0 );
 	}
 
@@ -212,6 +213,7 @@ final class Module {
 		$query = array(
 			'post_type'      => self::POST_TYPE,
 			'post_status'    => 'publish',
+			'has_password'   => false,
 			'posts_per_page' => -1,
 			'no_found_rows'  => true,
 			'orderby'        => array(

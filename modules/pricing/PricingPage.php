@@ -56,7 +56,7 @@ final class PricingPage {
 		wp_enqueue_script( 'docuknow-list', DOCUKNOW_URL . 'assets/js/list.js', array(), Assets::ver( 'assets/js/list.js' ), true );
 		wp_localize_script(
 			'docuknow-list',
-			'dkList',
+			'docuknowList',
 			array(
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'docuknow_plans' ),
@@ -104,6 +104,7 @@ final class PricingPage {
 			array(
 				'post_type'      => Module::POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'author'         => \DocuKnow\Core\Caps::list_author(),
 				'posts_per_page' => 100,
 				'orderby'        => array(
 					'menu_order' => 'ASC',
@@ -178,7 +179,7 @@ final class PricingPage {
 			wp_send_json_error( null, 400 );
 		}
 		$get  = static function ( string $key ): string {
-			return isset( $_POST[ $key ] ) ? wp_unslash( (string) $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked above; each value is sanitized where it is used.
+			return isset( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 		};
 		$name = sanitize_text_field( $get( 'name' ) );
 		if ( '' === $name ) {
@@ -194,7 +195,7 @@ final class PricingPage {
 			'post_title'   => $name,
 			'post_excerpt' => sanitize_textarea_field( $get( 'excerpt' ) ),
 			'menu_order'   => absint( $get( 'order' ) ),
-			'post_status'  => $on ? 'publish' : 'draft',
+			'post_status'  => \DocuKnow\Core\Caps::status( $on ),
 		);
 		if ( $id ) {
 			$data['ID'] = $id;
@@ -210,7 +211,7 @@ final class PricingPage {
 		update_post_meta( $pid, 'docuknow_price_yearly', Plans::clean_price( sanitize_text_field( $get( 'yearly' ) ) ) );
 		update_post_meta( $pid, 'docuknow_features', sanitize_textarea_field( $get( 'features' ) ) );
 		update_post_meta( $pid, 'docuknow_cta_label', sanitize_text_field( $get( 'cta_label' ) ) );
-		update_post_meta( $pid, 'docuknow_cta_url', esc_url_raw( $get( 'cta_url' ) ) );
+		update_post_meta( $pid, 'docuknow_cta_url', isset( $_POST['cta_url'] ) ? esc_url_raw( wp_unslash( $_POST['cta_url'] ) ) : '' );
 		update_post_meta( $pid, 'docuknow_featured', '' !== $get( 'featured' ) ? 1 : 0 );
 		wp_send_json_success( array() );
 	}
@@ -247,7 +248,7 @@ final class PricingPage {
 		wp_update_post(
 			array(
 				'ID'          => $id,
-				'post_status' => $on ? 'publish' : 'draft',
+				'post_status' => \DocuKnow\Core\Caps::status( $on ),
 			)
 		);
 		wp_send_json_success( array() );

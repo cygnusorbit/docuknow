@@ -98,7 +98,7 @@ final class Board {
 		wp_enqueue_script( 'docuknow-board', DOCUKNOW_URL . 'assets/js/board.js', array(), Assets::ver( 'assets/js/board.js' ), true );
 		wp_localize_script(
 			'docuknow-board',
-			'dkBoard',
+			'docuknowBoard',
 			array(
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( 'docuknow_board' ),
@@ -306,6 +306,9 @@ final class Board {
 			'author'              => $author ?: '',
 			'ignore_sticky_posts' => true,
 		);
+		if ( \DocuKnow\Core\Caps::list_author() ) {
+			$args['author'] = \DocuKnow\Core\Caps::list_author();
+		}
 		$tax_query = array();
 		if ( $cat ) {
 			$tax_query[] = array( 'taxonomy' => Components::TAX_CAT, 'field' => 'term_id', 'terms' => array( $cat ) );
@@ -334,8 +337,10 @@ final class Board {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $order, $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		wp_dropdown_users( array( 'name' => 'author', 'selected' => $author, 'show_option_all' => __( 'All Authors', 'docuknow' ), 'capability' => 'edit_posts' ) );
-		wp_dropdown_categories( array( 'taxonomy' => Components::TAX_CAT, 'name' => 'cat', 'selected' => $cat, 'show_option_all' => __( 'All Categories', 'docuknow' ), 'hide_empty' => false, 'hierarchical' => true, 'include' => $product ? ( Product::term_ids( Components::TAX_CAT, $product ) ? Product::term_ids( Components::TAX_CAT, $product ) : array( 0 ) ) : array() ) );
+		if ( ! \DocuKnow\Core\Caps::list_author() ) {
+			wp_dropdown_users( array( 'name' => 'author', 'selected' => $author, 'show_option_all' => __( 'All Authors', 'docuknow' ), 'capability' => 'edit_posts' ) );
+		}
+		wp_dropdown_categories( array( 'taxonomy' => Components::TAX_CAT, 'name' => 'cat', 'selected' => $cat, 'show_option_all' => __( 'All Categories', 'docuknow' ), 'show_option_none' => $product && ! Product::term_ids( Components::TAX_CAT, $product ) ? __( 'All Categories', 'docuknow' ) : '', 'option_none_value' => '0', 'hide_empty' => false, 'hierarchical' => true, 'include' => $product ? ( Product::term_ids( Components::TAX_CAT, $product ) ? Product::term_ids( Components::TAX_CAT, $product ) : array( 0 ) ) : array() ) );
 		echo '<select name="status" aria-label="' . esc_attr__( 'Doc Status', 'docuknow' ) . '"><option value="">' . esc_html__( 'Doc Status', 'docuknow' ) . '</option>';
 		foreach ( array( 'publish' => __( 'Published', 'docuknow' ), 'draft' => __( 'Draft', 'docuknow' ), 'pending' => __( 'Pending', 'docuknow' ), 'private' => __( 'Private', 'docuknow' ), 'trash' => __( 'Trash', 'docuknow' ) ) as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $status, $k, false ) . '>' . esc_html( $label ) . '</option>';
@@ -346,6 +351,9 @@ final class Board {
 		wp_nonce_field( 'docuknow_board_bulk' );
 		$count = static function ( $st ) use ( $product ): int {
 			$q_args = array( 'post_type' => Components::POST_TYPE, 'post_status' => $st, 'posts_per_page' => 1, 'fields' => 'ids', 'ignore_sticky_posts' => true );
+			if ( \DocuKnow\Core\Caps::list_author() ) {
+				$q_args['author'] = \DocuKnow\Core\Caps::list_author();
+			}
 			if ( $product ) {
 				$q_args['tax_query'] = array( array( 'taxonomy' => Product::TAX, 'field' => 'term_id', 'terms' => array( $product ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- admin count.
 			}
@@ -449,6 +457,7 @@ final class Board {
 			array(
 				'post_type'           => Components::POST_TYPE,
 				'post_status'         => array( 'publish', 'draft', 'pending', 'private' ),
+				'author'              => \DocuKnow\Core\Caps::list_author(),
 				'posts_per_page'      => 500,
 				'tax_query'           => array( array( 'taxonomy' => Product::TAX, 'field' => 'term_id', 'terms' => array( $product ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.
 				'orderby'             => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),

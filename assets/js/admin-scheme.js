@@ -16,19 +16,19 @@
 	paint( document.body.classList.contains( 'dkx-dark' ) ? 'dark' : 'light' );
 
 	var button = document.querySelector( '[data-dk-admin-scheme]' );
-	if ( ! button || ! window.dkAdminScheme ) {
+	if ( ! button || ! window.docuknowAdminScheme ) {
 		return;
 	}
 
 	button.addEventListener( 'click', function () {
 		var dark = ! document.body.classList.contains( 'dkx-dark' );
 		var value = dark ? 'dark' : 'light';
-		var body = 'action=docuknow_scheme&scheme=' + value + '&_ajax_nonce=' + encodeURIComponent( window.dkAdminScheme.nonce );
+		var body = 'action=docuknow_scheme&scheme=' + value + '&_ajax_nonce=' + encodeURIComponent( window.docuknowAdminScheme.nonce );
 		var request = new window.XMLHttpRequest();
 		document.body.classList.toggle( 'dkx-dark', dark );
 		paint( value );
 		button.setAttribute( 'aria-pressed', dark ? 'true' : 'false' );
-		request.open( 'POST', window.dkAdminScheme.url );
+		request.open( 'POST', window.docuknowAdminScheme.url );
 		request.setRequestHeader( 'Content-Type', 'application/x-www-form-urlencoded' );
 		request.send( body );
 	} );

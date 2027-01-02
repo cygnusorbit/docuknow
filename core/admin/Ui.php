@@ -86,7 +86,7 @@ final class Ui {
 		if ( $ours || false !== strpos( (string) $hook, 'docuknow' ) ) {
 			wp_enqueue_style( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/css/admin-toast.css', array(), Assets::ver( 'assets/css/admin-toast.css' ) );
 			wp_enqueue_script( 'docuknow-admin-toast', DOCUKNOW_URL . 'assets/js/admin-toast.js', array(), Assets::ver( 'assets/js/admin-toast.js' ), true );
-			wp_localize_script( 'docuknow-admin-toast', 'dkToast', array( 'dismiss' => __( 'Dismiss this notice.', 'docuknow' ) ) );
+			wp_localize_script( 'docuknow-admin-toast', 'docuknowToast', array( 'dismiss' => __( 'Dismiss this notice.', 'docuknow' ) ) );
 			wp_add_inline_style( 'docuknow-admin-toast', self::admin_global_css() );
 		}
 		if ( $ours ) {
@@ -102,7 +102,7 @@ final class Ui {
 		wp_enqueue_style( 'docuknow-admin-dark', DOCUKNOW_URL . 'assets/css/admin-dark.css', array( 'docuknow-admin-ui' ), Assets::ver( 'assets/css/admin-dark.css' ) );
 		wp_enqueue_script( 'docuknow-admin-modal', DOCUKNOW_URL . 'assets/js/admin-modal.js', array(), Assets::ver( 'assets/js/admin-modal.js' ), true );
 		wp_enqueue_script( 'docuknow-admin-scheme', DOCUKNOW_URL . 'assets/js/admin-scheme.js', array(), Assets::ver( 'assets/js/admin-scheme.js' ), true );
-		wp_localize_script( 'docuknow-admin-scheme', 'dkAdminScheme', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'docuknow_scheme' ) ) );
+		wp_localize_script( 'docuknow-admin-scheme', 'docuknowAdminScheme', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'docuknow_scheme' ) ) );
 	}
 
 	/**
@@ -185,7 +185,6 @@ final class Ui {
 			echo self::button( $action[0], $action[1], ! empty( $action[2] ), $action[3] ?? '', $action[4] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in button().
 		}
 		echo '</div></header>';
-		Promo::bar();
 		// P268: draw the Settings tab list around the screens that moved out of the sidebar.
 		$page  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
 		$moved = array(
@@ -211,7 +210,6 @@ final class Ui {
 	public static function brand( string $add_label, string $title = '' ): void {
 		echo '<div class="wrap dkx-wrap"><div class="dk dkx" data-dk-scheme="' . esc_attr( self::scheme() ) . '" data-dk-scheme-fixed>';
 		echo '<header class="dkx-head dkc-brand"><div class="dkx-brandline"><span class="dkc-logo dkc-logo--img"><img src="' . esc_url( DOCUKNOW_URL . 'assets/images/logo.png' ) . '" alt="' . esc_attr__( 'DocuKnow', 'docuknow' ) . '" width="58" height="34" /></span>' . ( '' !== $title ? '<span class="dkx-sep" aria-hidden="true"></span><h1 class="dkx-title">' . esc_html( $title ) . '</h1>' : '' ) . '</div><div class="dkx-actions">' . self::scheme_button() . '<a href="#" class="dk-btn dk-btn--primary" data-dkc-new>' . Icons::get( 'plus' ) . ' ' . esc_html( $add_label ) . '</a></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons builds its own markup.
-		Promo::bar();
 	}
 
 	/**

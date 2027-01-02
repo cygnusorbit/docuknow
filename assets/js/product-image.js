@@ -5,7 +5,7 @@
 ( function () {
 	'use strict';
 
-	var cfg = window.dkProductImage || {};
+	var cfg = window.docuknowProductImage || {};
 	var form = document.querySelector( '[data-dkc-form]' );
 	var box = form ? form.querySelector( '[data-dkc-image]' ) : null;
 	if ( ! form || ! box || ! window.wp || ! window.wp.media ) {

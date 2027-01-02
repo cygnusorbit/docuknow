@@ -83,7 +83,7 @@ final class ChangelogPage {
 		}
 		wp_localize_script(
 			'docuknow-changes-builder',
-			'dkChanges',
+			'docuknowChanges',
 			array(
 				'types'       => $types,
 				'title'       => __( 'Changes', 'docuknow' ),
@@ -96,7 +96,7 @@ final class ChangelogPage {
 		);
 		wp_localize_script(
 			'docuknow-list',
-			'dkList',
+			'docuknowList',
 			array(
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'docuknow_releases' ),
@@ -146,6 +146,7 @@ final class ChangelogPage {
 			array(
 				'post_type'      => Module::POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'author'         => \DocuKnow\Core\Caps::list_author(),
 				'posts_per_page' => 200,
 				'orderby'        => array(
 					'menu_order' => 'ASC',
@@ -221,7 +222,7 @@ final class ChangelogPage {
 		$data = array(
 			'post_type'   => Module::POST_TYPE,
 			'post_title'  => $name,
-			'post_status' => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+			'post_status' => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 		);
 		if ( $id ) {
 			$data['ID'] = $id;
@@ -264,7 +265,7 @@ final class ChangelogPage {
 		wp_update_post(
 			array(
 				'ID'          => $id,
-				'post_status' => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+				'post_status' => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 			)
 		);
 		wp_send_json_success();

@@ -34,6 +34,8 @@ final class Product {
 	 * Hook registration.
 	 */
 	public static function init(): void {
+		ProductSwitcher::init();
+		ProductsScreen::init();
 		add_action( 'init', array( self::class, 'register' ), 20 );
 		add_action( 'save_post_' . Components::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
 		add_action( 'save_post_' . Glossary::POST_TYPE, array( self::class, 'ensure_default' ), 20, 2 );
@@ -47,6 +49,13 @@ final class Product {
 			add_action( 'wp_insert_post', array( self::class, 'preset' ), 10, 3 );
 			add_action( 'admin_post_docuknow_docs_multi', array( self::class, 'multi_save' ) );
 		}
+	}
+
+	/**
+	 * The Products screen. Older DocuKnow Products add-ons look for this method and step aside when it exists.
+	 */
+	public static function products_page(): void {
+		ProductsScreen::render();
 	}
 
 	/**
@@ -78,8 +87,7 @@ final class Product {
 	}
 
 	/**
-	 * Product the admin screens work in. The free plugin has one product; other plugins can
-	 * pick another with the 'docuknow_current_product' filter.
+	 * Product the admin screens work in. Each user picks one (ProductSwitcher); the oldest is the default.
 	 */
 	public static function current(): int {
 		if ( ! taxonomy_exists( self::TAX ) ) {
@@ -335,7 +343,7 @@ final class Product {
 			);
 		}
 		wp_enqueue_script( 'docuknow-block-product', DOCUKNOW_URL . 'assets/js/block-product.js', array( 'wp-element', 'wp-i18n', 'wp-components' ), \DocuKnow\Core\Assets::ver( 'assets/js/block-product.js' ), true );
-		wp_add_inline_script( 'docuknow-block-product', 'window.dkProducts = ' . wp_json_encode( $list ) . ';', 'before' );
+		wp_add_inline_script( 'docuknow-block-product', 'window.docuknowProducts = ' . wp_json_encode( $list ) . ';', 'before' );
 	}
 
 	/**
@@ -508,7 +516,7 @@ final class Product {
 			return;
 		}
 		wp_enqueue_script( 'docuknow-copy', DOCUKNOW_URL . 'assets/js/copy.js', array(), \DocuKnow\Core\Assets::ver( 'assets/js/copy.js' ), true );
-		wp_localize_script( 'docuknow-copy', 'dkCopy', array( 'copied' => __( 'Copied', 'docuknow' ) ) );
+		wp_localize_script( 'docuknow-copy', 'docuknowCopy', array( 'copied' => __( 'Copied', 'docuknow' ) ) );
 	}
 
 	/**

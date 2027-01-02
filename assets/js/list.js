@@ -1,15 +1,15 @@
 /**
  * Shared list screen script (Changelog, Pricing): search, bulk delete, switches, slide-over add/edit. Plain ES5.
- * Config comes from window.dkList: ajax, nonce, actions {save, del, toggle}, texts, fields (text inputs), switches.
+ * Config comes from window.docuknowList: ajax, nonce, actions {save, del, toggle}, texts, fields (text inputs), switches.
  */
 ( function () {
 	'use strict';
 
 	var root = document.querySelector( '[data-dkc]' );
-	if ( ! root || ! window.dkList ) {
+	if ( ! root || ! window.docuknowList ) {
 		return;
 	}
-	var cfg = window.dkList;
+	var cfg = window.docuknowList;
 	var body = root.querySelector( '[data-dkc-body]' );
 	var panel = root.querySelector( '[data-dkc-panel]' );
 	var overlay = root.querySelector( '[data-dkc-overlay]' );

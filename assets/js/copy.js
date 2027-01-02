@@ -4,7 +4,7 @@
 ( function () {
 	'use strict';
 
-	var labels = window.dkCopy || {};
+	var labels = window.docuknowCopy || {};
 
 	function fallback( text, host ) {
 		var box = document.createElement( 'textarea' );
@@ -25,7 +25,7 @@
 
 	document.addEventListener( 'click', function ( e ) {
 		var button = e.target.closest ? e.target.closest( '[data-dkc-copy]' ) : null;
-		if ( ! button || window.dkList ) {
+		if ( ! button || window.docuknowList ) {
 			return;
 		}
 		e.preventDefault();

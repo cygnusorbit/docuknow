@@ -68,7 +68,7 @@ final class ClassicBridge {
 		wp_enqueue_script( 'docuknow-classic-bridge', DOCUKNOW_URL . 'assets/js/classic-bridge.js', array(), Assets::ver( 'assets/js/classic-bridge.js' ), true );
 		wp_localize_script(
 			'docuknow-classic-bridge',
-			'dkBridge',
+			'docuknowBridge',
 			array(
 				'url'   => $url,
 				'label' => __( 'DocuKnow UI', 'docuknow' ),

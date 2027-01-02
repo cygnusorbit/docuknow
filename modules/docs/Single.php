@@ -40,8 +40,8 @@ final class Single {
 			return $content;
 		}
 		$post = get_post();
-		if ( ! $post ) {
-			return $content;
+		if ( ! $post || post_password_required( $post ) ) {
+			return $content; // Only the password form: no downloads, votes or related docs yet.
 		}
 		return \DocuKnow\Core\ProductTheme::apply(
 			\DocuKnow\Core\ProductTheme::of_post( (int) $post->ID ),

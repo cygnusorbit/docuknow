@@ -79,6 +79,7 @@ final class Module {
 		Registry::register( 'changelog.list', array( self::class, 'component' ) );
 		add_shortcode( 'docuknow_changelog', array( self::class, 'shortcode' ) );
 		add_filter( 'the_content', array( self::class, 'single' ), 20 );
+		add_filter( 'rest_prepare_' . self::POST_TYPE, array( \DocuKnow\Core\Caps::class, 'rest_protect' ), 10, 2 );
 		add_feed( 'docuknow-changelog', array( Feed::class, 'output' ) );
 		if ( is_readable( DOCUKNOW_DIR . 'blocks/changelog/block.json' ) ) {
 			register_block_type( DOCUKNOW_DIR . 'blocks/changelog' );
@@ -215,6 +216,7 @@ final class Module {
 		$query = array(
 			'post_type'           => self::POST_TYPE,
 			'post_status'         => 'publish',
+			'has_password'        => false,
 			'posts_per_page'      => $limit > 0 ? $limit : -1,
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
@@ -328,7 +330,7 @@ final class Module {
 			return $content;
 		}
 		$post = get_post();
-		if ( ! $post ) {
+		if ( ! $post || post_password_required( $post ) ) {
 			return $content;
 		}
 		\DocuKnow\Core\Assets::enqueue();

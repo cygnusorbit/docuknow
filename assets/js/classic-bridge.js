@@ -4,7 +4,7 @@
 ( function () {
 	'use strict';
 
-	if ( ! window.dkBridge ) {
+	if ( ! window.docuknowBridge ) {
 		return;
 	}
 	var heading = document.querySelector( '.wrap > h1' );
@@ -13,8 +13,8 @@
 	}
 	var link = document.createElement( 'a' );
 	link.className = 'page-title-action dk-classic-bridge';
-	link.href = window.dkBridge.url;
-	link.textContent = window.dkBridge.label;
+	link.href = window.docuknowBridge.url;
+	link.textContent = window.docuknowBridge.label;
 	var anchor = heading;
 	var next = heading.nextElementSibling;
 	while ( next && next.classList.contains( 'page-title-action' ) ) {

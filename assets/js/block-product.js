@@ -5,10 +5,10 @@
 	var __ = wp.i18n.__;
 
 	/**
-	 * Product dropdown for the DocuKnow blocks. The list comes from window.dkProducts.
+	 * Product dropdown for the DocuKnow blocks. The list comes from window.docuknowProducts.
 	 */
-	window.dkBlockProduct = function ( props ) {
-		var list = Array.isArray( window.dkProducts ) ? window.dkProducts : [];
+	window.docuknowBlockProduct = function ( props ) {
+		var list = Array.isArray( window.docuknowProducts ) ? window.docuknowProducts : [];
 		var options = [ { label: __( 'Automatic (all products, or the doc being read)', 'docuknow' ), value: '' } ].concat(
 			list.map( function ( item ) {
 				return { label: item.name, value: item.slug };

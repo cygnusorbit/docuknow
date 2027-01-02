@@ -5,10 +5,10 @@
 	'use strict';
 
 	var root = document.querySelector( '[data-dkc]' );
-	if ( ! root || ! window.dkGloss ) {
+	if ( ! root || ! window.docuknowGloss ) {
 		return;
 	}
-	var cfg = window.dkGloss;
+	var cfg = window.docuknowGloss;
 	var body = root.querySelector( '[data-dkc-body]' );
 	var panel = root.querySelector( '[data-dkc-panel]' );
 	var overlay = root.querySelector( '[data-dkc-overlay]' );

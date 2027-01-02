@@ -4,15 +4,29 @@ Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.22
+Stable tag: 1.0.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Documentation, knowledge base, changelog and pricing tables in one plugin, with one consistent look.
+Docs, changelog and pricing tables for people who sell a product. Each doc has an owner and review date, with email reminders when overdue.
 
 == Description ==
 
-DocuKnow gives site owners one plugin for the pages that explain their product: documentation, a knowledge base, a changelog and pricing tables. All four share one theme, so they look like one site.
+DocuKnow is for people who sell software, plugins, themes or other digital products. It keeps everything that explains a product in one place: its documentation, knowledge base, FAQ, glossary, changelog and prices.
+
+= What makes DocuKnow different =
+
+DocuKnow does more than publish docs. All of this is in the free plugin:
+
+1. **Pricing tables.** Show your plans side by side, with a switch between monthly and yearly prices. No second plugin needed.
+2. **Docs that stay correct.** Give each doc an owner and a review date. DocuKnow lists the docs that are overdue, and can email the owner a weekly reminder.
+3. **A public changelog.** List each release with its version, date and changes (new, improved, fixed, security, removed), with an RSS feed.
+4. **Everything belongs to a product.** Sell more than one? Each product has its own docs, FAQ, glossary, changelog and prices, and the admin screens switch between products.
+5. **A chatbot that works without AI.** It answers from your own docs, FAQ, glossary, changelog and prices. No API key, no account, and nothing leaves your site.
+
+Nothing in this plugin is locked or limited: add as many products, knowledge bases, docs and plans as you like.
+
+= All features =
 
 **Docs**
 
@@ -23,6 +37,8 @@ DocuKnow gives site owners one plugin for the pages that explain their product: 
 * FAQ groups with accordion, list and column layouts and FAQ schema.
 * AI-ready docs: copy a page as Markdown, open it in an AI assistant, an llms.txt file, and an optional MCP server so AI apps can read your public docs. Nothing is sent anywhere unless you use these.
 * Downloads attached to a doc.
+
+**Chatbot** - answers visitors from your published content without AI, on a page or as a floating button. You choose what it searches.
 
 **Knowledge base** - a landing page with a card for each knowledge base.
 
@@ -79,6 +95,17 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 
 == Changelog ==
 
+= 1.0.23 =
+* New: several products in the free plugin. Add, edit and delete products on the Products screen, and pick the one you work in. The DocuKnow Products add-on is no longer needed.
+* Changed: the DocuKnow Pro promotion is removed from the plugin.
+* Changed: users who may not publish posts now send plans, releases, FAQs and glossary terms for review, and see only their own drafts in the DocuKnow lists.
+* Changed: old "dk_" data is only moved on sites that used an older DocuKnow.
+* Fixed: content protected with a password stays hidden in FAQ groups, the glossary, the changelog, price tables, search results, the chatbot and the REST API.
+* Fixed: MCP: "Revoke" and "Rotate token" work again, and the token is accepted on sites with Plain permalinks. If you removed a connected app before, please check the MCP screen.
+* Fixed: the category filter and the Find and replace box say "All Categories" when a product has no categories.
+* Fixed: the warning before deleting a product also names its price plans.
+* Improved: form values are cleaned when they are read, styles are added the WordPress way, and script names use the full "docuknow" prefix.
+
 = 1.0.22 =
 * Changed: the free series is now called Grape (it was Mint). Shortcodes with series="mint" keep working.
 * Changed: the plugin icon files no longer carry hidden embedded metadata.
@@ -98,8 +125,6 @@ Only totals per day: doc views, searches, helpful votes and visits from AI apps.
 * Fixed: Quick Setup no longer creates a second Documentation page, and "Proceed to Next Step" saves the current step.
 * New: a visitor's chat is kept while they move between pages in the same tab.
 * Changed: no limits on price plans or knowledge bases. Per-module themes and layouts, the Font Awesome Kit and all role choices are free.
-* Changed: managing several products is now in the DocuKnow Products add-on for DocuKnow Pro. Pages that already show a product keep working. If you have more than one product, install the add-on to edit the others.
-* New: a dismissible DocuKnow Pro notice on DocuKnow screens, shown only while Pro is not active.
 
 = 1.0.19 =
 * New: floating chat button with a slide-out chat panel and an animated speech bubble (Chatbot, Floating Button).

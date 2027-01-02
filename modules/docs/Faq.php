@@ -101,7 +101,7 @@ final class Faq {
 	 * Editor box.
 	 */
 	public static function metabox(): void {
-		add_meta_box( 'dk-faq-items', __( 'Questions and answers', 'docuknow' ), array( self::class, 'box' ), self::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'docuknow-faq-items', __( 'Questions and answers', 'docuknow' ), array( self::class, 'box' ), self::POST_TYPE, 'normal', 'high' );
 	}
 
 	/**
@@ -150,7 +150,7 @@ final class Faq {
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', (int) $id ) ) {
 			return;
 		}
-		$rows = isset( $_POST['docuknow_faq'] ) && is_array( $_POST['docuknow_faq'] ) ? wp_unslash( $_POST['docuknow_faq'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in clean().
+		$rows = isset( $_POST['docuknow_faq'] ) && is_array( $_POST['docuknow_faq'] ) ? map_deep( wp_unslash( $_POST['docuknow_faq'] ), 'wp_kses_post' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value goes through wp_kses_post(), then clean().
 		update_post_meta( (int) $id, self::META, self::clean( array_values( $rows ) ) );
 	}
 
@@ -279,7 +279,7 @@ final class Faq {
 	 */
 	private static function build( int $id, string $layout, bool $open ): string {
 		$post = $id > 0 ? get_post( $id ) : null;
-		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
+		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status || post_password_required( $post ) ) {
 			return '';
 		}
 		$items = self::items( $id );
@@ -339,7 +339,7 @@ final class Faq {
 		}
 		$data = self::schema();
 		if ( $data ) {
-			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encoded with hex-escaped tags.
+			wp_print_inline_script_tag( (string) wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ), array( 'type' => 'application/ld+json' ) );
 		}
 	}
 }

@@ -90,7 +90,7 @@ final class Bot {
 		wp_enqueue_script( 'docuknow-chatbot', DOCUKNOW_URL . 'assets/js/chatbot.js', array(), Assets::ver( 'assets/js/chatbot.js' ), true );
 		wp_localize_script(
 			'docuknow-chatbot',
-			'dkChatbot',
+			'docuknowChatbot',
 			array(
 				'url'     => esc_url_raw( rest_url( 'docuknow/v1/ask' ) ),
 				'who'     => get_current_user_id(),

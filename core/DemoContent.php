@@ -77,7 +77,7 @@ final class DemoContent {
 			'pages'   => (array) ( $state['pages'] ?? array() ),
 		);
 
-		$product = apply_filters( 'docuknow_demo_own_product', false ) ? self::term( Product::TAX, $data['product'], 0, $state ) : Product::current();
+		$product = apply_filters( 'docuknow_demo_own_product', true ) ? self::term( Product::TAX, $data['product'], 0, $state ) : Product::current();
 		if ( ! $product ) {
 			return array( 'docs' => 0, 'pages' => 0, 'ok' => false );
 		}

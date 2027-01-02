@@ -98,7 +98,7 @@ final class Attachments {
 		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'docuknow-attachments', DOCUKNOW_URL . 'assets/js/attachments.js', array(), \DocuKnow\Core\Assets::ver( 'assets/js/attachments.js' ), true );
-		wp_localize_script( 'docuknow-attachments', 'dkAttach', array( 'title' => __( 'Choose files', 'docuknow' ) ) );
+		wp_localize_script( 'docuknow-attachments', 'docuknowAttach', array( 'title' => __( 'Choose files', 'docuknow' ) ) );
 	}
 
 	/**

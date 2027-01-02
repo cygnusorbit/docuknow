@@ -55,7 +55,7 @@ final class FaqPage {
 		wp_enqueue_script( 'docuknow-faqs', DOCUKNOW_URL . 'assets/js/faqs.js', array(), Assets::ver( 'assets/js/faqs.js' ), true );
 		wp_localize_script(
 			'docuknow-faqs',
-			'dkFaqs',
+			'docuknowFaqs',
 			array(
 				'ajax'    => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'docuknow_faqs' ),
@@ -90,6 +90,7 @@ final class FaqPage {
 				'tax_query'      => Product::scope_tax( $product ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.
 				'post_type'      => Faq::POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'author'         => \DocuKnow\Core\Caps::list_author(),
 				'posts_per_page' => 200,
 				'orderby'        => 'title',
 				'order'          => 'ASC',
@@ -214,12 +215,12 @@ final class FaqPage {
 		if ( $id && Faq::POST_TYPE !== get_post_type( $id ) ) {
 			wp_send_json_error( null, 400 );
 		}
-		$raw   = isset( $_POST['items'] ) ? json_decode( wp_unslash( $_POST['items'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded, then cleaned by Faq::clean().
-		$items = Faq::clean( is_array( $raw ) ? array_values( $raw ) : array() );
+		$posted = isset( $_POST['items'] ) && is_array( $_POST['items'] ) ? map_deep( wp_unslash( $_POST['items'] ), 'wp_kses_post' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value goes through wp_kses_post() here and through Faq::clean().
+		$items  = Faq::clean( array_slice( array_values( $posted ), 0, 200 ) );
 		$data  = array(
 			'post_type'   => Faq::POST_TYPE,
 			'post_title'  => $name,
-			'post_status' => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+			'post_status' => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 		);
 		if ( $id ) {
 			$data['ID'] = $id;
@@ -262,7 +263,7 @@ final class FaqPage {
 		wp_update_post(
 			array(
 				'ID'          => $id,
-				'post_status' => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+				'post_status' => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 			)
 		);
 		wp_send_json_success();

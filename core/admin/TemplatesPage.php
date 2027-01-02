@@ -144,7 +144,7 @@ final class TemplatesPage {
 			Series::set_color( $reset, '' );
 			self::back( $module, 'colors' );
 		}
-		$colors = isset( $_POST['colors'] ) && is_array( $_POST['colors'] ) ? wp_unslash( $_POST['colors'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in guard(); each value goes through Color::hex().
+		$colors = isset( $_POST['colors'] ) && is_array( $_POST['colors'] ) ? map_deep( wp_unslash( $_POST['colors'] ), 'sanitize_hex_color' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in guard(); every value goes through sanitize_hex_color().
 		foreach ( Series::all() as $id => $series ) {
 			if ( Series::usable( $series ) && isset( $colors[ $id ] ) ) {
 				Series::set_color( (string) $id, sanitize_hex_color( (string) $colors[ $id ] ) ?? '' );
@@ -223,13 +223,8 @@ final class TemplatesPage {
 	private static function panel( string $module ): void {
 		$current = Series::for_module( $module );
 		echo '<section class="dkt-panel" role="tabpanel" data-dkt-panel="' . esc_attr( $module ) . '" hidden><div class="dkt-grid">';
-		$pro_count = 0;
 		foreach ( Series::all() as $id => $series ) {
 			self::card( $module, (string) $id, $series, $current === $id );
-			$pro_count += 'pro' === $series['tier'] ? 1 : 0;
-		}
-		if ( 0 === $pro_count ) {
-			echo '<article class="dkt-card dkt-card--promo"><div class="dkt-meta"><div class="dkt-name"><strong>' . esc_html__( 'Four more series with DocuKnow Pro', 'docuknow' ) . '</strong></div><p class="dk-muted">' . esc_html__( 'Hero, Mono, Ocean and Slate: each with its own layout, icons and colours for every module.', 'docuknow' ) . '</p></div></article>';
 		}
 		echo '</div>';
 		echo '<div class="dkt-side">';
@@ -254,21 +249,18 @@ final class TemplatesPage {
 	 * @param bool   $on     Whether the module uses it.
 	 */
 	private static function card( string $module, string $id, array $series, bool $on ): void {
-		$usable = Series::usable( $series );
-		$box    = 'dkt-p-' . $module . '-' . $id;
-		echo '<article class="dkt-card' . ( $on ? ' is-active' : '' ) . ( $usable ? '' : ' is-locked' ) . '">';
-		echo '<style>' . Series::preview_css( $id, '#' . $box ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from sanitized tokens only.
+		$box = 'dkt-p-' . $module . '-' . $id;
+		echo '<article class="dkt-card' . ( $on ? ' is-active' : '' ) . '">';
+		Series::scope_css( $id, '#' . $box );
 		echo '<div class="dkt-prev" id="' . esc_attr( $box ) . '" aria-hidden="true" inert><div class="dkt-prev__in">';
-		if ( $usable ) {
-			$html = Series::with_preview(
-				$module,
-				$id,
-				static function () use ( $module ): string {
-					return Renderer::module( $module, array(), true );
-				}
-			);
-			echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes and filters its own output.
-		}
+		$html = Series::with_preview(
+			$module,
+			$id,
+			static function () use ( $module ): string {
+				return Renderer::module( $module, array(), true );
+			}
+		);
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the renderer escapes and filters its own output.
 		echo '</div></div>';
 		echo '<div class="dkt-meta"><div class="dkt-name"><span class="dkt-swatch" style="background:' . esc_attr( Series::color( $id ) ) . '"></span><span class="dkt-icon">' . Icons::get( (string) $series['series']['icon'] ) . '</span><strong>' . esc_html( (string) $series['name'] ) . '</strong>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::get returns fixed markup.
 		if ( 'pro' === $series['tier'] ) {
@@ -278,17 +270,13 @@ final class TemplatesPage {
 			echo ' <span class="dk-badge dk-badge--sm dk-badge--success">' . esc_html__( 'Active', 'docuknow' ) . '</span>';
 		}
 		echo '</div><p class="dk-muted">' . esc_html( '' !== $series['series']['tagline'] ? $series['series']['tagline'] : (string) $series['description'] ) . '</p>';
-		if ( $usable ) {
-			echo '<div class="dkt-actions">';
-			if ( ! $on ) {
-				self::apply_button( $module, $id, false, __( 'Use this series', 'docuknow' ), 'dk-btn dk-btn--primary' );
-			}
-			/* translators: %s: series name, for example Ocean. */
-			self::apply_button( $module, $id, true, sprintf( __( 'Use %s everywhere', 'docuknow' ), (string) $series['name'] ), 'dk-btn' );
-			echo '</div>';
-		} else {
-			echo '<span class="dk-muted">' . esc_html__( 'Activate your DocuKnow Pro license to use this series.', 'docuknow' ) . '</span>';
+		echo '<div class="dkt-actions">';
+		if ( ! $on ) {
+			self::apply_button( $module, $id, false, __( 'Use this series', 'docuknow' ), 'dk-btn dk-btn--primary' );
 		}
+		/* translators: %s: series name, for example Ocean. */
+		self::apply_button( $module, $id, true, sprintf( __( 'Use %s everywhere', 'docuknow' ), (string) $series['name'] ), 'dk-btn' );
+		echo '</div>';
 		echo '</div></article>';
 	}
 
@@ -356,10 +344,9 @@ final class TemplatesPage {
 		wp_nonce_field( 'docuknow_series_colors' );
 		echo '<ul class="dkt-colors">';
 		foreach ( Series::all() as $id => $series ) {
-			$usable = Series::usable( $series );
 			$field  = 'dkt-c-' . $module . '-' . $id;
-			echo '<li><label for="' . esc_attr( $field ) . '">' . esc_html( (string) $series['name'] ) . '</label><input type="color" id="' . esc_attr( $field ) . '" name="colors[' . esc_attr( (string) $id ) . ']" value="' . esc_attr( Series::color( (string) $id ) ) . '"' . disabled( ! $usable, true, false ) . ' />';
-			if ( $usable && '' !== Series::custom_color( (string) $id ) ) {
+			echo '<li><label for="' . esc_attr( $field ) . '">' . esc_html( (string) $series['name'] ) . '</label><input type="color" id="' . esc_attr( $field ) . '" name="colors[' . esc_attr( (string) $id ) . ']" value="' . esc_attr( Series::color( (string) $id ) ) . '" />';
+			if ( '' !== Series::custom_color( (string) $id ) ) {
 				echo '<button type="submit" class="dk-btn dk-btn--sm" name="reset" value="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Reset', 'docuknow' ) . '</button>';
 			}
 			echo '</li>';

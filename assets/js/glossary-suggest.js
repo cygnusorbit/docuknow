@@ -5,10 +5,10 @@
 	'use strict';
 
 	var card = document.querySelector( '[data-dkgs]' );
-	if ( ! card || ! window.dkGloss ) {
+	if ( ! card || ! window.docuknowGloss ) {
 		return;
 	}
-	var cfg = window.dkGloss;
+	var cfg = window.docuknowGloss;
 	var product = card.getAttribute( 'data-product' );
 	var errorBox = card.querySelector( '[data-dkgs-error]' );
 

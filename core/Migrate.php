@@ -58,6 +58,12 @@ final class Migrate {
 			return;
 		}
 		global $wpdb;
+		// Only a site that ran an older DocuKnow has data under the old names. Anything else is left alone,
+		// so another plugin that happens to use dk_ names is never touched.
+		if ( ! self::had_older_version() ) {
+			update_option( self::FLAG, 1, false );
+			return;
+		}
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- one-time rename of our own saved names.
 		foreach ( self::TYPES as $old ) {
 			$wpdb->update( $wpdb->posts, array( 'post_type' => self::new_name( $old ) ), array( 'post_type' => $old ) );
@@ -93,6 +99,20 @@ final class Migrate {
 		delete_option( 'rewrite_rules' );
 		wp_cache_flush();
 		update_option( self::FLAG, 1, false );
+		update_option( 'docuknow_version', DOCUKNOW_VERSION, false );
+	}
+
+	/**
+	 * Whether this site ran DocuKnow before the rename (saved version below 1.0.21, or our old stats table).
+	 */
+	private static function had_older_version(): bool {
+		$saved = (string) get_option( 'docuknow_version', '' );
+		if ( '' !== $saved ) {
+			return version_compare( $saved, '1.0.21', '<' );
+		}
+		global $wpdb;
+		$table = $wpdb->prefix . self::TABLE;
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- checks for our own old table.
 	}
 
 	/**

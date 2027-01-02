@@ -15,7 +15,7 @@
 					el(
 						wp.components.PanelBody,
 						{ title: __( 'Pricing settings', 'docuknow' ) },
-						window.dkBlockProduct ? window.dkBlockProduct( props ) : null
+						window.docuknowBlockProduct ? window.docuknowBlockProduct( props ) : null
 					)
 				),
 				el( wp.serverSideRender, { block: 'docuknow/pricing', attributes: props.attributes } )

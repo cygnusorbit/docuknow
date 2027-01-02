@@ -306,7 +306,7 @@ final class StaleRule {
 		// P264: the field rows of the settings tabs.
 		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
 		$s    = self::get();
-		$docs = self::docs();
+		$docs = array_filter( self::docs(), static fn( array $row ): bool => current_user_can( 'read_post', $row['post']->ID ) );
 		$msg  = isset( $_GET['docuknow_msg'] ) ? sanitize_key( wp_unslash( $_GET['docuknow_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only message.
 		\DocuKnow\Core\Admin\Ui::open( __( 'Settings', 'docuknow' ) );
 		echo '<div class="dkx-settings">' . \DocuKnow\Core\Admin\Ui::nav( 'stale' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().

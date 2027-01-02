@@ -41,6 +41,42 @@ final class Caps {
 	}
 
 	/**
+	 * Status for a save from the list screens: switched on publishes only for users who may publish, others send it for review.
+	 *
+	 * @param bool $on Whether the item is switched on.
+	 */
+	public static function status( bool $on ): string {
+		if ( ! $on ) {
+			return 'draft';
+		}
+		return current_user_can( 'publish_posts' ) ? 'publish' : 'pending';
+	}
+
+	/**
+	 * Author filter for admin lists: users who cannot edit other people's posts see only their own drafts and private items.
+	 *
+	 * @return int|string User ID, or an empty string for no filter.
+	 */
+	public static function list_author() {
+		return current_user_can( 'edit_others_posts' ) ? '' : get_current_user_id();
+	}
+
+	/**
+	 * REST: details of a password-protected item (changes, prices) are only for people who may edit it.
+	 *
+	 * @param \WP_REST_Response $response Response.
+	 * @param \WP_Post          $post     Post.
+	 */
+	public static function rest_protect( $response, $post ) {
+		if ( '' !== $post->post_password && ! current_user_can( 'edit_post', $post->ID ) ) {
+			$data = (array) $response->get_data();
+			unset( $data['meta'] );
+			$response->set_data( $data );
+		}
+		return $response;
+	}
+
+	/**
 	 * Lowest role chosen for an area, or its default.
 	 *
 	 * @param string $area docs, settings or analytics.

@@ -51,7 +51,7 @@ final class TextPage {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'docuknow_texts' );
-		$rows    = isset( $_POST['texts'] ) && is_array( $_POST['texts'] ) ? wp_unslash( $_POST['texts'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned in TextOverrides::save().
+		$rows    = isset( $_POST['texts'] ) && is_array( $_POST['texts'] ) ? map_deep( wp_unslash( $_POST['texts'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value goes through sanitize_text_field().
 		$refused = TextOverrides::save( array_values( $rows ) );
 		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'saved' => 1, 'refused' => $refused ), admin_url( 'admin.php' ) ) );
 		exit;

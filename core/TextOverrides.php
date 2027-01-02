@@ -52,8 +52,9 @@ final class TextOverrides {
 		}
 		$out     = array();
 		$refused = 0;
+		$by_key  = array_combine( array_map( 'sanitize_text_field', $known ), $known ); // The form values are sanitized, so match on the sanitized text.
 		foreach ( $raw as $row ) {
-			$source = isset( $row['s'] ) ? (string) $row['s'] : '';
+			$source = isset( $row['s'] ) ? ( $by_key[ sanitize_text_field( (string) $row['s'] ) ] ?? '' ) : '';
 			$text   = isset( $row['t'] ) ? trim( wp_strip_all_tags( (string) $row['t'] ) ) : '';
 			if ( '' === $text || ! in_array( $source, $known, true ) ) {
 				continue;

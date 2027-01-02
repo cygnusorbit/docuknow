@@ -72,7 +72,7 @@
 		if ( ! sr ) {
 			sr = document.createElement( 'span' );
 			sr.className = 'screen-reader-text';
-			sr.textContent = ( window.dkToast && window.dkToast.dismiss ) || 'Dismiss this notice.';
+			sr.textContent = ( window.docuknowToast && window.docuknowToast.dismiss ) || 'Dismiss this notice.';
 			close.appendChild( sr );
 		}
 		container().appendChild( el );

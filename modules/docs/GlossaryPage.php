@@ -53,7 +53,7 @@ final class GlossaryPage {
 		wp_enqueue_script( 'docuknow-glossary', DOCUKNOW_URL . 'assets/js/glossary.js', array(), Assets::ver( 'assets/js/glossary.js' ), true );
 		wp_localize_script(
 			'docuknow-glossary',
-			'dkGloss',
+			'docuknowGloss',
 			array(
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'docuknow_terms' ),
@@ -99,6 +99,7 @@ final class GlossaryPage {
 				'tax_query'      => array( array( 'taxonomy' => Product::TAX, 'field' => 'term_id', 'terms' => array( $product ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product.
 				'post_type'      => Glossary::POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'author'         => \DocuKnow\Core\Caps::list_author(),
 				'posts_per_page' => 200,
 				'orderby'        => 'title',
 				'order'          => 'ASC',
@@ -160,7 +161,7 @@ final class GlossaryPage {
 			'post_type'    => Glossary::POST_TYPE,
 			'post_title'   => $name,
 			'post_excerpt' => isset( $_POST['definition'] ) ? sanitize_textarea_field( wp_unslash( $_POST['definition'] ) ) : '',
-			'post_status'  => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+			'post_status'  => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 		);
 		if ( $id ) {
 			$data['ID'] = $id;
@@ -203,7 +204,7 @@ final class GlossaryPage {
 		wp_update_post(
 			array(
 				'ID'          => $id,
-				'post_status' => ! empty( $_POST['on'] ) ? 'publish' : 'draft',
+				'post_status' => \DocuKnow\Core\Caps::status( ! empty( $_POST['on'] ) ),
 			)
 		);
 		wp_send_json_success();

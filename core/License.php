@@ -1,6 +1,6 @@
 <?php
 /**
- * Licensing gate. The Pro plugin turns it on through the 'docuknow_is_pro' filter. Core makes no license checks of its own.
+ * Tells the free plugin whether the separate Pro plugin is active ('docuknow_is_pro' filter), so it can hide its Pro notes. Nothing in the free plugin is locked.
  *
  * @package DocuKnow
  */
@@ -12,12 +12,12 @@ defined( 'ABSPATH' ) || exit;
 final class License {
 
 	/**
-	 * Features that need Pro. None: everything in the free plugin works fully; Pro adds its own.
+	 * Always empty: everything in the free plugin works fully.
 	 */
 	public const PRO_FEATURES = array();
 
 	/**
-	 * Whether Pro is active (license valid).
+	 * Whether the separate Pro plugin is active.
 	 */
 	public static function is_pro(): bool {
 		return (bool) apply_filters( 'docuknow_is_pro', false );

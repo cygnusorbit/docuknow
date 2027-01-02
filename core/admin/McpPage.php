@@ -82,7 +82,7 @@ final class McpPage {
 		}
 		check_admin_referer( self::NONCE );
 		$do   = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
-		$cid  = isset( $_POST['client'] ) ? sanitize_key( wp_unslash( $_POST['client'] ) ) : '';
+		$cid  = isset( $_POST['client'] ) ? (string) preg_replace( '/[^A-Za-z0-9]/', '', sanitize_text_field( wp_unslash( $_POST['client'] ) ) ) : ''; // Ids have capital letters, so not sanitize_key().
 		$args = array();
 		$st   = Mcp::state();
 		if ( 'save' === $do ) {

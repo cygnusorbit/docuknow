@@ -17,7 +17,7 @@
 		button.addEventListener( 'click', function () {
 			if ( ! frame ) {
 				frame = window.wp.media( {
-					title: ( window.dkAttach && window.dkAttach.title ) || '',
+					title: ( window.docuknowAttach && window.docuknowAttach.title ) || '',
 					multiple: true
 				} );
 				frame.on( 'select', function () {

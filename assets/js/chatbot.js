@@ -3,7 +3,7 @@
  */
 ( function () {
 	'use strict';
-	var cfg = window.dkChatbot;
+	var cfg = window.docuknowChatbot;
 	if ( ! cfg ) { return; }
 
 	function el( tag, cls, text ) {
